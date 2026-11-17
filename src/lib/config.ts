@@ -1,6 +1,6 @@
-// Legacy identity used only by deterministic duplicate selection. Keep this in
+// Canonical identity used only by deterministic duplicate selection. Keep this in
 // sync with the SQL gallery migration; it is never a default request origin.
-export const IMAGE_CANONICAL_BASE_URL = 'https://image-prompts-flow-images.hsc28yo.workers.dev';
+export const IMAGE_CANONICAL_BASE_URL = 'https://assets.image-prompts.internal';
 // Each deployment opts into its own image host; an unconfigured copy uses only
 // its own public assets and cannot silently consume the production image host.
 export const IMAGE_BASE_URL = (process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '').trim().replace(/\/+$/, '');

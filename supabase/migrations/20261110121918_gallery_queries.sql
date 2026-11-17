@@ -5,7 +5,7 @@ WITH (security_invoker = true)
 AS
 WITH candidates AS (
   SELECT id, CASE WHEN preview LIKE 'http://%' OR preview LIKE 'https://%'
-    THEN preview ELSE 'https://image-prompts-flow-images.hsc28yo.workers.dev/' || preview END AS image_url
+    THEN preview ELSE 'https://assets.image-prompts.internal/' || preview END AS image_url
   FROM public.prompts
   WHERE prompt_type = 'image' AND preview IS NOT NULL AND preview <> ''
 ), ranked AS (
