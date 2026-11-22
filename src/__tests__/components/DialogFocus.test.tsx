@@ -41,3 +41,15 @@ describe('Modal keyboard behavior', () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 });
+
+it('submits mobile search by Enter or View results, but not IME confirmation', () => {
+  const close = vi.fn(); const change = vi.fn();
+  render(<MobileSearch isOpen onClose={close} searchQuery="海报" onSearchChange={change} lang="zh"/>);
+  const input = screen.getByRole('textbox');
+  fireEvent.keyDown(input, { key:'Enter', isComposing:true });
+  fireEvent.keyDown(input, { key:'Enter', keyCode:229 });
+  expect(close).not.toHaveBeenCalled();
+  fireEvent.keyDown(input,{key:'Enter'});
+  fireEvent.click(screen.getByRole('button',{name:'查看结果'}));
+  expect(close).toHaveBeenCalledTimes(2); expect(change).not.toHaveBeenCalled();
+});

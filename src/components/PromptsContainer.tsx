@@ -8,10 +8,12 @@ import React, {
   useRef,
   useSyncExternalStore,
 } from "react";
+import dynamic from "next/dynamic";
 import Header from "@/components/Header";
 import TagFilter from "@/components/TagFilter";
 import CategoryFilter from "@/components/CategoryFilter";
 import PromptCard from "@/components/PromptCard";
+import { FavoritesDialog, useFavorites } from './Favorites';
 import PromptModal from "@/components/PromptModal";
 import { PromptCardSkeletonList } from "@/components/PromptCardSkeleton";
 import { Prompt, Tag, PromptType } from "@/types";
@@ -23,6 +25,8 @@ import { useToast } from "@/contexts/ToastContext";
 import { isNsfwLabel } from "@/lib/content-visibility";
 import { useBrowseState } from '@/hooks/useBrowseState';
 import { DEFAULT_BROWSE_STATE, type BrowseState } from '@/lib/browse-state';
+
+const ImageStudio = dynamic(() => import("@/components/ImageStudio"), { ssr: false });
 
 // Match Tailwind's responsive column breakpoints while keeping each card in its column.
 function subscribeToViewport(callback: () => void) {
@@ -37,7 +41,8 @@ function getColumnCount() {
   return 1;
 }
 
-function getServerColumnCount() { return 1; }
+// The server cannot know the viewport. Let CSS lay out the server snapshot.
+function getServerColumnCount() { return null; }
 
 interface PromptsContainerProps {
   initialPrompts: PromptsResult;
@@ -56,6 +61,11 @@ export default function PromptsContainer({
   const { lang, promptType, search: searchQuery, category: selectedCategory, tag: selectedTag } = browseState;
   const debouncedSearch = useDebounce(searchQuery, 300).trim();
   const [selectedPrompt, setSelectedPrompt] = useState<Prompt | null>(null);
+  const [studioPrompt, setStudioPrompt] = useState<{ text: string; sourceId?: number } | null>(null);
+  const favorites = useFavorites();
+  const [showFavorites, setShowFavorites] = useState(false);
+  const favoriteIds = useMemo(() => new Set(favorites.items.map(p => p.id)), [favorites.items]);
+  const favoriteProps = (p: Prompt) => ({ favorite: favoriteIds.has(p.id), onFavorite: () => favorites.toggle(p) });
   const { addToast } = useToast();
   const apiClient = useMemo(() => getApiClient(), []);
   const filteredInitialPrompts = useMemo(
@@ -66,6 +76,7 @@ export default function PromptsContainer({
   const prompts = useMemo(() => promptPages.flat(), [promptPages]);
   const columnCount = useSyncExternalStore(subscribeToViewport, getColumnCount, getServerColumnCount);
   const columns = useMemo(() => {
+    if (columnCount === null) return null;
     const result: Prompt[][] = Array.from({ length: columnCount }, () => []);
     prompts.forEach((prompt, index) => result[index % columnCount].push(prompt));
     return result;
@@ -252,9 +263,20 @@ export default function PromptsContainer({
     return () => observer.disconnect();
   }, [fetchPrompts, hasMore, loading, loadError, page, prompts.length]);
 
+  const renderCard = (prompt: Prompt) => (
+    <PromptCard
+      key={prompt.id}
+      {...favoriteProps(prompt)}
+      prompt={prompt}
+      lang={lang}
+      onClick={() => { setSelectedPrompt(prompt); updateBrowseState({ promptId: prompt.id }); }}
+    />
+  );
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950">
       <Header
+        onGenerate={() => setStudioPrompt({ text: '' })}
         lang={lang}
         onLangChange={(lang) => updateBrowseState({ lang })}
         searchQuery={searchQuery}
@@ -265,6 +287,9 @@ export default function PromptsContainer({
       />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm"><p className="text-gray-500">{promptType === 'image' ? (lang === 'zh' ? '生成或编辑图像，例如证件照、海报。' : 'Generate or edit images, such as portraits and posters.') : (lang === 'zh' ? '完成文字、网页等任务，例如生成文字卡片报告。' : 'Complete text or web tasks, such as making a report.')}</p>
+          <button className="rounded-lg border px-3 py-2" onClick={() => setShowFavorites(true)}>{lang==='zh'?'我的收藏':'My bookmarks'} ({favorites.items.length})</button></div>
+        {favorites.error && <p role="status">{lang==='zh'?'浏览器无法保存收藏，本次仍可使用。':'Bookmarks are available for this visit only.'}</p>}
         {/* Category Filter */}
         <CategoryFilter
           categories={categories}
@@ -284,7 +309,7 @@ export default function PromptsContainer({
         {/* Results Count */}
         <div className="py-4 flex items-center justify-between">
           <span className="text-[13px] font-medium text-gray-500 dark:text-gray-400">
-            {t.promptCount.replace("{count}", totalCount.toString())}
+            {loading && !prompts.length ? (lang==='zh'?'正在筛选…':'Filtering…') : loadError && !prompts.length ? t.loadError : t.promptCount.replace('{count}', totalCount.toString())}
           </span>
           {(searchQuery || selectedCategory || selectedTag) && <button onClick={() => updateBrowseState({ search: '', category: null, tag: null })} className="text-sm font-medium text-blue-600 dark:text-blue-400 px-2 py-1">{t.clearFilters}</button>}
         </div>
@@ -299,16 +324,9 @@ export default function PromptsContainer({
           <>
             {/* Appending to each column keeps existing cards in place without page gaps. */}
             <div key={queryKey} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 items-start">
-              {columns.map((column, index) => (
+              {columns === null ? prompts.map(renderCard) : columns.map((column, index) => (
                 <div key={index} data-prompt-column={index + 1}>
-                  {column.map((prompt) => (
-                    <PromptCard
-                      key={prompt.id}
-                      prompt={prompt}
-                      lang={lang}
-                      onClick={() => { setSelectedPrompt(prompt); updateBrowseState({ promptId: prompt.id }); }}
-                    />
-                  ))}
+                  {column.map(renderCard)}
                 </div>
               ))}
             </div>
@@ -333,6 +351,7 @@ export default function PromptsContainer({
         ) : (
           <div className="flex flex-col items-center justify-center py-20 text-gray-500 dark:text-gray-400">
             <p className="text-lg">{t.noResults}</p>
+            <div className="flex flex-wrap gap-2">{([{key:'search',label:searchQuery},{key:'category',label:selectedCategory},{key:'tag',label:tags.find(t=>t.slug===selectedTag)?.[lang==='zh'?'name_zh':'name_en'] || selectedTag}] as const).filter(f=>f.label).map(f=><button key={f.key} className="rounded-lg border px-3 py-2" onClick={()=>updateBrowseState(f.key==='search'?{search:''}:{[f.key]:null})}>{lang==='zh'?'移除':'Remove'} {f.label} ×</button>)}</div>
           </div>
         )}
       </main>
@@ -346,9 +365,13 @@ export default function PromptsContainer({
         </div>
       </footer>
 
+      {showFavorites && <FavoritesDialog items={favorites.items} lang={lang} remove={favorites.toggle} close={()=>setShowFavorites(false)} open={id=>{setShowFavorites(false);updateBrowseState({promptId:id});}}/>}
       {/* Prompt Detail Modal */}
-      {selectedPrompt && (
+      {studioPrompt !== null && <ImageStudio initialPrompt={studioPrompt.text} sourceId={studioPrompt.sourceId} lang={lang} onClose={() => setStudioPrompt(null)} />}
+      {selectedPrompt && studioPrompt === null && (
         <PromptModal
+          {...favoriteProps(selectedPrompt)}
+          onGenerate={text => setStudioPrompt({ text, sourceId: selectedPrompt.id })}
           prompt={selectedPrompt}
           lang={lang}
           onClose={() => { setSelectedPrompt(null); closePrompt(); }}

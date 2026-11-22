@@ -1,4 +1,5 @@
 import { StrictMode } from 'react';
+import { renderToString } from 'react-dom/server';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import PromptsContainer from '@/components/PromptsContainer';
@@ -53,6 +54,18 @@ beforeEach(() => {
 });
 
 describe('Prompt browsing', () => {
+  it('lets CSS distribute individual server-rendered cards before hydration', () => {
+    const html = renderToString(<ToastProvider><PromptsContainer
+      initialPrompts={{ data: [prompt(1, 'First'), prompt(2, 'Second')], pagination }}
+      initialCategories={[]} initialTags={[]}
+    /></ToastProvider>);
+    const root = document.createElement('div');
+    root.innerHTML = html;
+    const grid = root.querySelector('.grid');
+    expect(Array.from(grid?.children ?? [], node => node.textContent)).toEqual(['First', 'Second']);
+    expect(grid).toHaveClass('grid-cols-1', 'sm:grid-cols-2', 'lg:grid-cols-3', 'xl:grid-cols-4');
+  });
+
   it('uses SSR data in Strict Mode, hides NSFW filters and does not refetch on language changes', () => {
     mount();
     expect(screen.getByText('Initial prompt')).toBeInTheDocument();
@@ -180,4 +193,14 @@ describe('Prompt browsing', () => {
     expect(await screen.findByText('Recovered prompt')).toBeInTheDocument();
     error.mockRestore();
   });
+});
+
+it('distinguishes pending counts from zero and removes just one active filter', async () => {
+  const pending = deferred<{success:boolean; data:Prompt[]; pagination:typeof pagination}>();
+  get.mockResolvedValueOnce(response('In Category')).mockReturnValueOnce(pending.promise).mockResolvedValueOnce(response('In Category Again'));
+  mount(); fireEvent.click(screen.getByRole('button',{name:'创意'})); await screen.findByText('In Category');
+  fireEvent.click(screen.getByRole('button',{name:'自然(2)'})); expect(screen.getByText('正在筛选…')).toBeVisible();expect(screen.queryByText('共 0 个提示词')).toBeNull();
+  await act(async()=>pending.resolve({success:true,data:[],pagination:{...pagination,total:0,hasMore:false}}));
+  expect(screen.getByText('共 0 个提示词')).toBeVisible();fireEvent.click(screen.getByRole('button',{name:'移除 自然 ×'}));
+  await screen.findByText('In Category Again'); const url=new URL(location.href);expect(url.searchParams.get('category')).toBe('创意');expect(url.searchParams.has('tag')).toBe(false);
 });

@@ -58,7 +58,12 @@ export default function MobileSearch({
               />
               <input
                 ref={inputRef}
-                type="text"
+                type="text" enterKeyHint="search"
+                onKeyDown={event => {
+                  if (event.key === 'Enter' && !event.nativeEvent.isComposing && event.nativeEvent.keyCode !== 229) {
+                    event.preventDefault(); onClose();
+                  }
+                }}
                 placeholder={t.search}
               maxLength={200}
               aria-label={t.search}
@@ -96,7 +101,7 @@ export default function MobileSearch({
                         hover:text-[#0056b3] active:opacity-70
                         transition-colors whitespace-nowrap"
             >
-              {lang === 'zh' ? '取消' : 'Cancel'}
+              {lang === 'zh' ? '查看结果' : 'View results'}
             </button>
           </div>
         </div>

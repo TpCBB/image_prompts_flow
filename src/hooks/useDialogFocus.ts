@@ -29,6 +29,8 @@ export function useDialogFocus(ref: RefObject<HTMLElement>, onClose: () => void,
       !element.closest('[hidden], [inert]') && getComputedStyle(element).display !== 'none' && getComputedStyle(element).visibility !== 'hidden');
     const focusFirst = () => (focusable()[0] || dialog).focus({ preventScroll: true });
     const onKeyDown = (event: KeyboardEvent) => {
+      // A nested modal owns Escape and Tab until it closes.
+      if (dialog.querySelector('[role="dialog"][aria-modal="true"]')) return;
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeRef.current(); return; }
       if (event.key !== 'Tab') return;
       const elements = focusable();

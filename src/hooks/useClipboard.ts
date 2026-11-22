@@ -58,30 +58,16 @@ export function useClipboard(options: UseClipboardOptions = {}): UseClipboardRet
         textArea.style.position = 'fixed';
         textArea.style.left = '-9999px';
         textArea.style.top = '-9999px';
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        
+        // Keep fallback selection inside the active modal's focus boundary.
+        const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        (opener?.closest('[role="dialog"]') || document.body).appendChild(textArea);
         try {
-          const success = document.execCommand('copy');
-          document.body.removeChild(textArea);
-          
-          if (success) {
-            setCopied(true);
-            timeoutRef.current = setTimeout(() => {
-              setCopied(false);
-            }, resetDelay);
-            return true;
-          }
-          return false;
-        } catch {
-          document.body.removeChild(textArea);
-          return false;
-        }
+          textArea.focus(); textArea.select();
+          if (!document.execCommand('copy')) return false;
+        } finally { textArea.remove(); opener?.focus({ preventScroll: true }); }
+      } else {
+        await navigator.clipboard.writeText(text);
       }
-
-      // Use modern clipboard API
-      await navigator.clipboard.writeText(text);
       setCopied(true);
       
       // Auto-reset after delay

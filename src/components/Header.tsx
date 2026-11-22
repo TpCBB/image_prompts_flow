@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Search, Globe, Sparkles, X } from 'lucide-react';
+import { Search, Globe, Sparkles, ImagePlus, X } from 'lucide-react';
 import { Language, PromptType } from '@/types';
 import { translations } from '@/lib/i18n';
 import MobileSearch from './MobileSearch';
@@ -13,6 +13,7 @@ interface HeaderProps {
   onSearchChange: (query: string) => void;
   promptType: PromptType;
   onPromptTypeChange: (type: PromptType) => void;
+  onGenerate: () => void;
   isHidden?: boolean;
 }
 
@@ -23,6 +24,7 @@ export default function Header({
   onSearchChange,
   promptType,
   onPromptTypeChange,
+  onGenerate,
   isHidden = false,
 }: HeaderProps) {
   const t = translations[lang];
@@ -101,7 +103,10 @@ export default function Header({
             </div>
 
             {/* Right side buttons */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 sm:gap-2">
+              <button onClick={onGenerate} aria-label={lang === 'zh' ? '提示词生图' : 'Image studio'} title={lang === 'zh' ? '提示词生图' : 'Image studio'} className="flex h-9 items-center gap-1.5 rounded-xl bg-blue-50 px-2.5 text-sm font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                <ImagePlus size={17}/><span className="hidden lg:inline">{lang === 'zh' ? '提示词生图' : 'Image studio'}</span>
+              </button>
               {/* Mobile Search Button - Only visible on mobile */}
               <button
                 onClick={() => setIsMobileSearchOpen(true)}

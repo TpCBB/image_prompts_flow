@@ -286,3 +286,9 @@ body {
 .animate-slide-down {
   animation: slide-down 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
+
+/* Subtle paper grid keeps the empty image stage visible in both themes. */
+.studio-paper {
+  background-image: radial-gradient(rgba(128, 142, 165, .20) .8px, transparent .8px);
+  background-size: 18px 18px;
+}

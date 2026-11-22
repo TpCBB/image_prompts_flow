@@ -1,7 +1,8 @@
 'use client';
 
+import { promptDisplay } from '@/lib/prompt-display';
 import { useEffect, useId, useRef, useState } from 'react';
-import { X, Copy, Check, Share2, ChevronDown } from 'lucide-react';
+import { X, Copy, Check, Share2, ChevronDown, Sparkles } from 'lucide-react';
 import { Prompt, Language } from '@/types';
 import { translations } from '@/lib/i18n';
 import { getImageUrl } from '@/lib/config';
@@ -10,9 +11,13 @@ import { isNsfwLabel } from '@/lib/content-visibility';
 import { promptShareUrl } from '@/lib/browse-state';
 import { useDialogFocus } from '@/hooks/useDialogFocus';
 
-interface PromptModalProps {
+import { FavoriteButton, type FavoriteProps } from './Favorites';
+import { ReferenceHint } from './TemplateTools';
+
+interface PromptModalProps extends FavoriteProps {
   prompt: Prompt;
   lang: Language;
+  onGenerate?: (text: string) => void;
   onClose: () => void;
 }
 
@@ -31,7 +36,7 @@ const shareOptions = [
   },
 ];
 
-export default function PromptModal({ prompt, lang, onClose }: PromptModalProps) {
+export default function PromptModal({ prompt, lang, favorite, onFavorite, onClose, onGenerate }: PromptModalProps) {
   const [showShareMenu, setShowShareMenu] = useState(false);
   const shareMenuRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -43,12 +48,11 @@ export default function PromptModal({ prompt, lang, onClose }: PromptModalProps)
   const t = translations[lang];
 
   // Use custom hook for clipboard operations
-  const { copy, copied } = useClipboard({ resetDelay: 2000 });
-  const { copy: copyLink, copied: linkCopied } = useClipboard({ resetDelay: 2000 });
+  const { copy, copied } = useClipboard();
+  const { copy: copyLink, copied: linkCopied } = useClipboard();
 
   // 根据语言选择显示的标题和提示词（英文优先，没有则回退到中文）
-  const displayTitle = lang === 'en' && prompt.title_en ? prompt.title_en : prompt.title;
-  const displayPrompt = lang === 'en' && prompt.prompt_en ? prompt.prompt_en : prompt.prompt;
+  const { title: displayTitle, text: displayPrompt } = promptDisplay(prompt, lang);
 
   // 点击外部关闭分享菜单
   useEffect(() => {
@@ -197,6 +201,8 @@ export default function PromptModal({ prompt, lang, onClose }: PromptModalProps)
             </div>
           </div>
 
+        <ReferenceHint id={prompt.id} lang={lang}/>
+        <FavoriteButton lang={lang} favorite={favorite} onFavorite={onFavorite}/>
           {/* 标签 - 过滤重复 */}
           <div className="px-6 py-3 flex flex-wrap gap-2 border-b border-gray-100 dark:border-gray-800">
             {!isNsfwLabel(prompt.category) && <span className="px-3 py-1 rounded-full text-[12px] font-medium
@@ -246,8 +252,10 @@ export default function PromptModal({ prompt, lang, onClose }: PromptModalProps)
 
           {/* 底部按钮 - 液态玻璃风格 */}
           <div className="p-6 pt-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
-            {/* 复制按钮 */}
-            <button
+            {prompt.prompt_type === 'image' && onGenerate ? <button
+              onClick={() => onGenerate(displayPrompt)}
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#007AFF] text-sm font-semibold text-white hover:bg-blue-600"
+            ><Sparkles size={16}/>{lang === 'zh' ? '用此提示词生成' : 'Generate with this prompt'}</button> : <button
               onClick={handleCopy}
               className={`w-full h-12 rounded-2xl text-[14px] font-medium
                          backdrop-blur-xl border
@@ -268,7 +276,7 @@ export default function PromptModal({ prompt, lang, onClose }: PromptModalProps)
                   {t.copyPrompt}
                 </span>
               )}
-            </button>
+            </button>}
 
             {/* Grok 和 Gemini 链接按钮 */}
             <div className="flex gap-3">

@@ -69,3 +69,13 @@ describe('Gallery SQL', () => {
     expect(after.rows[0].count).toBe(before.rows[0].count);
   });
 });
+
+it('reclassifies just the two reviewed originals and tolerates repeated application', async () => {
+  await db.exec(`INSERT INTO public.prompts (id,title,prompt,prompt_type,author,category) VALUES
+    (1115,'修复老照片','portrait_restoration','functional','Author','Design'),
+    (1116,'创建"高级设计感"文字卡片报告','AI网页生成提示词','image','Author','Design'),
+    (1117,'修复老照片','portrait_restoration','functional','Author','Design')`);
+  const sql = await readFile('supabase/reviewed-prompt-types.sql','utf8'); await db.exec(sql);await db.exec(sql);
+  const { rows } = await db.query('SELECT prompt_type, mode FROM public.gallery_prompts WHERE id IN (1115,1116,1117) ORDER BY id');
+  expect(rows).toEqual([{prompt_type:'image',mode:'edit'},{prompt_type:'functional',mode:'generate'},{prompt_type:'functional',mode:'generate'}]);
+});

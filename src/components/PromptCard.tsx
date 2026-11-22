@@ -1,5 +1,6 @@
 "use client";
 
+import { promptDisplay } from '@/lib/prompt-display';
 import { useState } from "react";
 import { Copy, Check, ExternalLink, FileText } from "lucide-react";
 import { Prompt, Language } from "@/types";
@@ -8,7 +9,10 @@ import { getImageUrl } from "@/lib/config";
 import { useImageLoader, useClipboard } from "@/hooks";
 import { isNsfwLabel } from "@/lib/content-visibility";
 
-interface PromptCardProps {
+import { FavoriteButton, type FavoriteProps } from './Favorites';
+import { ReferenceHint } from './TemplateTools';
+
+interface PromptCardProps extends FavoriteProps {
   prompt: Prompt;
   lang: Language;
   onClick?: () => void;
@@ -16,24 +20,23 @@ interface PromptCardProps {
 
 const FALLBACK_IMAGE = "/placeholder.svg";
 
-export default function PromptCard({ prompt, lang, onClick }: PromptCardProps) {
+export default function PromptCard({ prompt, lang, favorite, onFavorite, onClick }: PromptCardProps) {
   const [expanded, setExpanded] = useState(false);
   const t = translations[lang];
 
   // Use custom hooks for image loading and clipboard
   const originalSrc = prompt.preview ? getImageUrl(prompt.preview) : null;
   const thumbnailSrc = prompt.preview_variants?.[0] ? getImageUrl(prompt.preview_variants[0].path) : originalSrc;
-  const { imageSrc, isLoaded, imgRef, onLoad, onError } = useImageLoader({
+  const { imageSrc, imgRef, onLoad, onError } = useImageLoader({
     src: thumbnailSrc,
     fallbackSrc: FALLBACK_IMAGE,
     fallbackSources: originalSrc && thumbnailSrc !== originalSrc ? [originalSrc, FALLBACK_IMAGE] : [FALLBACK_IMAGE],
   });
 
-  const { copy, copied } = useClipboard({ resetDelay: 2000 });
+  const { copy, copied } = useClipboard();
 
   // 根据语言选择显示的标题和提示词（英文优先，没有则回退到中文）
-  const displayTitle = lang === 'en' && prompt.title_en ? prompt.title_en : prompt.title;
-  const displayPrompt = lang === 'en' && prompt.prompt_en ? prompt.prompt_en : prompt.prompt;
+  const { title: displayTitle, text: displayPrompt } = promptDisplay(prompt, lang);
 
   const handleCopy = async (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -70,9 +73,7 @@ export default function PromptCard({ prompt, lang, onClick }: PromptCardProps) {
               width={prompt.preview_width || 4}
               height={prompt.preview_height || 3}
               alt={prompt.title}
-              className={`w-full h-full object-cover
-                         transition-opacity duration-200 ease-out
-                         ${isLoaded ? "opacity-100" : "opacity-0"}`}
+              className="w-full h-full object-cover"
               loading="lazy"
               decoding="async"
               onLoad={onLoad}
@@ -85,14 +86,6 @@ export default function PromptCard({ prompt, lang, onClick }: PromptCardProps) {
             </div>
           )}
         </div>
-        {/* 骨架屏 - 绝对定位覆盖，添加淡出动画（仅有图片时显示） */}
-        {prompt.preview && (
-          <div 
-            className={`absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800
-                       transition-opacity duration-200 ease-out
-                       ${isLoaded ? "opacity-0 pointer-events-none" : "opacity-100 animate-pulse"}`}
-          />
-        )}
         {/* Category Badge - Apple 风格毛玻璃 */}
         {!isNsfwLabel(prompt.category) && <div className="absolute top-3 right-3">
           <span
@@ -128,6 +121,8 @@ export default function PromptCard({ prompt, lang, onClick }: PromptCardProps) {
           {expanded ? displayPrompt : truncatedPrompt}
         </button>
 
+        <ReferenceHint id={prompt.id} lang={lang}/>
+        <FavoriteButton lang={lang} favorite={favorite} onFavorite={onFavorite}/>
         {/* Author */}
         <div className="flex items-center mt-3 mb-4">
           <span className="text-[12px] text-gray-400 dark:text-gray-500 font-medium">

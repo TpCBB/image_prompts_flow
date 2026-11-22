@@ -30,6 +30,7 @@ export default function TagFilter({
 
   return (
     <section aria-label={t.allTags} className="py-3">
+      {visibleTags.length > 0 && <p className="mb-2 text-xs text-gray-500">{lang==='zh'?'标签数字为当前类型全库数量，不随其他筛选变化。':'Tag counts cover this entire prompt type, before other filters.'}</p>}
       {expanded && <input type="search" aria-label={t.searchTags} placeholder={t.searchTags} value={query} onChange={(event) => setQuery(event.target.value)} className="mb-3 w-full sm:max-w-xs rounded-xl border border-gray-300 dark:border-gray-700 bg-white/70 dark:bg-gray-900 px-3 py-2 text-sm" />}
       <div id={tagsId} className="flex flex-wrap gap-2">
       <button
