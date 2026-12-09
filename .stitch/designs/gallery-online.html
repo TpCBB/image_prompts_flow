@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Image Prompts — 探索图库 · Public Online Edition</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#8a1a12",
+            "outline-variant": "#424849",
+            "primary-container": "#182b30",
+            "on-secondary": "#043639",
+            "surface-tint": "#b5cad0",
+            "on-secondary-fixed": "#002022",
+            "primary-fixed-dim": "#b5cad0",
+            "surface-container": "#1f201d",
+            "tertiary-container": "#590001",
+            "inverse-surface": "#e4e2dd",
+            "on-error": "#690005",
+            "error": "#ffb4ab",
+            "secondary-fixed": "#beebee",
+            "inverse-primary": "#4e6167",
+            "secondary": "#a3ced2",
+            "on-error-container": "#ffdad6",
+            "primary-fixed": "#d1e6ed",
+            "secondary-container": "#244f52",
+            "on-tertiary": "#690001",
+            "surface": "#131411",
+            "inverse-on-surface": "#30312d",
+            "primary": "#b5cad0",
+            "sea-pine-lift": "#1E5054",
+            "surface-variant": "#343532",
+            "deep-oxblood": "#7B241E",
+            "muted-stone": "#9EA6A3",
+            "surface-dim": "#131411",
+            "surface-container-lowest": "#0d0f0c",
+            "on-background": "#e4e2dd",
+            "background": "#131411",
+            "error-container": "#93000a",
+            "on-primary-fixed": "#0a1e23",
+            "on-secondary-container": "#95c0c3",
+            "tertiary": "#ffb4a9",
+            "outline": "#8c9293",
+            "surface-bright": "#393936",
+            "on-primary": "#203338",
+            "on-surface": "#e4e2dd",
+            "secondary-fixed-dim": "#a3ced2",
+            "pure-ivory": "#F4F3EF",
+            "on-tertiary-fixed": "#410000",
+            "on-secondary-fixed-variant": "#224d50",
+            "on-primary-container": "#7f9399",
+            "tertiary-fixed": "#ffdad5",
+            "on-primary-fixed-variant": "#374a4f",
+            "surface-container-high": "#292a27",
+            "on-tertiary-container": "#ed6251",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "abyssal-shadow": "#112024",
+            "surface-container-low": "#1b1c19",
+            "on-surface-variant": "#c2c7c9",
+            "surface-container-highest": "#343532"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["\"JetBrains Mono, monospace\""],
+            "headline-lg": ["\"Noto Serif SC, Georgia, serif\""],
+            "body-md": ["\"Inter, sans-serif\""],
+            "headline-sm": ["\"Noto Serif SC, Georgia, serif\""],
+            "body-sm": ["\"Inter, sans-serif\""],
+            "headline-md": ["\"Noto Serif SC, Georgia, serif\""],
+            "label-sm": ["\"JetBrains Mono, monospace\""],
+            "body-lg": ["\"Inter, sans-serif\""]
+          },
+          "fontSize": {
+            "label-md": ["13px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      user-select: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-primary-container text-on-surface font-body-md antialiased selection:bg-deep-oxblood selection:text-pure-ivory">
+<div class="flex min-h-screen w-full">
+<!-- Collapsible Left Navigation Rail (SideNavBar) -->
+<aside class="hidden md:flex flex-col justify-between h-screen w-64 shrink-0 sticky top-0 left-0 px-space-md py-space-lg bg-primary-container dark:bg-primary-container border-r border-outline-variant dark:border-outline-variant z-30" id="sidebar">
+<div class="flex flex-col gap-space-xl">
+<!-- Top Brand Masthead -->
+<div class="flex items-start justify-between px-space-sm">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-xl bg-abyssal-shadow border border-outline-variant flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-[18px]">cc_attribution</span>
+</div>
+<span class="text-headline-sm font-headline-sm text-pure-ivory dark:text-pure-ivory tracking-tight">AI Image Prompts</span>
+</div>
+<div class="inline-flex items-center gap-1.5 self-start px-2 py-0.5 rounded-lg bg-secondary-container/50 border border-outline-variant/60">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary">ONLINE · 公网版</span>
+</div>
+</div>
+</div>
+<!-- Primary Navigation Items -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-xl text-pure-ivory dark:text-pure-ivory border-l-2 border-tertiary dark:border-tertiary bg-abyssal-shadow/60 transition-colors duration-200 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory" href="#">
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-container" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-body-md text-body-md font-medium">探索图库 Explore</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant transition-colors duration-200 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span class="font-body-md text-body-md">功能提示词 Functional</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant transition-colors duration-200 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory" href="#">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+<span class="font-body-md text-body-md">我的收藏 Saved (12)</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-xl text-on-surface-variant dark:text-on-surface-variant transition-colors duration-200 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory" href="#">
+<span class="material-symbols-outlined text-[20px]">brush</span>
+<span class="font-body-md text-body-md">提示词生图 Studio</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Utility Cluster -->
+<div class="flex flex-col gap-space-xs pt-space-md border-t border-outline-variant/40">
+<button class="flex items-center justify-between px-space-md py-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant transition-colors duration-200 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory" type="button">
+<span class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px]">translate</span>
+<span class="font-label-md text-label-md">中 / EN</span>
+</span>
+<span class="font-label-sm text-label-sm text-muted-stone">ZH</span>
+</button>
+<a class="flex items-center justify-between px-space-md py-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant transition-colors duration-200 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory" href="#">
+<span class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span class="font-label-md text-label-md">Share</span>
+</span>
+<span class="font-label-sm text-label-sm text-muted-stone">GitHub</span>
+</a>
+<div class="flex items-center justify-between px-space-md py-2 rounded-xl text-on-surface-variant dark:text-on-surface-variant">
+<span class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px]">keyboard_command_key</span>
+<span class="font-label-md text-label-md">⌘K</span>
+</span>
+<span class="font-label-sm text-label-sm text-muted-stone">Spotlight</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="flex-1 flex flex-col min-w-0 bg-primary-container">
+<!-- Sticky Top Command Bar (TopNavBar) -->
+<header class="sticky top-0 z-40 flex items-center justify-between w-full px-space-lg py-space-sm bg-primary-container dark:bg-primary-container border-b border-outline-variant dark:border-outline-variant">
+<!-- Left: Mobile Brand + Spotlight Search -->
+<div class="flex items-center gap-space-md flex-1 max-w-2xl">
+<button aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200" id="mobileMenuBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-[18px] text-muted-stone absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-14 py-2 rounded-xl bg-abyssal-shadow border border-outline-variant/70 text-pure-ivory placeholder:text-muted-stone font-body-md text-body-md focus:outline-none focus:border-primary transition-colors duration-200" id="spotlightSearch" placeholder="搜索提示词、摄影风格、模型或标签…" type="text"/>
+<kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-high border border-outline-variant/60 font-label-sm text-label-sm text-muted-stone absolute right-3 top-1/2 -translate-y-1/2">⌘K</kbd>
+</div>
+</div>
+<!-- Right-Aligned Action Cluster -->
+<div class="flex items-center gap-space-sm ml-space-md">
+<button class="hidden sm:inline-flex items-center gap-space-xs px-3 py-2 rounded-xl bg-abyssal-shadow/70 border border-outline-variant/70 text-on-surface-variant font-label-md text-label-md transition-colors duration-200 hover:bg-surface-container-high hover:text-pure-ivory" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>标签筛选 · 49</span>
+</button>
+<button class="p-2 rounded-xl bg-abyssal-shadow/70 border border-outline-variant/70 text-on-surface-variant transition-colors duration-200 hover:bg-surface-container-high hover:text-pure-ivory" id="densityToggle" title="切换视图密度" type="button">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+</button>
+<a class="inline-flex items-center gap-space-xs px-4 py-2 rounded-xl bg-on-tertiary-fixed-variant hover:bg-deep-oxblood text-pure-ivory font-body-md text-body-md font-medium transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span>提示词生图</span>
+</a>
+</div>
+</header>
+<!-- Editorial Discovery Strip (Compact Header) -->
+<section class="px-space-lg pt-space-lg pb-space-md flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-pure-ivory">提示词图库</h1>
+<p class="font-body-sm text-body-sm text-muted-stone">1,039 组精选 AI 视觉提示词 · 每日更新</p>
+</div>
+<!-- Horizontal Scrollable Category Filter Pills -->
+<div class="flex items-center gap-space-sm overflow-x-auto no-scrollbar pb-1" id="categoryPills">
+<button class="category-pill shrink-0 px-3.5 py-1.5 rounded-full bg-pure-ivory text-on-primary-fixed font-body-sm text-body-sm font-medium transition-colors duration-200" data-category="全部" type="button">全部</button>
+<button class="category-pill shrink-0 px-3.5 py-1.5 rounded-full bg-abyssal-shadow border border-outline-variant/60 text-on-surface-variant hover:text-pure-ivory hover:bg-surface-container-high font-body-sm text-body-sm transition-colors duration-200" data-category="摄影" type="button">摄影</button>
+<button class="category-pill shrink-0 px-3.5 py-1.5 rounded-full bg-abyssal-shadow border border-outline-variant/60 text-on-surface-variant hover:text-pure-ivory hover:bg-surface-container-high font-body-sm text-body-sm transition-colors duration-200" data-category="插画" type="button">插画</button>
+<button class="category-pill shrink-0 px-3.5 py-1.5 rounded-full bg-abyssal-shadow border border-outline-variant/60 text-on-surface-variant hover:text-pure-ivory hover:bg-surface-container-high font-body-sm text-body-sm transition-colors duration-200" data-category="3D 渲染" type="button">3D 渲染</button>
+<button class="category-pill shrink-0 px-3.5 py-1.5 rounded-full bg-abyssal-shadow border border-outline-variant/60 text-on-surface-variant hover:text-pure-ivory hover:bg-surface-container-high font-body-sm text-body-sm transition-colors duration-200" data-category="极简建筑" type="button">极简建筑</button>
+<button class="category-pill shrink-0 px-3.5 py-1.5 rounded-full bg-abyssal-shadow border border-outline-variant/60 text-on-surface-variant hover:text-pure-ivory hover:bg-surface-container-high font-body-sm text-body-sm transition-colors duration-200" data-category="胶片人像" type="button">胶片人像</button>
+<button class="category-pill shrink-0 px-3.5 py-1.5 rounded-full bg-abyssal-shadow border border-outline-variant/60 text-on-surface-variant hover:text-pure-ivory hover:bg-surface-container-high font-body-sm text-body-sm transition-colors duration-200" data-category="产品设计" type="button">产品设计</button>
+<button class="category-pill shrink-0 px-3.5 py-1.5 rounded-full bg-abyssal-shadow border border-outline-variant/60 text-on-surface-variant hover:text-pure-ivory hover:bg-surface-container-high font-body-sm text-body-sm transition-colors duration-200" data-category="创意视觉" type="button">创意视觉</button>
+<div class="h-4 w-px bg-outline-variant/60 shrink-0 mx-1"></div>
+<button class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-abyssal-shadow border border-outline-variant/60 text-secondary hover:text-pure-ivory hover:border-secondary/60 font-label-sm text-label-sm transition-colors duration-200" id="varToggle" type="button">
+<span class="material-symbols-outlined text-[15px]">code</span>
+<span>含变量模板</span>
+</button>
+</div>
+</section>
+<!-- Edge-to-Edge 4-Column Masonry Gallery -->
+<main class="flex-1 px-space-lg pb-space-xl">
+<div class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-gutter space-y-gutter" id="masonryGrid">
+<!-- Card 1: 雨夜东京胶片街角 -->
+<article class="gallery-card break-inside-avoid group" data-category="摄影">
+<div class="relative overflow-hidden rounded-full bg-abyssal-shadow">
+<img class="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="An atmospheric 35mm analog film photograph of a quiet Tokyo backstreet corner on a rainy night. Wet asphalt reflects warm lantern light and muted cyan neon signs, with a lone pedestrian holding a transparent umbrella. Shot in an editorial darkroom aesthetic with deep abyssal slate shadows, subtle film grain, and warm stone highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCflVJKMFvse4b3QxodJJ5s6MP6J664V4oKp3wezyeMEy91Ke-8YJz0npAeRbJl4pWtS_8Jo-tvNZQSeWHA3EfQY4_oMoo2yIh_L1kd7mmZDt7sohrpOilQWsc_DwWftevA5W_eU0odMm3tb_r7J9ajJjs84gX4VasTfImSAg0dkT6VHd5psbRGY28EZpzGPsXf8vkDtU2fLNUFkRqTPN5iZbACyOSRzDM9dnFCqb966CeUOviQnFs1cdDapij3xrA"/>
+</div>
+<div class="flex items-center justify-between pt-2 px-1">
+<div class="flex items-center gap-2 min-w-0">
+<h2 class="font-body-sm text-body-sm text-pure-ivory truncate">雨夜东京胶片街角</h2>
+<span class="font-label-sm text-label-sm text-muted-stone shrink-0">· 摄影</span>
+</div>
+<button class="copy-prompt-btn p-1 rounded text-muted-stone hover:text-pure-ivory transition-colors" data-prompt="35mm film photography, rainy Tokyo street corner at night, wet asphalt reflections, warm izakaya lantern glow, moody teal shadows, Kodak Portra 800 --ar 3:4" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 2: 深海孤舟极简俯拍 (FEATURED HOVERED STATE) -->
+<article class="gallery-card break-inside-avoid group" data-category="创意视觉">
+<div class="relative overflow-hidden rounded-full bg-abyssal-shadow">
+<img class="w-full aspect-[4/5] object-cover" data-alt="A minimalist aerial top-down photograph of a single tiny wooden boat drifting across vast, calm deep-sea twilight waters. The ocean surface is rendered in deep abyssal slate and sea-pine teal tones with gentle ripples catching soft silver moonlight. Editorial darkroom aesthetic, high-contrast negative space, serene and contemplative mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAqK_UmuvR4nyv6sf3J3Fc6rlgXdjhZMbS2bHnaMIv9fwcgF59jcjRmwxYDTfdXOIOcgdoYKuC93vXJjGkfCx_GnsB89e-7VNlI5BldlohGM-HYX9Bsi98WNoHsGtUSROWm7KZEVUhMY7TuphPYoq4BlGXGpYRMzJGMRevb5Ih_1oRvPXwWkdyfpOQ5-WurOS19k85xHx-QihPmcx9wLLZ0-qGplocSIRdaCfkz16quVlpEtFwkesYrrD-VaZzSCg"/>
+<!-- Darkroom Hover Overlay UX (Always visible on this featured card to demonstrate UX) -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/95 via-abyssal-shadow/55 to-transparent flex flex-col justify-between p-4">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-lg bg-abyssal-shadow/85 border border-outline-variant/60 font-label-sm text-label-sm text-pure-ivory backdrop-blur-sm">创意视觉</span>
+<button class="w-8 h-8 rounded-full bg-abyssal-shadow/85 border border-outline-variant/60 flex items-center justify-center text-on-tertiary-container hover:bg-surface-container-high transition-colors" title="收藏" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="flex flex-col gap-3">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-pure-ivory">深海孤舟极简俯拍</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Midjourney v6.1 · --ar 4:5</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="copy-prompt-btn flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-abyssal-shadow/90 border border-outline-variant/70 text-pure-ivory font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" data-prompt="Minimalist aerial top-down shot of a solitary wooden boat on vast deep abyssal ocean, sea-pine teal water, soft twilight, negative space --ar 4:5" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>复制提示词</span>
+</button>
+<a class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-on-tertiary-fixed-variant hover:bg-deep-oxblood text-pure-ivory font-label-sm text-label-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined text-[15px]">auto_awesome</span>
+<span>同款生图</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3: 粗野主义混凝土光影建筑 -->
+<article class="gallery-card break-inside-avoid group" data-category="极简建筑">
+<div class="relative overflow-hidden rounded-full bg-abyssal-shadow">
+<img class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="An architectural photograph of a monumental brutalist raw concrete gallery interior bathed in sharp geometric shafts of late afternoon sunlight. Deep abyssal shadows contrast against warm limestone-toned concrete textures. Minimalist editorial composition with clean lines, museum-grade quietude, and dramatic chiaroscuro lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxtPlMWgGobF7fclTefksVeR3tWUAw2VzWC3cjaM6svy4N1OBn8iis1kML8hr4drijTqqIqyz9fwlLKj_y6Y2sWCppVI_yaJMwJvd4mADfVeX8f-z_oFzw1L13CWem_345pww4aw4KioULuXxmm4tpM_7M4viuz_cDtJkPeySMQxnAq23hJqKNzjc8E1W0eRurmTJujGr0Q-VECwCY3xkWTd5m6_VbozOSvAsVLAdhKfG_vNVhj7zzwUfeHVfymhQ"/>
+</div>
+<div class="flex items-center justify-between pt-2 px-1">
+<div class="flex items-center gap-2 min-w-0">
+<h2 class="font-body-sm text-body-sm text-pure-ivory truncate">粗野主义混凝土光影建筑</h2>
+<span class="font-label-sm text-label-sm text-muted-stone shrink-0">· 极简建筑</span>
+</div>
+<button class="copy-prompt-btn p-1 rounded text-muted-stone hover:text-pure-ivory transition-colors" data-prompt="Brutalist raw concrete architecture interior, sharp geometric sunlight beams, deep chiaroscuro shadows, warm limestone texture, editorial photography --ar 4:3" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 4: 宋代陶瓷茶器静物 -->
+<article class="gallery-card break-inside-avoid group" data-category="产品设计">
+<div class="relative overflow-hidden rounded-full bg-abyssal-shadow">
+<img class="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A serene still-life studio photograph of Song Dynasty celadon ceramic tea vessels arranged on a dark slate stone plinth. Soft diffused side lighting highlights the subtle crackle glaze in muted sea-pine celadon and warm ivory tones. Minimalist editorial darkroom aesthetic with deep shadows and refined tactile materiality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgxCg-1cbbVwHx9j-WSIlSIvvrmXOY4EvouN7epj1gaKXfT6l4nBkT5kouci5ewilMAKzxkZ2cqoQ75NHzibFoZFuGc60zzqN9NRd4P17m-Xm9aeT79SofVCGBsG3ldHthqMcBJfyMo9OXBomnaTo2Ar-68q7Lf9I7vpCt2FfEVNIKYKKCE-7Va-5ZZfl6HV54M3I1AsnXadkMA3uvtY-yA6AM_hiO2z7OfpVdQRXpZ_ZDSuX6z7pkMUm8Gq2rj-s"/>
+</div>
+<div class="flex items-center justify-between pt-2 px-1">
+<div class="flex items-center gap-2 min-w-0">
+<h2 class="font-body-sm text-body-sm text-pure-ivory truncate">宋代陶瓷茶器静物</h2>
+<span class="font-label-sm text-label-sm text-muted-stone shrink-0">· 产品设计</span>
+</div>
+<button class="copy-prompt-btn p-1 rounded text-muted-stone hover:text-pure-ivory transition-colors" data-prompt="Song Dynasty celadon ceramic tea set on dark slate stone, soft diffused side lighting, subtle crackle glaze, minimalist darkroom still life --ar 3:4" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 5: 霓虹雾气赛博巷道 -->
+<article class="gallery-card break-inside-avoid group" data-category="3D 渲染">
+<div class="relative overflow-hidden rounded-full bg-abyssal-shadow">
+<img class="w-full aspect-[2/3] object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A cinematic 3D render of a narrow futuristic alleyway shrouded in dense mist and volumetric fog. Deep sea-pine teal ambient lighting is punctuated by distant vermilion crimson signage reflecting off wet metallic surfaces. Moody, atmospheric darkroom aesthetic with crisp architectural detail and cinematic depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsp670e8nfNm0Q5vYeV_lueA_v4AUD2pxQCUINPPkLl-Hklr3_gHqyeR8XhLBwlq3rn06UPye6IAm56BjiUPygXbHZLMEP7Jb5Faqr7VxjWpOtPg3QtigL3kcR1vOC9tn5aIkurZ-4sDskwzxJHphCKSP_fmFcfeiG7o-2CKd0sjDa0uW5GKNI46TzQWxaivhVzYZHTIlY3NUbBzJXKLfKbp3IYZkUPZLri_MYszObKW-PoAybLzIn62tqCQSjAaw"/>
+</div>
+<div class="flex items-center justify-between pt-2 px-1">
+<div class="flex items-center gap-2 min-w-0">
+<h2 class="font-body-sm text-body-sm text-pure-ivory truncate">霓虹雾气赛博巷道</h2>
+<span class="font-label-sm text-label-sm text-muted-stone shrink-0">· 3D 渲染</span>
+</div>
+<button class="copy-prompt-btn p-1 rounded text-muted-stone hover:text-pure-ivory transition-colors" data-prompt="Octane 3D render, misty futuristic narrow alley, volumetric fog, deep teal ambient light, vermilion crimson neon reflections, cinematic --ar 2:3" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 6: 植物标本水彩图谱 -->
+<article class="gallery-card break-inside-avoid group" data-category="插画">
+<div class="relative overflow-hidden rounded-full bg-abyssal-shadow">
+<img class="w-full aspect-[4/5] object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="An editorial botanical specimen illustration rendered in delicate watercolor and fine ink on aged warm ivory archival paper. Deep sea-pine leaves and vermilion seed pods are meticulously detailed with Latin-style annotations. Set against a darkroom slate backdrop, blending classical natural history elegance with modern minimalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA17HxlfOiIJDlFrdI_KkRLAVBXGxxAJUkgCLCburc462SkApumhEGbVv_mZQB2SfQKrlN4aOd9aAMEqc1U4z76iP51TwzG7aahS6ZzctGpKvqfiUtbBd7_hV_p1vzfJ_OAq9RuyuH5b-kX33vHVlN-TaHBnYjGb_8_XPQFMD6jERtUoBl532Iskp6vmhTLEpyg2ZxtWySKwcsK01SeOrrNJypT89C2hXH0aJgIKUoZsip9rH5m7wdqBKyvfXjFAwo"/>
+</div>
+<div class="flex items-center justify-between pt-2 px-1">
+<div class="flex items-center gap-2 min-w-0">
+<h2 class="font-body-sm text-body-sm text-pure-ivory truncate">植物标本水彩图谱</h2>
+<span class="font-label-sm text-label-sm text-muted-stone shrink-0">· 插画</span>
+</div>
+<button class="copy-prompt-btn p-1 rounded text-muted-stone hover:text-pure-ivory transition-colors" data-prompt="Botanical specimen watercolor and fine ink illustration on warm ivory archival paper, sea-pine foliage, vermilion berries, scientific editorial style --ar 4:5" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 7: 极简螺旋楼梯光影 -->
+<article class="gallery-card break-inside-avoid group" data-category="极简建筑">
+<div class="relative overflow-hidden rounded-full bg-abyssal-shadow">
+<img class="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A dramatic upward architectural photograph of a sculptural spiral staircase in a minimalist museum. Smooth warm stone balustrades curve gracefully into deep abyssal slate shadows, illuminated by a soft overhead skylight. Clean geometric rhythm, editorial monochrome-tinted darkroom palette, and serene spatial balance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxVLoaFcIK5A6es0q3S3bUXxvEzaXWIj5HPNFrJT64ylC4e-IBSmjWeswug6niWq85SC-jvVDBr7As2tSyNd0Q4RRPzIRXbjRirHcxgZ9ecX5YBtIOeUkyUBEt8db-o2MBcHU3ri4x1gmKbnynN3h1UxNPBdH2Iu7ge5C9DwukUICyEAntp_YbK0lpclhPmeNSoY1WaFJ3SOYwXkdLF8qcmOgRwtYARzOb_cQhXWuuytYhDH9ty7_TNWKbQGv2ZEM"/>
+</div>
+<div class="flex items-center justify-between pt-2 px-1">
+<div class="flex items-center gap-2 min-w-0">
+<h2 class="font-body-sm text-body-sm text-pure-ivory truncate">极简螺旋楼梯光影</h2>
+<span class="font-label-sm text-label-sm text-muted-stone shrink-0">· 极简建筑</span>
+</div>
+<button class="copy-prompt-btn p-1 rounded text-muted-stone hover:text-pure-ivory transition-colors" data-prompt="Minimalist sculptural spiral staircase looking up, warm stone curves, deep slate shadows, soft overhead skylight, architectural photography --ar 3:4" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 8: 复古胶片海边列车 -->
+<article class="gallery-card break-inside-avoid group" data-category="胶片人像">
+<div class="relative overflow-hidden rounded-full bg-abyssal-shadow">
+<img class="w-full aspect-[16/10] object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A nostalgic 35mm film portrait inside a vintage coastal train at dusk. A young traveler gazes out the window toward the deep sea-pine ocean horizon, softly lit by warm tungsten cabin light. Subtle analog grain, muted warm stone and abyssal teal color grading, evoking quiet cinematic solitude." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5L095S0gqtD5PP_coaK0wibbDNJlne5C39UGFK_5dEedh5KCBWjt9iP9NUBEVctrsDMDdT6EbZt0VkKWb3r2XyYBtgr7ZQ04shUQY80pwJE-WCGvNIjXPsXp-yXE1yqENcf8b5KrthVfSXRUOjQRo1btIURdB9UOsWa01IGupz7CmxcIeteJFfdS-xaiCzXoTP1M39sJMwzMR_VibpWeQrFFVoD3cKjxJg4RzHysolYo2q2uvetdimCzhxjB0Z2A"/>
+</div>
+<div class="flex items-center justify-between pt-2 px-1">
+<div class="flex items-center gap-2 min-w-0">
+<h2 class="font-body-sm text-body-sm text-pure-ivory truncate">复古胶片海边列车</h2>
+<span class="font-label-sm text-label-sm text-muted-stone shrink-0">· 胶片人像</span>
+</div>
+<button class="copy-prompt-btn p-1 rounded text-muted-stone hover:text-pure-ivory transition-colors" data-prompt="35mm film portrait inside vintage coastal train at dusk, traveler looking at ocean horizon, warm tungsten light, Cinestill 800T --ar 16:10" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 9: 液态金属雕塑静物 -->
+<article class="gallery-card break-inside-avoid group" data-category="3D 渲染">
+<div class="relative overflow-hidden rounded-full bg-abyssal-shadow">
+<img class="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A sleek 3D studio render of an organic liquid metal sculpture hovering above a matte abyssal slate pedestal. The brushed chrome surface reflects subtle sea-pine teal and warm ivory studio rim lights. Minimalist contemporary art aesthetic with razor-sharp reflections and tranquil darkroom atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtcHUsxRlJrBN1dgrz_flRvBUEUGReakMEv6bixU0MqIFV0MPUPlyrXsqGN4Grxsz8iNDWMBzMQ35V8o--L6e6YZnXPYzl9nZqqEuNmxR9DUMQyfv2Y-i4TSG74sp2JjcVdnHmrIJMmmzXRTNMnkJJ5y9VC3hlbldJsUT0vvfD5M_OqYlnFSQ7vUM0wYum3qgI_qjPwvVLujZGzax_eniJbFYjwR7f_c6WaLEilvp2NGwvUINQgMfQqHdnwvVUfEg"/>
+</div>
+<div class="flex items-center justify-between pt-2 px-1">
+<div class="flex items-center gap-2 min-w-0">
+<h2 class="font-body-sm text-body-sm text-pure-ivory truncate">液态金属雕塑静物</h2>
+<span class="font-label-sm text-label-sm text-muted-stone shrink-0">· 3D 渲染</span>
+</div>
+<button class="copy-prompt-btn p-1 rounded text-muted-stone hover:text-pure-ivory transition-colors" data-prompt="3D render of organic liquid metal sculpture on matte dark slate pedestal, brushed chrome, sea-pine teal rim light, minimalist gallery --ar 1:1" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 10: 晨雾灯塔胶片 -->
+<article class="gallery-card break-inside-avoid group" data-category="摄影">
+<div class="relative overflow-hidden rounded-full bg-abyssal-shadow">
+<img class="w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A medium-format analog photograph of a solitary stone lighthouse standing on a rugged cliff enveloped in early morning sea mist. Soft diffused dawn light filters through the fog, illuminating the weathered ivory tower and a faint vermilion beacon against deep abyssal ocean waves. Quiet, poetic, and timeless." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc5mHykVgZvDqXvkaPWR_w9HXquwclIUsZzH97A7UDN1aZVGvjVcI3zpzRQvwOHJ-n0V1RUnd1_GRUlhD1ppdPwM096NzTFMRHhoY_Z6u7Jm6bFqyC-izXCXDSsqBop4Jmuyw_ZMfLsbYBOEXc0oWQpyrs_2M5zF6S6_tLzfq76n2qphz4_ETC2q1oORu0EIFeUqe_w8i017Yg8lxD4K6L8PQQCFgW5D-lxNil7oHX6Vv9wfeWC1pjznGq3En6U9I"/>
+</div>
+<div class="flex items-center justify-between pt-2 px-1">
+<div class="flex items-center gap-2 min-w-0">
+<h2 class="font-body-sm text-body-sm text-pure-ivory truncate">晨雾灯塔胶片</h2>
+<span class="font-label-sm text-label-sm text-muted-stone shrink-0">· 摄影</span>
+</div>
+<button class="copy-prompt-btn p-1 rounded text-muted-stone hover:text-pure-ivory transition-colors" data-prompt="Medium format film photography, solitary stone lighthouse on cliff in morning sea mist, faint vermilion beacon, deep ocean, poetic --ar 3:4" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</article>
+</div>
+</main>
+<!-- Minimal Footer Bar (Footer) -->
+<footer class="flex flex-col sm:flex-row items-center justify-between w-full px-space-lg py-space-sm bg-surface dark:bg-surface border-t border-outline-variant dark:border-outline-variant gap-space-sm">
+<span class="font-body-sm text-body-sm text-muted-stone dark:text-muted-stone">© 2025 AI Image Prompts · Public Online Edition / 线上公网版</span>
+<nav aria-label="Footer Navigation" class="flex items-center gap-space-lg">
+<a class="font-label-sm text-label-sm text-pure-ivory dark:text-pure-ivory transition-colors duration-200 hover:text-pure-ivory dark:hover:text-pure-ivory" href="#">Explore</a>
+<a class="font-label-sm text-label-sm text-muted-stone dark:text-muted-stone transition-colors duration-200 hover:text-pure-ivory dark:hover:text-pure-ivory" href="#">Functional</a>
+<a class="font-label-sm text-label-sm text-muted-stone dark:text-muted-stone transition-colors duration-200 hover:text-pure-ivory dark:hover:text-pure-ivory" href="#">Studio</a>
+</nav>
+</footer>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-abyssal-shadow border border-outline-variant text-pure-ivory font-body-sm text-body-sm" id="toast">
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+<span id="toastText">已复制提示词到剪贴板</span>
+</div>
+<script>
+    // Spotlight ⌘K shortcut
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('spotlightSearch')?.focus();
+      }
+    });
+
+    // Category pill filtering
+    const pills = document.querySelectorAll('.category-pill');
+    const cards = document.querySelectorAll('.gallery-card');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const selected = pill.getAttribute('data-category');
+        pills.forEach(p => {
+          p.classList.remove('bg-pure-ivory', 'text-on-primary-fixed', 'font-medium');
+          p.classList.add('bg-abyssal-shadow', 'border', 'border-outline-variant/60', 'text-on-surface-variant');
+        });
+        pill.classList.remove('bg-abyssal-shadow', 'border', 'border-outline-variant/60', 'text-on-surface-variant');
+        pill.classList.add('bg-pure-ivory', 'text-on-primary-fixed', 'font-medium');
+
+        cards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (selected === '全部' || cat === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Copy prompt feedback
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    let toastTimer;
+
+    document.querySelectorAll('.copy-prompt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const prompt = btn.getAttribute('data-prompt') || '';
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(prompt).catch(() => {});
+        }
+        toastText.textContent = '已复制提示词到剪贴板';
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2200);
+      });
+    });
+  </script>
+</body></html>

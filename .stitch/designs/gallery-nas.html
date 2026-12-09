@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Image Prompts · Synology NAS Private Edition</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "error": "#ffb4ab",
+            "surface-container-lowest": "#0d0f0c",
+            "sea-pine-lift": "#1E5054",
+            "tertiary-fixed": "#ffdad5",
+            "surface-dim": "#131411",
+            "secondary-container": "#244f52",
+            "surface-container-highest": "#343532",
+            "surface-bright": "#393936",
+            "error-container": "#93000a",
+            "on-primary-container": "#7f9399",
+            "on-tertiary-fixed-variant": "#8a1a12",
+            "on-primary-fixed-variant": "#374a4f",
+            "inverse-on-surface": "#30312d",
+            "on-secondary-fixed-variant": "#224d50",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "surface-container-high": "#292a27",
+            "inverse-surface": "#e4e2dd",
+            "on-surface": "#e4e2dd",
+            "on-primary-fixed": "#0a1e23",
+            "on-tertiary": "#690001",
+            "surface": "#131411",
+            "pure-ivory": "#F4F3EF",
+            "on-secondary-container": "#95c0c3",
+            "on-tertiary-fixed": "#410000",
+            "surface-tint": "#b5cad0",
+            "secondary-fixed-dim": "#a3ced2",
+            "on-primary": "#203338",
+            "abyssal-shadow": "#112024",
+            "outline": "#8c9293",
+            "on-secondary": "#043639",
+            "on-error-container": "#ffdad6",
+            "tertiary": "#ffb4a9",
+            "primary": "#b5cad0",
+            "secondary": "#a3ced2",
+            "muted-stone": "#9EA6A3",
+            "primary-container": "#182b30",
+            "primary-fixed": "#d1e6ed",
+            "on-tertiary-container": "#ed6251",
+            "on-secondary-fixed": "#002022",
+            "deep-oxblood": "#7B241E",
+            "tertiary-container": "#590001",
+            "outline-variant": "#424849",
+            "surface-container": "#1f201d",
+            "surface-variant": "#343532",
+            "inverse-primary": "#4e6167",
+            "primary-fixed-dim": "#b5cad0",
+            "secondary-fixed": "#beebee",
+            "on-surface-variant": "#c2c7c9",
+            "background": "#131411",
+            "surface-container-low": "#1b1c19",
+            "on-background": "#e4e2dd",
+            "on-error": "#690005"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-md": [
+              "\"JetBrains Mono, monospace\""
+            ],
+            "headline-lg": [
+              "\"Noto Serif SC, Georgia, serif\""
+            ],
+            "body-lg": [
+              "\"Inter, sans-serif\""
+            ],
+            "body-md": [
+              "\"Inter, sans-serif\""
+            ],
+            "body-sm": [
+              "\"Inter, sans-serif\""
+            ],
+            "headline-md": [
+              "\"Noto Serif SC, Georgia, serif\""
+            ],
+            "headline-sm": [
+              "\"Noto Serif SC, Georgia, serif\""
+            ],
+            "label-sm": [
+              "\"JetBrains Mono, monospace\""
+            ]
+          },
+          "fontSize": {
+            "label-md": [
+              "13px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "1.2",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "1.3",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "500"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #112024;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #244f52;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #424849;
+    }
+  </style>
+</head>
+<body class="bg-primary-container text-on-surface font-body-md text-body-md antialiased selection:bg-deep-oxblood selection:text-pure-ivory">
+<div class="flex min-h-screen w-full">
+<!-- Collapsible Left Navigation Rail (SideNavBar) -->
+<aside class="hidden md:flex flex-col justify-between h-screen sticky top-0 left-0 w-64 shrink-0 px-4 py-6 border-r border-outline-variant/20 bg-secondary-container dark:bg-secondary-container z-50">
+<div class="flex flex-col gap-6">
+<!-- Brand Masthead -->
+<div class="flex flex-col gap-2.5 px-2">
+<div class="flex items-center justify-between gap-2">
+<span class="text-headline-sm font-headline-sm text-pure-ivory dark:text-pure-ivory font-bold tracking-tight">AI Image Prompts</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-deep-oxblood/40 border border-deep-oxblood text-label-sm font-label-sm text-pure-ivory">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+              NAS · PRIVATE
+            </span>
+</div>
+<div class="flex items-center gap-1.5 text-label-sm font-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span>群晖内网直连 · Tailscale</span>
+</div>
+</div>
+<!-- Primary Vault Navigation -->
+<nav aria-label="Primary Vault Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-pure-ivory dark:text-pure-ivory font-medium border-l-2 border-deep-oxblood dark:border-deep-oxblood bg-sea-pine-lift/60 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined text-pure-ivory" style="font-variation-settings: 'FILL' 1;">photo_library</span>
+<span class="text-body-md font-body-md">本地图库 Local Vault</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="text-body-md font-body-md">功能提示词 Functional</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="text-body-md font-body-md">本地收藏 Saved (28)</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">brush</span>
+<span class="text-body-md font-body-md">提示词生图 Studio</span>
+</a>
+</nav>
+<!-- Divider & NAS Management Section -->
+<div class="pt-3 border-t border-outline-variant/20 flex flex-col gap-1">
+<div class="px-3 pb-1.5 text-label-sm font-label-sm text-muted-stone">NAS 管理与维护</div>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="text-body-md font-body-md">词条管理 / 导入</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="text-body-md font-body-md">本地资产目录</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="text-body-md font-body-md">PostgreSQL 备份状态</span>
+</a>
+</div>
+</div>
+<!-- Bottom Utility Cluster -->
+<div class="pt-4 border-t border-outline-variant/20 flex flex-col gap-1.5">
+<button class="flex items-center justify-between w-full px-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" type="button">
+<span class="flex items-center gap-2.5">
+<span class="material-symbols-outlined">translate</span>
+<span class="text-label-md font-label-md">中 / EN</span>
+</span>
+<span class="text-label-sm font-label-sm text-muted-stone">ZH</span>
+</button>
+<div class="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-abyssal-shadow/70 border border-outline-variant/20 text-on-surface-variant">
+<span class="material-symbols-outlined text-on-tertiary-container">lock</span>
+<span class="text-label-sm font-label-sm text-pure-ivory">只读保护 · NAS_READ</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Column -->
+<div class="flex-1 flex flex-col min-w-0 bg-primary-container">
+<!-- Sticky Top Command Bar (TopNavBar) -->
+<header class="sticky top-0 w-full z-40 bg-secondary-container dark:bg-secondary-container border-b border-outline-variant/20 dark:border-outline-variant/20">
+<div class="flex justify-between items-center w-full px-6 py-3 gap-4">
+<!-- Left: Spotlight Omnibox Search -->
+<div class="flex-1 max-w-2xl">
+<div class="relative flex items-center w-full">
+<span class="material-symbols-outlined absolute left-3.5 text-muted-stone pointer-events-none">search</span>
+<input class="w-full pl-10 pr-16 py-2 rounded-xl bg-abyssal-shadow border border-outline-variant/30 text-body-md font-body-md text-pure-ivory placeholder:text-muted-stone focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/40 transition-colors" placeholder="搜索本地 1,110 条提示词、ID (#832) 或标签… ⌘K" type="text"/>
+<kbd class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/30 text-label-sm font-label-sm text-muted-stone absolute right-3">⌘K</kbd>
+</div>
+</div>
+<!-- Right: Actions -->
+<div class="flex items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-abyssal-shadow/60 border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory text-label-md font-label-md transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">tune</span>
+<span>标签筛选</span>
+</button>
+<button class="hidden lg:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-abyssal-shadow/60 border border-outline-variant/30 text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory text-label-md font-label-md transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">image</span>
+<span>仅看本地原图</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-deep-oxblood hover:bg-tertiary-container text-pure-ivory text-label-md font-label-md transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined">brush</span>
+<span>提示词生图</span>
+</button>
+</div>
+</div>
+<!-- Compact NAS Telemetry Status Ribbon -->
+<div class="w-full px-6 py-2 bg-abyssal-shadow border-t border-outline-variant/20 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-label-sm font-label-sm text-muted-stone">
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              本地词条: <span class="text-pure-ivory">1,110</span> (可见 1,039)
+            </span>
+<span class="text-outline-variant/40">|</span>
+<span>图片挂载: <span class="text-primary">/local-images</span> · 只读直出</span>
+<span class="text-outline-variant/40">|</span>
+<span>数据库: <span class="text-primary">PostgreSQL 17</span> · 内网 PostgREST</span>
+<span class="text-outline-variant/40">|</span>
+<span>最近备份: <span class="text-pure-ivory">今日 03:10</span> · 正常 (保留 7 天)</span>
+</div>
+<span class="hidden xl:inline-block text-label-sm font-label-sm text-on-primary-container">NAS_VAULT_MOUNT_OK</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-6 py-6 flex flex-col gap-6">
+<!-- Category & Power-User Filter Bar -->
+<section class="flex flex-wrap items-center justify-between gap-4 pb-2 border-b border-outline-variant/20">
+<div class="flex flex-wrap items-center gap-4">
+<h1 class="font-headline-md text-headline-md text-pure-ivory tracking-tight">NAS 私有提示词库</h1>
+<div class="flex flex-wrap items-center gap-1.5">
+<button class="px-3 py-1 rounded-full bg-deep-oxblood text-pure-ivory text-label-md font-label-md transition-colors" type="button">全部</button>
+<button class="px-3 py-1 rounded-full bg-abyssal-shadow/70 border border-outline-variant/20 text-on-surface-variant hover:text-pure-ivory hover:bg-sea-pine-lift/50 text-label-md font-label-md transition-colors" type="button">摄影</button>
+<button class="px-3 py-1 rounded-full bg-abyssal-shadow/70 border border-outline-variant/20 text-on-surface-variant hover:text-pure-ivory hover:bg-sea-pine-lift/50 text-label-md font-label-md transition-colors" type="button">插画</button>
+<button class="px-3 py-1 rounded-full bg-abyssal-shadow/70 border border-outline-variant/20 text-on-surface-variant hover:text-pure-ivory hover:bg-sea-pine-lift/50 text-label-md font-label-md transition-colors" type="button">3D</button>
+<button class="px-3 py-1 rounded-full bg-abyssal-shadow/70 border border-outline-variant/20 text-on-surface-variant hover:text-pure-ivory hover:bg-sea-pine-lift/50 text-label-md font-label-md transition-colors" type="button">建筑</button>
+<button class="px-3 py-1 rounded-full bg-abyssal-shadow/70 border border-outline-variant/20 text-on-surface-variant hover:text-pure-ivory hover:bg-sea-pine-lift/50 text-label-md font-label-md transition-colors" type="button">人像</button>
+<button class="px-3 py-1 rounded-full bg-abyssal-shadow/70 border border-outline-variant/20 text-on-surface-variant hover:text-pure-ivory hover:bg-sea-pine-lift/50 text-label-md font-label-md transition-colors" type="button">生活</button>
+<button class="px-3 py-1 rounded-full bg-abyssal-shadow/70 border border-outline-variant/20 text-on-surface-variant hover:text-pure-ivory hover:bg-sea-pine-lift/50 text-label-md font-label-md transition-colors" type="button">未分类</button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-abyssal-shadow border border-outline-variant/30 text-on-surface-variant hover:text-pure-ivory text-label-sm font-label-sm transition-colors" type="button">
+<span class="material-symbols-outlined">sort</span>
+<span>按 ID 倒序 / 最近入库</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sea-pine-lift/60 border border-primary/30 text-pure-ivory text-label-sm font-label-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">tag</span>
+<span>显示本地 ID</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary-container border border-outline-variant/30 text-on-surface hover:bg-sea-pine-lift text-label-sm font-label-sm transition-colors" type="button">
+<span class="material-symbols-outlined">upload_file</span>
+<span>快速导入</span>
+</button>
+</div>
+</section>
+<!-- Edge-to-Edge 4-Column Masonry Gallery -->
+<section class="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
+<!-- Card #1042 -->
+<article class="break-inside-avoid group flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-abyssal-shadow border border-outline-variant/20">
+<img class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="An atmospheric editorial architectural photograph of a brutalist concrete gallery interior bathed in deep sea twilight and soft directional warm light. Deep abyssal slate shadows contrast with warm limestone textures and a subtle vermilion sculptural focal point. Shot on medium format film with crisp grain, museum-grade curatorial mood, minimalist composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoxGGeyj9ow_MohGNKe1RY7VNddzpZhoBl0mM1lKW-kKs3ifI91d4XYZE88zNR8umBJLIyX6GNlWgWtAmNzBBQmmuLyTX9SHTT0PtQgjAEeCJ7fg9TEuJfU9DRnGNzqVNRQkZrDARhHltLZCw7yR02hIezVkZD4j9J1MebdnseZ0V2CIf95bNTUcUrK_-loZyqikS1ji7QQ5heedbBce051k1M8eFf0jqQTFVQXQV9bE_sA0RV_55QiNk24CoCjYA"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded bg-abyssal-shadow/85 border border-outline-variant/30 text-label-sm font-label-sm text-pure-ivory">
+<span>#1042</span>
+<span class="material-symbols-outlined text-secondary" style="font-size: 13px;">folder_open</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<h2 class="text-body-md font-body-md text-pure-ivory truncate">粗野主义混凝土美术馆光影</h2>
+<span class="text-label-sm font-label-sm text-muted-stone shrink-0 ml-2">建筑 · 胶片</span>
+</div>
+</article>
+<!-- Card #0988 (Shown in Hovered State with Darkroom Quick-Action Bar) -->
+<article class="break-inside-avoid group flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-abyssal-shadow border border-primary/40">
+<img class="w-full h-96 object-cover scale-[1.02]" data-alt="A moody darkroom fine-art botanical study of wet camellia leaves and deep crimson petals resting on dark slate stone. Illuminated by low-key chiaroscuro studio lighting, evoking deep sea teal shadows, warm ivory highlights, and rich vermilion lacquer tones. Ultra-detailed macro photography aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOpil_CyT0RvsSOFp-4d0NdKuYPh50FvQOrCKyJr1Kspb0hjynD5ocq1Cjf8voHOT6sYEbongqIoJQ6CTZ5G4cV6rKuqiD_BBwqmV02uXiCAmEqr1iOwcbGZIVe2AVC8DJT53rmVQu8SAoL9HGGBgezk2KUFDba0FLAhGg-iUGkKO3p_1T7G8PBOfIHDRQI5J3TJgiOPMQCxdjA8GL0oN0QKy0n6N-SzpL4tn03yIuYkg86naiNCByCDdsS2kBn_U"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded bg-abyssal-shadow/90 border border-outline-variant/30 text-label-sm font-label-sm text-pure-ivory">
+<span>#0988</span>
+<span class="material-symbols-outlined text-secondary" style="font-size: 13px;">folder_open</span>
+</div>
+<!-- Darkroom Quick-Action Bar (Active Hover State) -->
+<div class="absolute inset-x-0 bottom-0 p-3 bg-abyssal-shadow/90 backdrop-blur-md border-t border-outline-variant/30 flex items-center justify-between gap-1.5">
+<button class="flex-1 inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-deep-oxblood hover:bg-tertiary-container text-pure-ivory text-label-sm font-label-sm transition-colors" type="button">
+<span class="material-symbols-outlined" style="font-size: 14px;">content_copy</span>
+<span>复制提示词</span>
+</button>
+<button class="inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-secondary-container hover:bg-sea-pine-lift text-pure-ivory text-label-sm font-label-sm transition-colors" title="同款生图" type="button">
+<span class="material-symbols-outlined" style="font-size: 14px;">brush</span>
+<span>同款生图</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-sea-pine-lift text-on-surface-variant hover:text-pure-ivory transition-colors" title="查看本地原图" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">open_in_full</span>
+</button>
+<button class="p-1.5 rounded-lg bg-surface-container-high hover:bg-sea-pine-lift text-on-tertiary-container transition-colors" title="收藏" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px; font-variation-settings: 'FILL' 1;">bookmark</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<h2 class="text-body-md font-body-md text-pure-ivory truncate">暗调山茶花微距静物摄影</h2>
+<span class="text-label-sm font-label-sm text-muted-stone shrink-0 ml-2">摄影 · 静物</span>
+</div>
+</article>
+<!-- Card #0835 -->
+<article class="break-inside-avoid group flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-abyssal-shadow border border-outline-variant/20">
+<img class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A minimalist 3D ceramic and brushed anodized aluminum vessel render floating in a serene abyssal darkroom studio. Soft rim lighting highlights warm limestone matte textures and deep sea-pine teal reflections. Clean editorial product design aesthetic, calm and tactile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXVB-J0pU_2uX1fSuLKOppQRxETnPeVgwDHAEJFZQzjLAHfGtJnPhtS77Nd2peTNCjpTNctN7_iiqQq2yOh7o30mNHL3Z_gYpLrsWfcM7gZozIX7bGySXqilQryQeoP750WByJNuDjlaBlTKDLa_ZG91iNbpy2X58PWugY4E3RXBmGAniIjO0pOEh74Q9mrI5HQVGcLNkWq3x3NXTt5w3mZxOQ3qxp6JHGtWjEg95dqlUFgzuzfpXuObQ-0tLIBPo"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded bg-abyssal-shadow/85 border border-outline-variant/30 text-label-sm font-label-sm text-pure-ivory">
+<span>#0835</span>
+<span class="material-symbols-outlined text-secondary" style="font-size: 13px;">folder_open</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<h2 class="text-body-md font-body-md text-pure-ivory truncate">极简磨砂陶瓷与阳极氧化铝器皿</h2>
+<span class="text-label-sm font-label-sm text-muted-stone shrink-0 ml-2">3D · 工业</span>
+</div>
+</article>
+<!-- Card #0791 -->
+<article class="break-inside-avoid group flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-abyssal-shadow border border-outline-variant/20">
+<img class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="An intimate analog film portrait of a woman in a dark wool coat standing beside a rain-streaked glass window at dusk. Warm tungsten interior light meets deep sea blue-teal twilight. Subtle Kodak Portra film grain, quiet editorial mood, timeless composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMba7sCu9REoX7L7tqL5YuESX3jZhgdrFqb2MH1_ROQNW2Zqef75yoeJsZJrkKfhcx8mf-Gx8vQdb2UPhQm63_ZL9p7cqYuPJqslm2EVMp3zpkfkyre_4cTGtDeSeD5bztK89j5_kuLpLiaITEqUmVJkNRzq1Is36BuM1TRyUpJa2KgyLxTUOf-KZSjKuaigZ84ylA0TWpKWAd1dO8goH3YRPQstZkl1kWRmEaNJ8x8R-WC2eHO4q75ABBt1Hsz4Y"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded bg-abyssal-shadow/85 border border-outline-variant/30 text-label-sm font-label-sm text-pure-ivory">
+<span>#0791</span>
+<span class="material-symbols-outlined text-secondary" style="font-size: 13px;">folder_open</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<h2 class="text-body-md font-body-md text-pure-ivory truncate">暮色雨窗胶片人像纪实</h2>
+<span class="text-label-sm font-label-sm text-muted-stone shrink-0 ml-2">人像 · 胶片</span>
+</div>
+</article>
+<!-- Card #0744 -->
+<article class="break-inside-avoid group flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-abyssal-shadow border border-outline-variant/20">
+<img class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="An editorial ink and gouache illustration of a coastal cliffside pavilion overlooking a misty deep teal sea. Muted warm stone paper texture with restrained vermilion red accents on the lantern and roofline. Serene, museum-grade contemporary Asian illustration." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSjAqWNMCzp1oSAUrhTQWCBquCLWbn67l_DvEuLl2ghwSwjk2OaRAc42fQvtczwRet14lgqR65-RfdLdRxpJ27OFPCG_xPLq80gVYFsndKq94eZNwabJSDzuuQvUdtYiPivA52w2VFE72DNaD99bj0Lx8OLj7B0fVtyiDf8XQqUWPRfNbaycKkTpthGZSXTSI4-Nfpcz4-a9XrzG9Kvp2zdosBrSzPL5iYqWpGe0SUJDM4avegU9pPGK4D_gd3sBc"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded bg-abyssal-shadow/85 border border-outline-variant/30 text-label-sm font-label-sm text-pure-ivory">
+<span>#0744</span>
+<span class="material-symbols-outlined text-secondary" style="font-size: 13px;">folder_open</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<h2 class="text-body-md font-body-md text-pure-ivory truncate">海崖雾霭水粉插画研究</h2>
+<span class="text-label-sm font-label-sm text-muted-stone shrink-0 ml-2">插画 · 风景</span>
+</div>
+</article>
+<!-- Card #0689 -->
+<article class="break-inside-avoid group flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-abyssal-shadow border border-outline-variant/20">
+<img class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A quiet lifestyle photograph of a pour-over coffee ritual on a dark walnut table in an early morning studio. Soft window light illuminates steam rising from a matte black ceramic carafe, warm stone cup, and linen cloth. Calm abyssal editorial palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnXmdJ2Xkm_dkV-u3aCoJ2rYxeSVI9pzEJoB_ufcfdt6PGfXnoAzaP92X9IvLEX7nzfbcNsNIFIc22PbknC6p2c1p8GT7Uqb5ClrkUkJiDrVeAmF8bUB-UMM7clpmr06HtLmIiKnpgYBx1voFVwNaUeKIMsyZqz0XCNINcjUGRS1jkDHOXaNJ55VEmSzTHjj1IYwVepm7mM2Ks4IQ2k1GScOe43vyO2Pf0GOtcBqPn5HCnxR2GywMPqrcc9T6gfLc"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded bg-abyssal-shadow/85 border border-outline-variant/30 text-label-sm font-label-sm text-pure-ivory">
+<span>#0689</span>
+<span class="material-symbols-outlined text-secondary" style="font-size: 13px;">folder_open</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<h2 class="text-body-md font-body-md text-pure-ivory truncate">晨间黑胡桃木手冲咖啡静物</h2>
+<span class="text-label-sm font-label-sm text-muted-stone shrink-0 ml-2">生活 · 摄影</span>
+</div>
+</article>
+<!-- Card #0612 -->
+<article class="break-inside-avoid group flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-abyssal-shadow border border-outline-variant/20">
+<img class="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A geometric abstract 3D glass and obsidian monolith sculpture suspended in a deep abyssal slate void. Subtle internal caustic light refractions in sea-pine teal and warm ivory. Minimalist digital art installation aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkBLXVCXXbVX3sB-gyTgvrSQN79So-ogVddfrEwbQSBaMkW2ic9ikbMyO8K6u-Gi8IZC0gMowbao3wdnQz12Le1nr4Yb4RRykZYZGkuVw246QaG4C7c96M9Bf-WQRQWTgHuhn69pMFSJlVvBuumf380u3c9UFY3PtsBqbVSITZPR1EBMnnd_o2VQZ-Lz-AcPH0QR7Wym22h3WYQkUE2-ggQZ06nNFRUahOim12xLkUHm-zrZ1Ff_svf2nF1tudY2k"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded bg-abyssal-shadow/85 border border-outline-variant/30 text-label-sm font-label-sm text-pure-ivory">
+<span>#0612</span>
+<span class="material-symbols-outlined text-secondary" style="font-size: 13px;">folder_open</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<h2 class="text-body-md font-body-md text-pure-ivory truncate">黑曜石与折射玻璃几何雕塑</h2>
+<span class="text-label-sm font-label-sm text-muted-stone shrink-0 ml-2">3D · 抽象</span>
+</div>
+</article>
+<!-- Card #0578 -->
+<article class="break-inside-avoid group flex flex-col gap-2">
+<div class="relative overflow-hidden rounded-xl bg-abyssal-shadow border border-outline-variant/20">
+<img class="w-full h-72 object-cover transition-transform duration-500 group-hover:scale-[1.02]" data-alt="A wide-angle architectural photograph of a contemporary Japanese timber and concrete library courtyard at twilight. Deep teal sky, warm interior paper-lantern glow, and dark wet stone pavers. Crisp editorial composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDattqFPdZnuKbMHYp-1_ESf2WvBkfOjECKyG4HcmPKJpKIaLgSv82i3veAXibQCM9oAw57mk1Y_NRmYjeQfC5u6-Q5Cw5QDbdlYPqpiQ8izpGp8fVrrG4KemsLZ40sBomnRIEnA3ElOG5shGrpbvfdamPClMCw3xcnur8Jxi3_m3sOVtHN-0HqZ9TYtAGZlVBOKzoYHonDUjfMSv1eUkFst4GMabgyxTtDbiGYU5Ky3xgsuuAgVp8YegOIaH9qH1M"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2 py-0.5 rounded bg-abyssal-shadow/85 border border-outline-variant/30 text-label-sm font-label-sm text-pure-ivory">
+<span>#0578</span>
+<span class="material-symbols-outlined text-secondary" style="font-size: 13px;">folder_open</span>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<h2 class="text-body-md font-body-md text-pure-ivory truncate">日式木构与清水混凝土庭院暮色</h2>
+<span class="text-label-sm font-label-sm text-muted-stone shrink-0 ml-2">建筑 · 空间</span>
+</div>
+</article>
+</section>
+</main>
+<!-- Minimal NAS Status Footer -->
+<footer class="w-full px-6 py-2 bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant/20 dark:border-outline-variant/20 flex flex-wrap justify-between items-center gap-4">
+<span class="text-label-sm font-label-sm text-on-surface-variant">AI Image Prompts · Synology NAS Edition (imageprompts_nas · :18795)</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">PostgreSQL 17 · Local Assets Mounted</span>
+</footer>
+</div>
+</div>
+</body></html>

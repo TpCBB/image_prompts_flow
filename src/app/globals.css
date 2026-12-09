@@ -3,27 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 250, 250, 250;
-  --background-end-rgb: 255, 255, 255;
+  color-scheme: dark;
+  --abyssal-shadow: #112024;
+  --abyssal-slate: #182B30;
+  --deep-sea-teal: #164346;
+  --sea-pine-lift: #1E5054;
+  --warm-stone: #D8D7D2;
+  --muted-stone: #9EA6A3;
+  --deep-oxblood: #7B241E;
+  --vermilion-crimson: #9E291E;
+  --pure-ivory: #F4F3EF;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 10, 10, 10;
-    --background-end-rgb: 20, 20, 20;
-  }
-}
-
+html,
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background-color: var(--abyssal-slate);
+  color: var(--warm-stone);
 }
 
 @layer utilities {
@@ -32,7 +27,7 @@ body {
   }
 }
 
-/* Apple 风格模态框动画 */
+/* 暗房模态框入场动画 */
 @keyframes modal-backdrop-in {
   from {
     opacity: 0;
@@ -45,132 +40,46 @@ body {
 @keyframes modal-content-in {
   from {
     opacity: 0;
-    transform: scale(0.92) translateY(10px);
+    transform: scale(0.96) translateY(8px);
   }
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
-  }
-}
-
-@keyframes modal-backdrop-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes modal-content-out {
-  from {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.92) translateY(10px);
   }
 }
 
 .modal-backdrop {
-  animation: modal-backdrop-in 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  animation: modal-backdrop-in 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
 
 .modal-content {
-  animation: modal-content-in 0.4s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  animation: modal-content-in 0.28s cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
 
-/* Apple 液态玻璃按钮 hover 效果 */
-.glass-button {
-  position: relative;
-  overflow: hidden;
-}
-
-.glass-button::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.4) 0%,
-    rgba(255, 255, 255, 0.1) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.glass-button:hover::before {
-  opacity: 1;
-}
-
-/* 按钮光泽动画 */
-@keyframes button-shine {
-  from {
-    transform: translateX(-100%) skewX(-15deg);
-  }
-  to {
-    transform: translateX(200%) skewX(-15deg);
-  }
-}
-
-.glass-button:hover::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.3),
-    transparent
-  );
-  animation: button-shine 0.6s ease-out;
-}
-
-/* 自定义滚动条 */
+/* 暗房定制滚动条 */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
-  border-radius: 4px;
+  background: #112024;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
+  background: #1E5054;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1a1;
+  background: #2b6a6f;
 }
 
-/* 暗色模式滚动条 */
-@media (prefers-color-scheme: dark) {
-  ::-webkit-scrollbar-track {
-    background: #2a2a2a;
-  }
-  
-  ::-webkit-scrollbar-thumb {
-    background: #555;
-  }
-  
-  ::-webkit-scrollbar-thumb:hover {
-    background: #777;
-  }
-}
-
-/* 下拉菜单动画 - 苹果风格 */
+/* 下拉菜单动画 */
 @keyframes dropdown-in {
   from {
     opacity: 0;
-    transform: translateY(-4px) scale(0.96);
+    transform: translateY(-4px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -225,50 +134,8 @@ body {
   }
 }
 
-@keyframes mobile-search-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-100%);
-  }
-}
-
 .animate-mobile-search-in {
-  animation: mobile-search-in 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
-}
-
-.animate-mobile-search-out {
-  animation: mobile-search-out 0.25s cubic-bezier(0.32, 0.72, 0, 1) forwards;
-}
-
-/* Header hide/show animation for scroll */
-@keyframes header-hide {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-100%);
-  }
-}
-
-@keyframes header-show {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.header-hidden {
-  animation: header-hide 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
-}
-
-.header-visible {
-  animation: header-show 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  animation: mobile-search-in 0.25s cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
 
 /* Offline Banner Animation */
@@ -287,8 +154,9 @@ body {
   animation: slide-down 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
 
-/* Subtle paper grid keeps the empty image stage visible in both themes. */
+/* 暗房画布微点阵 */
 .studio-paper {
-  background-image: radial-gradient(rgba(128, 142, 165, .20) .8px, transparent .8px);
+  background-color: #112024;
+  background-image: radial-gradient(rgba(216, 215, 210, 0.12) 0.8px, transparent 0.8px);
   background-size: 18px 18px;
 }

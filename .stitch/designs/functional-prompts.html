@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>功能提示词 · Functional Prompts — AI Image Prompts</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-container": "#244f52",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "primary": "#b5cad0",
+            "pure-ivory": "#F4F3EF",
+            "sea-pine-lift": "#1E5054",
+            "tertiary-fixed": "#ffdad5",
+            "on-background": "#e4e2dd",
+            "on-secondary": "#043639",
+            "inverse-on-surface": "#30312d",
+            "inverse-primary": "#4e6167",
+            "on-secondary-fixed": "#002022",
+            "on-secondary-container": "#95c0c3",
+            "outline-variant": "#424849",
+            "outline": "#8c9293",
+            "on-tertiary-fixed": "#410000",
+            "on-tertiary-container": "#ed6251",
+            "tertiary-container": "#590001",
+            "primary-container": "#182b30",
+            "muted-stone": "#9EA6A3",
+            "surface-container-high": "#292a27",
+            "primary-fixed-dim": "#b5cad0",
+            "on-primary-container": "#7f9399",
+            "tertiary": "#ffb4a9",
+            "abyssal-shadow": "#112024",
+            "on-error-container": "#ffdad6",
+            "on-primary": "#203338",
+            "on-error": "#690005",
+            "surface-tint": "#b5cad0",
+            "on-primary-fixed": "#0a1e23",
+            "deep-oxblood": "#7B241E",
+            "surface-bright": "#393936",
+            "surface-dim": "#131411",
+            "secondary-fixed-dim": "#a3ced2",
+            "error-container": "#93000a",
+            "on-primary-fixed-variant": "#374a4f",
+            "surface-variant": "#343532",
+            "surface-container": "#1f201d",
+            "error": "#ffb4ab",
+            "surface-container-highest": "#343532",
+            "background": "#131411",
+            "inverse-surface": "#e4e2dd",
+            "on-surface": "#e4e2dd",
+            "primary-fixed": "#d1e6ed",
+            "secondary": "#a3ced2",
+            "on-tertiary-fixed-variant": "#8a1a12",
+            "on-surface-variant": "#c2c7c9",
+            "surface": "#131411",
+            "surface-container-low": "#1b1c19",
+            "on-secondary-fixed-variant": "#224d50",
+            "surface-container-lowest": "#0d0f0c",
+            "secondary-fixed": "#beebee",
+            "on-tertiary": "#690001"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-md": [
+              "\"JetBrains Mono, monospace\""
+            ],
+            "body-sm": [
+              "\"Inter, sans-serif\""
+            ],
+            "body-md": [
+              "\"Inter, sans-serif\""
+            ],
+            "headline-sm": [
+              "\"Noto Serif SC, Georgia, serif\""
+            ],
+            "headline-md": [
+              "\"Noto Serif SC, Georgia, serif\""
+            ],
+            "headline-lg": [
+              "\"Noto Serif SC, Georgia, serif\""
+            ],
+            "body-lg": [
+              "\"Inter, sans-serif\""
+            ],
+            "label-sm": [
+              "\"JetBrains Mono, monospace\""
+            ]
+          },
+          "fontSize": {
+            "label-md": [
+              "13px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "1.3",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "1.2",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      user-select: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-deep-oxblood selection:text-pure-ivory">
+<div class="flex min-h-screen w-full bg-surface">
+<!-- Collapsible Left Navigation Rail (SideNavBar) -->
+<aside class="hidden md:flex flex-col justify-between h-screen w-64 px-space-md py-space-lg bg-primary-container dark:bg-primary-container border-r border-outline-variant dark:border-outline-variant sticky top-0 shrink-0 z-30" id="side-nav">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand Masthead -->
+<div class="flex items-start justify-between px-space-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-xl bg-abyssal-shadow border border-outline-variant flex items-center justify-center shrink-0">
+<div class="w-3.5 h-3.5 border-2 border-tertiary rotate-45"></div>
+</div>
+<div class="flex flex-col">
+<span class="text-headline-sm font-headline-sm text-pure-ivory dark:text-pure-ivory tracking-tight leading-tight">AI Image Prompts</span>
+<span class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-secondary-container/60 border border-outline-variant text-label-sm font-label-sm text-primary w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                ONLINE · 公网版
+              </span>
+</div>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">explore</span>
+<span>探索图库 Explore</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-space-sm py-2.5 rounded-r-lg text-label-md font-label-md text-pure-ivory dark:text-pure-ivory border-l-2 border-tertiary dark:border-tertiary bg-surface-container-high/40 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px] text-tertiary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>功能提示词 Functional</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+<span>我的收藏 Saved (12)</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2.5 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">brush</span>
+<span>提示词生图 Studio</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Utilities -->
+<div class="flex flex-col gap-1 pt-space-md border-t border-outline-variant">
+<button class="flex items-center justify-between px-space-sm py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory transition-colors duration-200" type="button">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">translate</span>
+<span>中 / EN</span>
+</span>
+</button>
+<button class="flex items-center justify-between px-space-sm py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory transition-colors duration-200" type="button">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share</span>
+</span>
+</button>
+<button class="flex items-center justify-between px-space-sm py-2 rounded-lg text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-pure-ivory dark:hover:text-pure-ivory transition-colors duration-200" type="button">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[18px]">keyboard_command_key</span>
+<span>⌘K</span>
+</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Column -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- Sticky Top Command Bar (TopNavBar) -->
+<header class="sticky top-0 z-40 flex items-center justify-between w-full px-space-lg py-space-sm bg-primary-container dark:bg-primary-container border-b border-outline-variant dark:border-outline-variant gap-space-md">
+<!-- Omnibox Search Input on Left -->
+<div class="flex items-center flex-1 max-w-2xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-muted-stone pointer-events-none">search</span>
+<input class="w-full pl-10 pr-14 py-2 bg-abyssal-shadow border border-outline-variant rounded-xl text-body-md font-body-md text-pure-ivory placeholder:text-muted-stone focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-200" id="command-search" placeholder="搜索功能模板、结构化指令、角色设定或变量… ⌘K" type="text"/>
+<kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded bg-surface-container-high border border-outline-variant text-label-sm font-label-sm text-muted-stone absolute right-2.5 top-1/2 -translate-y-1/2">⌘K</kbd>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-abyssal-shadow border border-outline-variant text-label-md font-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>标签筛选</span>
+</button>
+<button class="hidden sm:inline-flex items-center justify-center p-2 rounded-xl bg-abyssal-shadow border border-outline-variant text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200" title="视图切换" type="button">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-deep-oxblood hover:bg-tertiary-container text-pure-ivory border border-tertiary/30 text-label-md font-label-md transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[18px]">brush</span>
+<span>提示词生图</span>
+</button>
+</div>
+</header>
+<!-- Main Editorial Workbench -->
+<main class="flex-1 px-space-lg py-space-xl max-w-[1440px] w-full mx-auto flex flex-col gap-space-lg">
+<!-- Editorial Header -->
+<section class="flex flex-col gap-2">
+<div class="flex items-baseline justify-between gap-space-md flex-wrap">
+<h1 class="font-headline-lg text-headline-lg text-pure-ivory tracking-tight">功能提示词</h1>
+<span class="font-label-sm text-label-sm text-muted-stone">CURATED WORKBENCH · 6 TEMPLATES</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+            面向图像编辑、一致性控图、风格迁移与结构化生成的专业可复用模板
+          </p>
+</section>
+<!-- Category Filter Strip -->
+<section class="flex items-center justify-between gap-space-md pb-space-sm border-b border-outline-variant flex-wrap">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="category-filters">
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-deep-oxblood text-pure-ivory border border-tertiary/40 transition-colors duration-200 whitespace-nowrap" data-category="all" type="button">全部</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" data-category="图像编辑" type="button">图像编辑</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" data-category="多图融合" type="button">多图融合</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" data-category="人物一致性" type="button">人物一致性</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" data-category="局部重绘" type="button">局部重绘</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" data-category="电商产品" type="button">电商产品</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" data-category="文字排版" type="button">文字排版</button>
+<button class="filter-pill px-3.5 py-1.5 rounded-full text-label-md font-label-md bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" data-category="视角转换" type="button">视角转换</button>
+</div>
+<!-- Variable Template Toggle -->
+<label class="inline-flex items-center gap-2.5 cursor-pointer select-none shrink-0">
+<input checked="" class="sr-only peer" id="variable-toggle" type="checkbox"/>
+<div class="w-9 h-5 bg-abyssal-shadow border border-outline-variant rounded-full peer peer-checked:bg-deep-oxblood peer-checked:border-tertiary/50 relative transition-colors duration-200 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-3.5 after:h-3.5 after:rounded-full after:bg-on-surface-variant peer-checked:after:bg-pure-ivory peer-checked:after:translate-x-4 after:transition-transform after:duration-200"></div>
+<span class="font-label-md text-label-md text-on-surface-variant">支持变量模板</span>
+</label>
+</section>
+<!-- 3-Column Structured Prompt Cards Grid (3x2) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md" id="cards-grid">
+<!-- Card 1 -->
+<article class="prompt-card flex flex-col justify-between gap-space-md p-space-md rounded-full bg-surface-container-low border border-outline-variant hover:border-outline transition-colors duration-200" data-category="人物一致性">
+<div class="flex flex-col gap-3">
+<!-- Top Row -->
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-abyssal-shadow border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] text-primary">accessibility_new</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-primary-container border border-outline-variant font-label-sm text-label-sm text-primary">人物一致性</span>
+</div>
+<button aria-label="收藏模板" class="fav-btn p-1 rounded-lg text-muted-stone hover:text-tertiary hover:bg-surface-container-high transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<!-- Title -->
+<h2 class="font-headline-sm text-headline-sm text-on-surface">人物三视图一致性生成</h2>
+<!-- Recessed Monospace Prompt Snippet -->
+<div class="prompt-snippet bg-abyssal-shadow border border-outline-variant rounded-xl p-space-md font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+                Character turnaround sheet of <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{主体}}</span>, wearing <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{服装}}</span>, front view, side profile, back view, neutral studio lighting, clean white background, <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{画风}}</span>, consistent facial features --ar 16:9
+              </div>
+</div>
+<!-- Bottom Action Bar -->
+<div class="flex items-center justify-between gap-2 pt-space-sm border-t border-outline-variant/60">
+<span class="px-2 py-1 rounded-lg bg-abyssal-shadow border border-outline-variant font-label-sm text-label-sm text-muted-stone whitespace-nowrap">3 个变量</span>
+<div class="flex items-center gap-2">
+<button class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-container border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>一键复制</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-deep-oxblood hover:bg-tertiary-container border border-tertiary/30 font-label-sm text-label-sm text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">brush</span>
+<span>填入生图台</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="prompt-card flex flex-col justify-between gap-space-md p-space-md rounded-full bg-surface-container-low border border-outline-variant hover:border-outline transition-colors duration-200" data-category="电商产品">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-abyssal-shadow border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] text-primary">inventory_2</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-primary-container border border-outline-variant font-label-sm text-label-sm text-primary">电商产品</span>
+</div>
+<button aria-label="收藏模板" class="fav-btn p-1 rounded-lg text-muted-stone hover:text-tertiary hover:bg-surface-container-high transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">电商产品白底转场景影棚</h2>
+<div class="prompt-snippet bg-abyssal-shadow border border-outline-variant rounded-xl p-space-md font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+                Commercial product photography of <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{产品}}</span> crafted from <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{材质}}</span>, placed naturally in <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{场景}}</span>, <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{光影}}</span>, 85mm macro lens, crisp reflections, editorial e-commerce aesthetic
+              </div>
+</div>
+<div class="flex items-center justify-between gap-2 pt-space-sm border-t border-outline-variant/60">
+<span class="px-2 py-1 rounded-lg bg-abyssal-shadow border border-outline-variant font-label-sm text-label-sm text-muted-stone whitespace-nowrap">4 个变量</span>
+<div class="flex items-center gap-2">
+<button class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-container border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>一键复制</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-deep-oxblood hover:bg-tertiary-container border border-tertiary/30 font-label-sm text-label-sm text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">brush</span>
+<span>填入生图台</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="prompt-card flex flex-col justify-between gap-space-md p-space-md rounded-full bg-surface-container-low border border-outline-variant hover:border-outline transition-colors duration-200" data-category="图像编辑">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-abyssal-shadow border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] text-primary">architecture</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-primary-container border border-outline-variant font-label-sm text-label-sm text-primary">图像编辑</span>
+</div>
+<button aria-label="收藏模板" class="fav-btn p-1 rounded-lg text-muted-stone hover:text-tertiary hover:bg-surface-container-high transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">建筑草图转写实摄影</h2>
+<div class="prompt-snippet bg-abyssal-shadow border border-outline-variant rounded-xl p-space-md font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+                Transform architectural line sketch into photorealistic exterior photography of <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{建筑类型}}</span>, surrounded by <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{环境}}</span>, captured during <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{时段}}</span>, tilt-shift lens, realistic concrete &amp; glass textures
+              </div>
+</div>
+<div class="flex items-center justify-between gap-2 pt-space-sm border-t border-outline-variant/60">
+<span class="px-2 py-1 rounded-lg bg-abyssal-shadow border border-outline-variant font-label-sm text-label-sm text-muted-stone whitespace-nowrap">3 个变量</span>
+<div class="flex items-center gap-2">
+<button class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-container border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>一键复制</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-deep-oxblood hover:bg-tertiary-container border border-tertiary/30 font-label-sm text-label-sm text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">brush</span>
+<span>填入生图台</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="prompt-card flex flex-col justify-between gap-space-md p-space-md rounded-full bg-surface-container-low border border-outline-variant hover:border-outline transition-colors duration-200" data-category="文字排版">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-abyssal-shadow border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] text-primary">title</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-primary-container border border-outline-variant font-label-sm text-label-sm text-primary">文字排版</span>
+</div>
+<button aria-label="收藏模板" class="fav-btn p-1 rounded-lg text-muted-stone hover:text-tertiary hover:bg-surface-container-high transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">指定字体海报精准排版</h2>
+<div class="prompt-snippet bg-abyssal-shadow border border-outline-variant rounded-xl p-space-md font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+                Minimalist exhibition poster design featuring exact headline text "<span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{主标题}}</span>" rendered in <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{字体风格}}</span>, Swiss grid layout, <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{配色}}</span>, crisp kerning, print-ready matte paper grain
+              </div>
+</div>
+<div class="flex items-center justify-between gap-2 pt-space-sm border-t border-outline-variant/60">
+<span class="px-2 py-1 rounded-lg bg-abyssal-shadow border border-outline-variant font-label-sm text-label-sm text-muted-stone whitespace-nowrap">3 个变量</span>
+<div class="flex items-center gap-2">
+<button class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-container border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>一键复制</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-deep-oxblood hover:bg-tertiary-container border border-tertiary/30 font-label-sm text-label-sm text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">brush</span>
+<span>填入生图台</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="prompt-card flex flex-col justify-between gap-space-md p-space-md rounded-full bg-surface-container-low border border-outline-variant hover:border-outline transition-colors duration-200" data-category="图像编辑">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-abyssal-shadow border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] text-primary">flare</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-primary-container border border-outline-variant font-label-sm text-label-sm text-primary">图像编辑</span>
+</div>
+<button aria-label="收藏模板" class="fav-btn p-1 rounded-lg text-muted-stone hover:text-tertiary hover:bg-surface-container-high transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">风格迁移与光影重打光</h2>
+<div class="prompt-snippet bg-abyssal-shadow border border-outline-variant rounded-xl p-space-md font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+                Preserve original composition and silhouette of <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{主体}}</span>, restyle into <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{目标风格}}</span>, relight scene with <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{光影}}</span>, volumetric atmosphere, high dynamic range
+              </div>
+</div>
+<div class="flex items-center justify-between gap-2 pt-space-sm border-t border-outline-variant/60">
+<span class="px-2 py-1 rounded-lg bg-abyssal-shadow border border-outline-variant font-label-sm text-label-sm text-muted-stone whitespace-nowrap">3 个变量</span>
+<div class="flex items-center gap-2">
+<button class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-container border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>一键复制</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-deep-oxblood hover:bg-tertiary-container border border-tertiary/30 font-label-sm text-label-sm text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">brush</span>
+<span>填入生图台</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="prompt-card flex flex-col justify-between gap-space-md p-space-md rounded-full bg-surface-container-low border border-outline-variant hover:border-outline transition-colors duration-200" data-category="多图融合">
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded bg-abyssal-shadow border border-outline-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px] text-primary">layers</span>
+</div>
+<span class="px-2 py-0.5 rounded-lg bg-primary-container border border-outline-variant font-label-sm text-label-sm text-primary">多图融合</span>
+</div>
+<button aria-label="收藏模板" class="fav-btn p-1 rounded-lg text-muted-stone hover:text-tertiary hover:bg-surface-container-high transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+</button>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">多参考图人物换装融合</h2>
+<div class="prompt-snippet bg-abyssal-shadow border border-outline-variant rounded-xl p-space-md font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+                Seamless multi-reference composite: keep identity and pose of <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{人物}}</span>, dress in <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{服装}}</span> with natural fabric folds, place inside <span class="px-1.5 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-tertiary/30">{{场景}}</span>, matched color grading
+              </div>
+</div>
+<div class="flex items-center justify-between gap-2 pt-space-sm border-t border-outline-variant/60">
+<span class="px-2 py-1 rounded-lg bg-abyssal-shadow border border-outline-variant font-label-sm text-label-sm text-muted-stone whitespace-nowrap">3 个变量</span>
+<div class="flex items-center gap-2">
+<button class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary-container border border-outline-variant font-label-sm text-label-sm text-on-surface-variant hover:bg-surface-container-high hover:text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">content_copy</span>
+<span>一键复制</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-deep-oxblood hover:bg-tertiary-container border border-tertiary/30 font-label-sm text-label-sm text-pure-ivory transition-colors duration-200 whitespace-nowrap" type="button">
+<span class="material-symbols-outlined text-[15px]">brush</span>
+<span>填入生图台</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+</main>
+<!-- Minimal Footer -->
+<footer class="flex items-center justify-between w-full px-space-lg py-space-sm bg-surface dark:bg-surface border-t border-outline-variant dark:border-outline-variant mt-auto">
+<span class="font-body-sm text-body-sm text-muted-stone">© 2025 AI Image Prompts · Public Online Edition / 线上公网版</span>
+<div class="flex items-center gap-space-md">
+<a class="font-label-sm text-label-sm text-muted-stone dark:text-muted-stone hover:text-pure-ivory dark:hover:text-pure-ivory transition-colors duration-200" href="#">Explore</a>
+<a class="font-label-sm text-label-sm text-pure-ivory dark:text-pure-ivory transition-colors duration-200" href="#">Functional</a>
+<a class="font-label-sm text-label-sm text-muted-stone dark:text-muted-stone hover:text-pure-ivory dark:hover:text-pure-ivory transition-colors duration-200" href="#">Studio</a>
+</div>
+</footer>
+</div>
+</div>
+<script>
+    // Category Filter Logic
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('.prompt-card');
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const selected = pill.getAttribute('data-category');
+
+        filterPills.forEach(p => {
+          p.classList.remove('bg-deep-oxblood', 'text-pure-ivory', 'border-tertiary/40');
+          p.classList.add('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        });
+        pill.classList.remove('bg-surface-container', 'text-on-surface-variant', 'border-outline-variant');
+        pill.classList.add('bg-deep-oxblood', 'text-pure-ivory', 'border-tertiary/40');
+
+        cards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (selected === 'all' || cat === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // One-click Copy Feedback
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.prompt-card');
+        const snippet = card.querySelector('.prompt-snippet').innerText.trim();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(snippet).catch(() => {});
+        }
+        const label = btn.querySelector('span:last-child');
+        const originalText = label.textContent;
+        label.textContent = '已复制';
+        btn.classList.add('text-pure-ivory', 'border-primary');
+        setTimeout(() => {
+          label.textContent = originalText;
+          btn.classList.remove('text-pure-ivory', 'border-primary');
+        }, 1500);
+      });
+    });
+
+    // Favorite Toggle
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const isSaved = icon.textContent === 'bookmark';
+        icon.textContent = isSaved ? 'bookmark_border' : 'bookmark';
+        icon.style.fontVariationSettings = isSaved ? "'FILL' 0" : "'FILL' 1";
+        btn.classList.toggle('text-tertiary', !isSaved);
+        btn.classList.toggle('text-muted-stone', isSaved);
+      });
+    });
+  </script>
+</body></html>

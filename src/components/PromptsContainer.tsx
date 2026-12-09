@@ -9,7 +9,9 @@ import React, {
   useSyncExternalStore,
 } from "react";
 import dynamic from "next/dynamic";
+import { Bookmark, HardDrive, Hash, Sparkles, ArrowUp } from "lucide-react";
 import Header from "@/components/Header";
+import NavigationRail from "@/components/NavigationRail";
 import TagFilter from "@/components/TagFilter";
 import CategoryFilter from "@/components/CategoryFilter";
 import PromptCard from "@/components/PromptCard";
@@ -25,10 +27,10 @@ import { useToast } from "@/contexts/ToastContext";
 import { isNsfwLabel } from "@/lib/content-visibility";
 import { useBrowseState } from '@/hooks/useBrowseState';
 import { DEFAULT_BROWSE_STATE, type BrowseState } from '@/lib/browse-state';
+import { getEditionDisplay, resolveAppEdition, type AppEdition } from '@/lib/edition';
 
 const ImageStudio = dynamic(() => import("@/components/ImageStudio"), { ssr: false });
 
-// Match Tailwind's responsive column breakpoints while keeping each card in its column.
 function subscribeToViewport(callback: () => void) {
   window.addEventListener("resize", callback);
   return () => window.removeEventListener("resize", callback);
@@ -41,7 +43,6 @@ function getColumnCount() {
   return 1;
 }
 
-// The server cannot know the viewport. Let CSS lay out the server snapshot.
 function getServerColumnCount() { return null; }
 
 interface PromptsContainerProps {
@@ -49,6 +50,7 @@ interface PromptsContainerProps {
   initialTags: Tag[];
   initialCategories: string[];
   initialBrowseState?: BrowseState;
+  edition?: AppEdition;
 }
 
 export default function PromptsContainer({
@@ -56,7 +58,10 @@ export default function PromptsContainer({
   initialTags,
   initialCategories,
   initialBrowseState = DEFAULT_BROWSE_STATE,
+  edition: editionProp,
 }: PromptsContainerProps) {
+  const edition = editionProp ?? resolveAppEdition();
+  const [showLocalIds, setShowLocalIds] = useState(edition === 'nas');
   const { state: browseState, update: updateBrowseState, closePrompt } = useBrowseState(initialBrowseState);
   const { lang, promptType, search: searchQuery, category: selectedCategory, tag: selectedTag } = browseState;
   const debouncedSearch = useDebounce(searchQuery, 300).trim();
@@ -99,13 +104,12 @@ export default function PromptsContainer({
   const { scrollDirection, isAtTop } = useScrollDirection({ threshold: 10 });
   const isHeaderHidden = scrollDirection === "down" && !isAtTop;
   const t = translations[lang];
-  // Language changes only update presentation; they do not repeat requests.
+  const editionInfo = getEditionDisplay(edition, lang);
   const messagesRef = useRef(t);
   messagesRef.current = t;
 
   const fetchPrompts = useCallback(
     async (pageNum: number, append = false) => {
-      // Ignore retries belonging to an earlier filter and repeated load-more clicks.
       if (latestQueryKey.current !== queryKey || (append && requestRef.current)) return;
       requestRef.current?.abort();
       const controller = new AbortController();
@@ -246,7 +250,6 @@ export default function PromptsContainer({
 
   const handlePromptTypeChange = (nextType: PromptType) => {
     if (nextType === promptType) return;
-    // Reset together so the new type is never requested with the old filters.
     updateBrowseState({ category: null, tag: null, promptType: nextType, promptId: null });
   };
 
@@ -269,111 +272,264 @@ export default function PromptsContainer({
       {...favoriteProps(prompt)}
       prompt={prompt}
       lang={lang}
+      showLocalId={showLocalIds}
+      onRemix={prompt.prompt_type === 'image' ? (text) => setStudioPrompt({ text, sourceId: prompt.id }) : undefined}
       onClick={() => { setSelectedPrompt(prompt); updateBrowseState({ promptId: prompt.id }); }}
     />
   );
 
+  const zh = lang === 'zh';
+  const heading = promptType === 'functional'
+    ? (zh ? '功能提示词' : 'Functional Prompts')
+    : edition === 'nas'
+      ? (zh ? 'NAS 私有提示词库' : 'NAS Private Vault')
+      : (zh ? '提示词图库' : 'Prompt Gallery');
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-950">
-      <Header
-        onGenerate={() => setStudioPrompt({ text: '' })}
+    <div className="min-h-screen bg-[#182B30] text-[#D8D7D2] lg:flex">
+      <NavigationRail
+        edition={edition}
         lang={lang}
-        onLangChange={(lang) => updateBrowseState({ lang })}
-        searchQuery={searchQuery}
-        onSearchChange={(search) => updateBrowseState({ search }, 'replace')}
         promptType={promptType}
-        onPromptTypeChange={handlePromptTypeChange}
-        isHidden={isHeaderHidden}
+        totalCount={totalCount}
+        favoritesCount={favorites.items.length}
+        showLocalIds={showLocalIds}
+        onToggleLocalIds={() => setShowLocalIds(v => !v)}
+        onOpenBookmarks={() => setShowFavorites(true)}
+        onOpenStudio={() => setStudioPrompt({ text: '' })}
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm"><p className="text-gray-500">{promptType === 'image' ? (lang === 'zh' ? '生成或编辑图像，例如证件照、海报。' : 'Generate or edit images, such as portraits and posters.') : (lang === 'zh' ? '完成文字、网页等任务，例如生成文字卡片报告。' : 'Complete text or web tasks, such as making a report.')}</p>
-          <button className="rounded-lg border px-3 py-2" onClick={() => setShowFavorites(true)}>{lang==='zh'?'我的收藏':'My bookmarks'} ({favorites.items.length})</button></div>
-        {favorites.error && <p role="status">{lang==='zh'?'浏览器无法保存收藏，本次仍可使用。':'Bookmarks are available for this visit only.'}</p>}
-        {/* Category Filter */}
-        <CategoryFilter
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onCategorySelect={(category) => updateBrowseState({ category })}
+      <div className="min-w-0 flex-1 flex flex-col">
+        <Header
+          onGenerate={() => setStudioPrompt({ text: '' })}
           lang={lang}
+          onLangChange={(lang) => updateBrowseState({ lang })}
+          searchQuery={searchQuery}
+          onSearchChange={(search) => updateBrowseState({ search }, 'replace')}
+          promptType={promptType}
+          onPromptTypeChange={handlePromptTypeChange}
+          isHidden={isHeaderHidden}
+          edition={edition}
         />
 
-        {/* Tag Filter */}
-        <TagFilter
-          tags={tags}
-          selectedTag={selectedTag}
-          onTagSelect={(tag) => updateBrowseState({ tag })}
-          lang={lang}
-        />
-
-        {/* Results Count */}
-        <div className="py-4 flex items-center justify-between">
-          <span className="text-[13px] font-medium text-gray-500 dark:text-gray-400">
-            {loading && !prompts.length ? (lang==='zh'?'正在筛选…':'Filtering…') : loadError && !prompts.length ? t.loadError : t.promptCount.replace('{count}', totalCount.toString())}
-          </span>
-          {(searchQuery || selectedCategory || selectedTag) && <button onClick={() => updateBrowseState({ search: '', category: null, tag: null })} className="text-sm font-medium text-blue-600 dark:text-blue-400 px-2 py-1">{t.clearFilters}</button>}
-        </div>
-
-        {/* Prompts Grid */}
-        {loading && prompts.length === 0 ? (
-          // 加载中显示骨架屏，体验更丝滑
-          <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-5">
-            <PromptCardSkeletonList count={12} />
-          </div>
-        ) : prompts.length > 0 ? (
-          <>
-            {/* Appending to each column keeps existing cards in place without page gaps. */}
-            <div key={queryKey} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 items-start">
-              {columns === null ? prompts.map(renderCard) : columns.map((column, index) => (
-                <div key={index} data-prompt-column={index + 1}>
-                  {column.map(renderCard)}
-                </div>
-              ))}
-            </div>
-
-            {hasMore && (
-              <div ref={loadMoreRef} className="flex justify-center py-12 text-sm text-gray-500 dark:text-gray-400" aria-live="polite">
-                {loadError ? (
-                  <button onClick={() => { void fetchPrompts(page + 1, true); }} className="px-5 py-2 rounded-xl bg-gray-900 text-white dark:bg-white dark:text-gray-900">
-                    {t.retry}
-                  </button>
-                ) : loading ? t.loading : null}
+        {/* NAS Telemetry Ribbon */}
+        {edition === 'nas' && (
+          <div className="bg-[#112024]/90 border-b border-[#D8D7D2]/10">
+            <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 text-[11px] font-mono text-[#9EA6A3]">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+                <span className="inline-flex items-center gap-1.5 text-[#D8D7D2]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  {zh ? `可见词条: ${totalCount}` : `Visible: ${totalCount}`}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <HardDrive className="w-3 h-3" />
+                  {zh ? `图片挂载: ${editionInfo.mountPath} · 只读直出` : `Assets: ${editionInfo.mountPath} · Read-only`}
+                </span>
+                <span className="hidden sm:inline">
+                  {zh ? '数据库: PostgreSQL 17 · 内网 PostgREST' : 'DB: PostgreSQL 17 · Local PostgREST'}
+                </span>
               </div>
-            )}
-          </>
-        ) : loadError ? (
-          <div role="alert" className="flex flex-col items-center gap-4 py-20 text-gray-500 dark:text-gray-400">
-            <p>{t.loadError}</p>
-            <button onClick={() => { void fetchPrompts(1); }} className="px-5 py-2 rounded-xl bg-gray-900 text-white dark:bg-white dark:text-gray-900">
-              {t.retry}
-            </button>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center py-20 text-gray-500 dark:text-gray-400">
-            <p className="text-lg">{t.noResults}</p>
-            <div className="flex flex-wrap gap-2">{([{key:'search',label:searchQuery},{key:'category',label:selectedCategory},{key:'tag',label:tags.find(t=>t.slug===selectedTag)?.[lang==='zh'?'name_zh':'name_en'] || selectedTag}] as const).filter(f=>f.label).map(f=><button key={f.key} className="rounded-lg border px-3 py-2" onClick={()=>updateBrowseState(f.key==='search'?{search:''}:{[f.key]:null})}>{lang==='zh'?'移除':'Remove'} {f.label} ×</button>)}</div>
+              <button
+                type="button"
+                aria-pressed={showLocalIds}
+                onClick={() => setShowLocalIds(v => !v)}
+                className="lg:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#164346] border border-[#D8D7D2]/15 text-[#D8D7D2]"
+              >
+                <Hash className="w-3 h-3" />
+                <span>{showLocalIds ? '#ID ON' : '#ID OFF'}</span>
+              </button>
+            </div>
           </div>
         )}
-      </main>
 
-      {/* Footer */}
-      <footer className="mt-16 py-8 bg-white/50 dark:bg-gray-900/50 backdrop-blur-xl border-t border-gray-200/50 dark:border-gray-800/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-[13px] text-gray-400 dark:text-gray-500 font-medium">
-            AI Image Prompts Library
-          </p>
-        </div>
-      </footer>
+        <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-8">
+          {/* Editorial Discovery Masthead */}
+          <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h1 className="font-serif text-2xl sm:text-3xl font-semibold text-[#F4F3EF] tracking-tight">
+                {heading}
+              </h1>
+              <p className="mt-1 text-xs sm:text-sm text-[#9EA6A3]">
+                {promptType === 'image' ? t.exploreSubtitle : t.functionalSubtitle}
+              </p>
+            </div>
 
-      {showFavorites && <FavoritesDialog items={favorites.items} lang={lang} remove={favorites.toggle} close={()=>setShowFavorites(false)} open={id=>{setShowFavorites(false);updateBrowseState({promptId:id});}}/>}
-      {/* Prompt Detail Modal */}
-      {studioPrompt !== null && <ImageStudio initialPrompt={studioPrompt.text} sourceId={studioPrompt.sourceId} lang={lang} onClose={() => setStudioPrompt(null)} />}
+            <button
+              type="button"
+              className="lg:hidden inline-flex items-center gap-1.5 rounded-lg border border-[#D8D7D2]/15 bg-[#164346]/70 px-3 py-2 text-xs font-medium text-[#D8D7D2] hover:bg-[#1E5054]"
+              onClick={() => setShowFavorites(true)}
+            >
+              <Bookmark className="w-3.5 h-3.5" />
+              <span>{t.bookmarks} ({favorites.items.length})</span>
+            </button>
+          </div>
+
+          {favorites.error && (
+            <p role="status" className="mb-2 text-xs font-mono text-amber-300">
+              {zh ? '浏览器无法保存收藏，本次仍可使用。' : 'Bookmarks are available for this visit only.'}
+            </p>
+          )}
+
+          <CategoryFilter
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onCategorySelect={(category) => updateBrowseState({ category })}
+            lang={lang}
+          />
+
+          <TagFilter
+            tags={tags}
+            selectedTag={selectedTag}
+            onTagSelect={(tag) => updateBrowseState({ tag })}
+            lang={lang}
+          />
+
+          {/* Results Count */}
+          <div className="py-3 flex items-center justify-between">
+            <span className="text-[12px] font-mono text-[#9EA6A3]">
+              {loading && !prompts.length
+                ? (zh ? '正在筛选…' : 'Filtering…')
+                : loadError && !prompts.length
+                  ? t.loadError
+                  : t.promptCount.replace('{count}', totalCount.toString())}
+            </span>
+            {(searchQuery || selectedCategory || selectedTag) && (
+              <button
+                type="button"
+                onClick={() => updateBrowseState({ search: '', category: null, tag: null })}
+                className="text-xs font-medium text-[#F4F3EF] bg-[#7B241E]/50 hover:bg-[#9E291E] border border-[#9E291E]/60 rounded-lg px-2.5 py-1 transition-colors"
+              >
+                {t.clearFilters}
+              </button>
+            )}
+          </div>
+
+          {/* Prompts Grid */}
+          {loading && prompts.length === 0 ? (
+            <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-5">
+              <PromptCardSkeletonList count={12} />
+            </div>
+          ) : prompts.length > 0 ? (
+            <>
+              <div key={queryKey} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-5 items-start">
+                {columns === null ? prompts.map(renderCard) : columns.map((column, index) => (
+                  <div key={index} data-prompt-column={index + 1}>
+                    {column.map(renderCard)}
+                  </div>
+                ))}
+              </div>
+
+              {hasMore && (
+                <div ref={loadMoreRef} className="flex justify-center py-10 text-sm font-mono text-[#9EA6A3]" aria-live="polite">
+                  {loadError ? (
+                    <button
+                      onClick={() => { void fetchPrompts(page + 1, true); }}
+                      className="px-5 py-2 rounded-xl bg-[#9E291E] hover:bg-[#7B241E] text-[#F4F3EF] font-sans font-medium"
+                    >
+                      {t.retry}
+                    </button>
+                  ) : loading ? t.loading : null}
+                </div>
+              )}
+            </>
+          ) : loadError ? (
+            <div role="alert" className="flex flex-col items-center gap-4 py-20 text-[#9EA6A3]">
+              <p>{t.loadError}</p>
+              <button
+                onClick={() => { void fetchPrompts(1); }}
+                className="px-5 py-2 rounded-xl bg-[#9E291E] hover:bg-[#7B241E] text-[#F4F3EF] font-medium"
+              >
+                {t.retry}
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-col items-center justify-center gap-4 py-20 text-[#9EA6A3]">
+              <p className="text-lg text-[#D8D7D2]">{t.noResults}</p>
+              <div className="flex flex-wrap gap-2">
+                {([
+                  { key: 'search', label: searchQuery },
+                  { key: 'category', label: selectedCategory },
+                  { key: 'tag', label: tags.find(t => t.slug === selectedTag)?.[lang === 'zh' ? 'name_zh' : 'name_en'] || selectedTag },
+                ] as const).filter(f => f.label).map(f => (
+                  <button
+                    key={f.key}
+                    className="rounded-lg border border-[#D8D7D2]/20 bg-[#164346] px-3 py-1.5 text-sm text-[#F4F3EF] hover:bg-[#1E5054]"
+                    onClick={() => updateBrowseState(f.key === 'search' ? { search: '' } : { [f.key]: null })}
+                  >
+                    {zh ? '移除' : 'Remove'} {f.label} ×
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </main>
+
+        <footer className="mt-auto py-6 bg-[#112024]/60 border-t border-[#D8D7D2]/10 pb-20 lg:pb-6">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono text-[#9EA6A3]">
+            <span>{editionInfo.footerText}</span>
+            <span>Abyssal Editorial</span>
+          </div>
+        </footer>
+      </div>
+
+      {/* Mobile Floating Bottom Dock */}
+      <nav
+        aria-label={zh ? '移动端快捷栏' : 'Mobile dock'}
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#164346]/95 backdrop-blur-xl border-t border-[#D8D7D2]/15 px-4 py-2 flex items-center justify-around gap-2"
+      >
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg text-[11px] text-[#D8D7D2] hover:bg-[#1E5054]"
+        >
+          <ArrowUp className="w-4 h-4" />
+          <span>{zh ? '回到顶部' : 'Top'}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setShowFavorites(true)}
+          className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg text-[11px] text-[#D8D7D2] hover:bg-[#1E5054]"
+        >
+          <Bookmark className="w-4 h-4" />
+          <span>{zh ? `收藏 (${favorites.items.length})` : `Saved (${favorites.items.length})`}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setStudioPrompt({ text: '' })}
+          className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#9E291E] text-[#F4F3EF] text-xs font-medium shadow-md"
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>{zh ? '生图工作台' : 'Studio'}</span>
+        </button>
+      </nav>
+
+      {showFavorites && (
+        <FavoritesDialog
+          items={favorites.items}
+          lang={lang}
+          remove={favorites.toggle}
+          close={() => setShowFavorites(false)}
+          open={id => { setShowFavorites(false); updateBrowseState({ promptId: id }); }}
+        />
+      )}
+
+      {studioPrompt !== null && (
+        <ImageStudio
+          initialPrompt={studioPrompt.text}
+          sourceId={studioPrompt.sourceId}
+          lang={lang}
+          edition={edition}
+          onClose={() => setStudioPrompt(null)}
+        />
+      )}
+
       {selectedPrompt && studioPrompt === null && (
         <PromptModal
           {...favoriteProps(selectedPrompt)}
           onGenerate={text => setStudioPrompt({ text, sourceId: selectedPrompt.id })}
           prompt={selectedPrompt}
           lang={lang}
+          edition={edition}
           onClose={() => { setSelectedPrompt(null); closePrompt(); }}
         />
       )}

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>深海孤舟 · 极简航拍构图 — AI Image Prompts</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#7f9399",
+            "secondary-container": "#244f52",
+            "on-tertiary-container": "#ed6251",
+            "on-error-container": "#ffdad6",
+            "pure-ivory": "#F4F3EF",
+            "tertiary-fixed": "#ffdad5",
+            "surface-container-low": "#1b1c19",
+            "abyssal-shadow": "#112024",
+            "on-tertiary-fixed-variant": "#8a1a12",
+            "tertiary": "#ffb4a9",
+            "inverse-on-surface": "#30312d",
+            "surface-bright": "#393936",
+            "on-primary-fixed": "#0a1e23",
+            "error-container": "#93000a",
+            "on-secondary-fixed": "#002022",
+            "primary-fixed": "#d1e6ed",
+            "tertiary-container": "#590001",
+            "surface-container": "#1f201d",
+            "on-surface": "#e4e2dd",
+            "surface": "#131411",
+            "on-primary": "#203338",
+            "primary-fixed-dim": "#b5cad0",
+            "background": "#131411",
+            "primary": "#b5cad0",
+            "on-tertiary": "#690001",
+            "primary-container": "#182b30",
+            "deep-oxblood": "#7B241E",
+            "surface-variant": "#343532",
+            "on-primary-fixed-variant": "#374a4f",
+            "surface-dim": "#131411",
+            "muted-stone": "#9EA6A3",
+            "on-background": "#e4e2dd",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "outline": "#8c9293",
+            "secondary-fixed-dim": "#a3ced2",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#410000",
+            "on-error": "#690005",
+            "sea-pine-lift": "#1E5054",
+            "on-secondary-fixed-variant": "#224d50",
+            "on-secondary-container": "#95c0c3",
+            "on-surface-variant": "#c2c7c9",
+            "inverse-primary": "#4e6167",
+            "secondary-fixed": "#beebee",
+            "inverse-surface": "#e4e2dd",
+            "surface-container-highest": "#343532",
+            "surface-container-high": "#292a27",
+            "surface-tint": "#b5cad0",
+            "on-secondary": "#043639",
+            "surface-container-lowest": "#0d0f0c",
+            "secondary": "#a3ced2",
+            "outline-variant": "#424849"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["\"JetBrains Mono, monospace\""],
+            "body-md": ["\"Inter, sans-serif\""],
+            "headline-lg": ["\"Noto Serif SC, Georgia, serif\""],
+            "headline-sm": ["\"Noto Serif SC, Georgia, serif\""],
+            "body-sm": ["\"Inter, sans-serif\""],
+            "headline-md": ["\"Noto Serif SC, Georgia, serif\""],
+            "label-sm": ["\"JetBrains Mono, monospace\""],
+            "body-lg": ["\"Inter, sans-serif\""]
+          },
+          "fontSize": {
+            "label-md": ["13px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-primary-container text-on-surface font-body-md text-body-md antialiased selection:bg-on-tertiary-fixed-variant selection:text-pure-ivory h-screen overflow-hidden flex flex-col">
+<!-- 1. Top Minimal Breadcrumb Bar -->
+<header class="sticky top-0 z-40 flex items-center justify-between w-full px-space-lg py-space-sm bg-secondary-container/80 backdrop-blur-md border-b border-outline-variant shrink-0">
+<!-- Left: Back button & Breadcrumb -->
+<div class="flex items-center gap-space-md">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-xl bg-primary-container/60 border border-outline-variant text-on-surface hover:text-pure-ivory hover:bg-sea-pine-lift transition-colors duration-200 font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-base" data-icon="arrow_back">arrow_back</span>
+<span>返回图库</span>
+</button>
+<nav aria-label="Breadcrumb" class="hidden md:flex items-center gap-space-xs font-body-sm text-body-sm text-muted-stone">
+<a class="hover:text-pure-ivory transition-colors" href="#">探索图库</a>
+<span>/</span>
+<a class="hover:text-pure-ivory transition-colors" href="#">摄影 · 极简</a>
+<span>/</span>
+<span class="text-on-surface font-label-md text-label-md">#1042 深海孤舟极简俯拍</span>
+</nav>
+</div>
+<!-- Right: Edition Pill, Keyboard Nav, Close -->
+<div class="flex items-center gap-space-md">
+<div class="hidden sm:inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-deep-oxblood/30 border border-on-tertiary-fixed-variant/50 text-pure-ivory font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+<span>NAS · 本地原图可用</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-xl bg-primary-container/60 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:bg-sea-pine-lift transition-colors duration-200 font-label-sm text-label-sm" title="上一条" type="button">
+<span>上一条</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_back">arrow_back</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-xl bg-primary-container/60 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:bg-sea-pine-lift transition-colors duration-200 font-label-sm text-label-sm" title="下一条" type="button">
+<span>下一条</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<button class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-primary-container/60 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:bg-deep-oxblood/60 transition-colors duration-200" title="关闭" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="close">close</span>
+</button>
+</div>
+</header>
+<!-- 2. Main Split-Pane Content (60% Left / 40% Right) -->
+<main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+<!-- Left Pane — Darkroom Artwork Stage (60% width, recessed #112024) -->
+<section class="w-full lg:w-[60%] bg-abyssal-shadow flex flex-col justify-between p-space-lg border-b lg:border-b-0 lg:border-r border-outline-variant overflow-hidden relative">
+<!-- Centered Artwork Stage -->
+<div class="flex-1 flex items-center justify-center min-h-0 relative py-space-sm">
+<div class="relative h-full max-h-[620px] aspect-[3/4] rounded-full overflow-hidden border border-outline-variant/60 bg-surface-container-lowest transition-transform duration-300" id="artwork-frame">
+<img class="w-full h-full object-cover" data-alt="An aerial minimalist fine-art photograph looking straight down at a lone weathered wooden rowboat drifting across vast, deep dark teal ocean water beside a rugged dark rocky coast. Overcast Nordic twilight casts soft, diffused natural light over gentle ripples. Shot on 35mm Kodak Portra 400 film with subtle grain, museum-grade editorial darkroom aesthetic, calm and solitary mood." id="main-artwork" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbZAejSMV-9QMtd773XLwXl2jmewVkjAxd3YDJOxzfsnbx9N9v_NZ3Jnlkf8sikaZ5TaknBsoLgBunYx9GrMX8BaZd2fsbDmlHfM0kDC_vBSWk2J99pLsawRY53-H4kpqKtYsSR2taM537b9NFaRxNZxjf889E3Q-GwmX_3xd04U6shQdep3Ye40H2DmWJuqBKO8GDgrQamU5XwlutB-8E4uR7H-SyJ1eTgAU0yieTUy-_ffwuCr_MxptGf809zfY"/>
+</div>
+<!-- Floating Bottom Image Toolbar -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-space-sm px-space-md py-space-xs rounded-full bg-abyssal-shadow/85 backdrop-blur-md border border-outline-variant text-on-surface font-label-sm text-label-sm">
+<span class="text-muted-stone">3:4 · 2048×2732</span>
+<span class="w-px h-3 bg-outline-variant"></span>
+<button class="inline-flex items-center gap-space-xs hover:text-pure-ivory transition-colors" id="zoom-toggle" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="zoom_in">zoom_in</span>
+<span id="zoom-label">100% / 适应窗口</span>
+</button>
+<span class="w-px h-3 bg-outline-variant"></span>
+<button class="inline-flex items-center gap-space-xs hover:text-pure-ivory transition-colors" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+<span>保存原图</span>
+</button>
+<span class="w-px h-3 bg-outline-variant"></span>
+<button class="inline-flex items-center justify-center hover:text-pure-ivory transition-colors" title="全屏沉浸预览" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="fullscreen">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Compact Bottom Strip: 5 Similar Style Prompts -->
+<div class="pt-space-md border-t border-outline-variant/60 shrink-0">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-muted-stone">相似风格提示词 · SIMILAR PROMPTS</span>
+<span class="font-label-sm text-label-sm text-muted-stone">5 组灵感</span>
+</div>
+<div class="grid grid-cols-5 gap-space-sm">
+<a class="group flex flex-col gap-space-xs" href="#">
+<div class="aspect-[4/3] rounded-xl overflow-hidden border border-outline-variant group-hover:border-primary transition-colors">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist aerial photograph of a solitary black lighthouse on a jagged sea cliff surrounded by misty dark teal North Atlantic waves, overcast twilight, 35mm film grain, editorial darkroom mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9oPigaGvUuJldwJFhkYZtrjcU4JyGU6ts3FBrgLPgJA6Jcz2PbmSodF9MRfZYFR5bKqygqC5oaeDijFcG6i2wxWePkyzXvW8JexysLbljOfSoYI5PbW7ziqYPOvt8AlGFafo6JvMj_-au_UM2CqM0mwNskAElLxkBkO5XpEg2fF1FWnlEP9Z_IsXyGSRi8AQBRyxANQsy2Ybt1PBRoMO_SYLr9_97tvFDISE0CNpzhGoZy6OM3kcaVgI3qvGuqD0"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-pure-ivory truncate">悬崖灯塔与迷雾</span>
+</a>
+<a class="group flex flex-col gap-space-xs" href="#">
+<div class="aspect-[4/3] rounded-xl overflow-hidden border border-outline-variant group-hover:border-primary transition-colors">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Top-down minimalist photograph of a lone swimmer floating in deep abyssal slate-blue glacial water, soft diffused Nordic light, negative space composition, Kodak Portra 400." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDomDrml9WpwmlhMVmPELwowFBc13QWXSKq87q41bJ5mmIBFVra2Lnu8VbK--fHJzzILUn3FHyzLlihFbj0OMbpDq2oTvULwJ4OMz2W60T1De3w8Ce5VJr058x9xpQczcBSgzw4MElI-LiCu7SsJxnBANYhJMfNIG486SiWyIWdkCGyXmeEk682sanGJw8re1GO-GzWz0akpgnSNciCmJ9hKo0bxJxX7N1cLDBHbTcCY63cnzVQ-EUZU95N7IQSgj8"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-pure-ivory truncate">冰川深海独泳者</span>
+</a>
+<a class="group flex flex-col gap-space-xs" href="#">
+<div class="aspect-[4/3] rounded-xl overflow-hidden border border-outline-variant group-hover:border-primary transition-colors">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Aerial architectural photograph of a weathered wooden pier extending into calm dark sea-pine teal lake water at dusk, minimalist Nordic aesthetic, fine film grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMwxbG7S7daMNknTs1W76JVqbXOlm58a7BkSmUnWNun0kxsaKZkjc311gE555Z1vVFM1J7zKK02XVBsld_4gqru0g9gDTvqSpThVOSqZhqMWKLdsuxqI6Ir1zRxD0yPF5fHiKoUC2XJaa0gRhhJXWBPqOB77QuTPwntllr0ia_gtGBm8Meb7TDG-VvKDZS8VyS8w8DO6qHGG6J8HdcvGPYsAIVEbXwjMcrKGU1n3orSHAZ5zJsyLtlaDSf3T1-h9w"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-pure-ivory truncate">暮色木质栈桥</span>
+</a>
+<a class="group flex flex-col gap-space-xs" href="#">
+<div class="aspect-[4/3] rounded-xl overflow-hidden border border-outline-variant group-hover:border-primary transition-colors">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist aerial view of dark basalt sea stacks emerging from misty slate-teal ocean foam, moody overcast lighting, high-contrast editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBfG4g2wLcl2iWmrw0DDi-iTxmTyBqL30RJ44fRA8hksSB1cc4eQ9PeC4I6taHCIPXMl8lQMQTA3KmLwe2ZRw8ojYy6Pt656qJY1ULkgoHDLgQ3wNkIUxjqfRgq29ndI_t1UJusI9Gm5mZh0hSma7U4y6QDq-7pC47EHHixdjtMGdv99frXbpVDLIBOq21Q6ZtMWBmyAen6rX1shN8cAjqqjcHHUDM4FBl5zEYetqHR7V0VulNalMULV_O2_hTjiM"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-pure-ivory truncate">玄武岩海蚀柱</span>
+</a>
+<a class="group flex flex-col gap-space-xs" href="#">
+<div class="aspect-[4/3] rounded-xl overflow-hidden border border-outline-variant group-hover:border-primary transition-colors">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Overhead minimalist photograph of a small red-roofed Nordic cabin isolated on a dark mossy coastal rock beside deep teal fjord water, twilight atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcvPHP3jTqlif4owN2IjU-TTIASC3EeabHr-f46ZJDxrpmYs8muZI-ArhlHqS8GJmySEtR_GWMUi9ID8yO90SeIRUw016ZEc2ouqbZtk-9Lw23_PlQFcxSLfBal0sqaDEw1jvE7e8hQil6y8DIZHceU_WswSzcEoC9mAVs3V_YeKIseB6-PBytRdaJbHnzKd1H95frG97QIffPcg6vNC_XB_snLcnPhJwrDJ2i1OORqEsEImDlhQ-ns_VzipvTwt8"/>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-pure-ivory truncate">峡湾孤岛红屋</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Right Pane — Editorial Prompt Inspector (40% width, #182B30 / #164346) -->
+<aside class="w-full lg:w-[40%] bg-primary-container flex flex-col justify-between p-space-lg overflow-y-auto no-scrollbar">
+<div class="space-y-space-lg">
+<!-- Header Metadata -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="inline-flex items-center px-space-sm py-space-xs rounded-lg bg-secondary-container border border-outline-variant text-secondary font-label-sm text-label-sm">
+              摄影
+            </span>
+<span class="font-label-sm text-label-sm text-muted-stone">ID #1042 · Midjourney v6.1</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-pure-ivory">深海孤舟 · 极简航拍构图</h1>
+<div class="flex flex-wrap gap-space-xs pt-space-xs">
+<button class="px-space-sm py-space-xs rounded-lg bg-abyssal-shadow/70 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:border-primary transition-colors font-label-sm text-label-sm" type="button">#航拍</button>
+<button class="px-space-sm py-space-xs rounded-lg bg-abyssal-shadow/70 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:border-primary transition-colors font-label-sm text-label-sm" type="button">#极简</button>
+<button class="px-space-sm py-space-xs rounded-lg bg-abyssal-shadow/70 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:border-primary transition-colors font-label-sm text-label-sm" type="button">#深海青</button>
+<button class="px-space-sm py-space-xs rounded-lg bg-abyssal-shadow/70 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:border-primary transition-colors font-label-sm text-label-sm" type="button">#35mm胶片</button>
+<button class="px-space-sm py-space-xs rounded-lg bg-abyssal-shadow/70 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:border-primary transition-colors font-label-sm text-label-sm" type="button">#留白构图</button>
+</div>
+</div>
+<!-- Language & Format Switcher -->
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<div class="inline-flex p-space-xs rounded-xl bg-abyssal-shadow border border-outline-variant">
+<button class="px-space-sm py-space-xs rounded-lg text-muted-stone hover:text-pure-ivory transition-colors font-body-sm text-body-sm" id="tab-zh" type="button">
+              中文提示词
+            </button>
+<button class="px-space-sm py-space-xs rounded-lg bg-secondary-container text-pure-ivory transition-colors font-body-sm text-body-sm" id="tab-en" type="button">
+              English Prompt
+            </button>
+</div>
+<span class="font-label-sm text-label-sm text-muted-stone" id="char-count">248 chars</span>
+</div>
+<!-- Interactive Template Variables Section -->
+<div class="space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-muted-stone">模板变量 · TEMPLATE VARIABLES</span>
+<span class="font-label-sm text-label-sm text-secondary">实时同步至提示词</span>
+</div>
+<div class="space-y-space-sm">
+<label class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-xl bg-abyssal-shadow border border-outline-variant focus-within:border-primary transition-colors">
+<span class="font-label-sm text-label-sm text-tertiary shrink-0">{{主体}}</span>
+<input class="w-full bg-transparent border-0 p-0 text-on-surface font-body-sm text-body-sm focus:ring-0" id="var-subject" type="text" value="a lone weathered wooden rowboat"/>
+</label>
+<label class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-xl bg-abyssal-shadow border border-outline-variant focus-within:border-primary transition-colors">
+<span class="font-label-sm text-label-sm text-tertiary shrink-0">{{光线}}</span>
+<input class="w-full bg-transparent border-0 p-0 text-on-surface font-body-sm text-body-sm focus:ring-0" id="var-light" type="text" value="overcast twilight Nordic light"/>
+</label>
+<label class="flex items-center gap-space-sm px-space-sm py-space-xs rounded-xl bg-abyssal-shadow border border-outline-variant focus-within:border-primary transition-colors">
+<span class="font-label-sm text-label-sm text-tertiary shrink-0">{{胶片}}</span>
+<input class="w-full bg-transparent border-0 p-0 text-on-surface font-body-sm text-body-sm focus:ring-0" id="var-film" type="text" value="Kodak Portra 400, subtle grain"/>
+</label>
+</div>
+</div>
+<!-- Structured Prompt Code Block -->
+<div class="relative rounded-xl bg-abyssal-shadow border border-outline-variant p-space-md">
+<button class="absolute top-3 right-3 inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-secondary-container/80 border border-outline-variant text-on-surface hover:text-pure-ivory transition-colors font-label-sm text-label-sm" id="copy-inline-btn" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
+<span id="copy-inline-text">复制</span>
+</button>
+<p class="font-label-md text-label-md text-on-surface leading-relaxed pr-16" id="prompt-display">
+            Aerial minimalist photograph looking straight down at <span class="px-1 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-on-tertiary-fixed-variant/40" id="token-subject">a lone weathered wooden rowboat</span> drifting across deep dark teal ocean water beside a rugged rocky coast, <span class="px-1 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-on-tertiary-fixed-variant/40" id="token-light">overcast twilight Nordic light</span>, negative space composition, <span class="px-1 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-on-tertiary-fixed-variant/40" id="token-film">Kodak Portra 400, subtle grain</span> --ar 3:4 --v 6.1
+          </p>
+</div>
+<!-- Primary Action Stack -->
+<div class="space-y-space-sm pt-space-xs">
+<button class="w-full inline-flex items-center justify-center gap-space-sm px-space-md py-3 rounded-xl bg-on-tertiary-fixed-variant hover:bg-deep-oxblood text-pure-ivory transition-colors duration-200 font-body-md text-body-md font-medium" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="auto_awesome">auto_awesome</span>
+<span>进入生图工作台 · Remix in Studio</span>
+</button>
+<button class="w-full inline-flex items-center justify-center gap-space-sm px-space-md py-2.5 rounded-xl bg-secondary-container hover:bg-sea-pine-lift border border-outline-variant text-on-surface hover:text-pure-ivory transition-colors duration-200 font-body-md text-body-md" id="copy-full-btn" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="content_copy">content_copy</span>
+<span id="copy-full-text">一键复制完整提示词</span>
+</button>
+</div>
+<!-- Quick Launch & Utility Row -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs pt-space-xs border-t border-outline-variant/60">
+<button class="inline-flex items-center justify-center gap-space-xs px-space-sm py-space-sm rounded-xl bg-abyssal-shadow/60 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:border-primary transition-colors font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-base" data-icon="open_in_new">open_in_new</span>
+<span>在 Gemini 打开</span>
+</button>
+<button class="inline-flex items-center justify-center gap-space-xs px-space-sm py-space-sm rounded-xl bg-abyssal-shadow/60 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:border-primary transition-colors font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-base" data-icon="open_in_new">open_in_new</span>
+<span>在 Grok 打开</span>
+</button>
+<button class="inline-flex items-center justify-center gap-space-xs px-space-sm py-space-sm rounded-xl bg-abyssal-shadow/60 border border-outline-variant text-tertiary hover:text-pure-ivory hover:border-primary transition-colors font-body-sm text-body-sm" id="fav-btn" type="button">
+<span class="material-symbols-outlined text-base" data-icon="bookmark" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bookmark</span>
+<span id="fav-text">收藏 (已收藏)</span>
+</button>
+<button class="inline-flex items-center justify-center gap-space-xs px-space-sm py-space-sm rounded-xl bg-abyssal-shadow/60 border border-outline-variant text-on-surface-variant hover:text-pure-ivory hover:border-primary transition-colors font-body-sm text-body-sm" type="button">
+<span class="material-symbols-outlined text-base" data-icon="share">share</span>
+<span>复制分享链接</span>
+</button>
+</div>
+</div>
+</aside>
+</main>
+<script>
+    const varSubject = document.getElementById('var-subject');
+    const varLight = document.getElementById('var-light');
+    const varFilm = document.getElementById('var-film');
+    const tokenSubject = document.getElementById('token-subject');
+    const tokenLight = document.getElementById('token-light');
+    const tokenFilm = document.getElementById('token-film');
+    const charCount = document.getElementById('char-count');
+    const promptDisplay = document.getElementById('prompt-display');
+
+    function syncVariables() {
+      tokenSubject.textContent = varSubject.value || '{{主体}}';
+      tokenLight.textContent = varLight.value || '{{光线}}';
+      tokenFilm.textContent = varFilm.value || '{{胶片}}';
+      charCount.textContent = promptDisplay.innerText.trim().length + ' chars';
+    }
+
+    varSubject.addEventListener('input', syncVariables);
+    varLight.addEventListener('input', syncVariables);
+    varFilm.addEventListener('input', syncVariables);
+
+    // Language switcher
+    const tabZh = document.getElementById('tab-zh');
+    const tabEn = document.getElementById('tab-en');
+
+    tabZh.addEventListener('click', () => {
+      tabZh.classList.add('bg-secondary-container', 'text-pure-ivory');
+      tabZh.classList.remove('text-muted-stone');
+      tabEn.classList.remove('bg-secondary-container', 'text-pure-ivory');
+      tabEn.classList.add('text-muted-stone');
+      promptDisplay.innerHTML = `极简主义俯拍航空摄影，垂直向下拍摄 <span id="token-subject" class="px-1 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-on-tertiary-fixed-variant/40">${varSubject.value}</span> 漂浮在深海青色水面与黑色礁石海岸旁，<span id="token-light" class="px-1 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-on-tertiary-fixed-variant/40">${varLight.value}</span>，大面积留白构图，<span id="token-film" class="px-1 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-on-tertiary-fixed-variant/40">${varFilm.value}</span> --ar 3:4 --v 6.1`;
+      charCount.textContent = promptDisplay.innerText.trim().length + ' chars';
+    });
+
+    tabEn.addEventListener('click', () => {
+      tabEn.classList.add('bg-secondary-container', 'text-pure-ivory');
+      tabEn.classList.remove('text-muted-stone');
+      tabZh.classList.remove('bg-secondary-container', 'text-pure-ivory');
+      tabZh.classList.add('text-muted-stone');
+      promptDisplay.innerHTML = `Aerial minimalist photograph looking straight down at <span id="token-subject" class="px-1 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-on-tertiary-fixed-variant/40">${varSubject.value}</span> drifting across deep dark teal ocean water beside a rugged rocky coast, <span id="token-light" class="px-1 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-on-tertiary-fixed-variant/40">${varLight.value}</span>, negative space composition, <span id="token-film" class="px-1 py-0.5 rounded bg-deep-oxblood/40 text-tertiary border border-on-tertiary-fixed-variant/40">${varFilm.value}</span> --ar 3:4 --v 6.1`;
+      charCount.textContent = promptDisplay.innerText.trim().length + ' chars';
+    });
+
+    // Copy feedback
+    function handleCopy(btnTextEl, defaultText) {
+      navigator.clipboard?.writeText(promptDisplay.innerText.trim());
+      btnTextEl.textContent = '已复制';
+      setTimeout(() => { btnTextEl.textContent = defaultText; }, 1600);
+    }
+
+    document.getElementById('copy-inline-btn').addEventListener('click', () => {
+      handleCopy(document.getElementById('copy-inline-text'), '复制');
+    });
+
+    document.getElementById('copy-full-btn').addEventListener('click', () => {
+      handleCopy(document.getElementById('copy-full-text'), '一键复制完整提示词');
+    });
+
+    // Zoom toggle
+    const artworkFrame = document.getElementById('artwork-frame');
+    let zoomed = false;
+    document.getElementById('zoom-toggle').addEventListener('click', () => {
+      zoomed = !zoomed;
+      artworkFrame.classList.toggle('scale-110', zoomed);
+      document.getElementById('zoom-label').textContent = zoomed ? '适应窗口' : '100% / 适应窗口';
+    });
+  </script>
+</body></html>

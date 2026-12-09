@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>AI Image Prompts</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "pure-ivory": "#F4F3EF",
+            "tertiary-container": "#590001",
+            "inverse-primary": "#4e6167",
+            "surface-tint": "#b5cad0",
+            "background": "#131411",
+            "secondary-fixed-dim": "#a3ced2",
+            "deep-oxblood": "#7B241E",
+            "surface-container": "#1f201d",
+            "on-secondary": "#043639",
+            "inverse-surface": "#e4e2dd",
+            "tertiary-fixed": "#ffdad5",
+            "surface": "#131411",
+            "secondary": "#a3ced2",
+            "on-primary-container": "#7f9399",
+            "outline": "#8c9293",
+            "outline-variant": "#424849",
+            "on-tertiary-fixed": "#410000",
+            "error": "#ffb4ab",
+            "on-surface": "#e4e2dd",
+            "on-background": "#e4e2dd",
+            "on-primary-fixed": "#0a1e23",
+            "secondary-container": "#244f52",
+            "secondary-fixed": "#beebee",
+            "surface-container-lowest": "#0d0f0c",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "on-surface-variant": "#c2c7c9",
+            "inverse-on-surface": "#30312d",
+            "abyssal-shadow": "#112024",
+            "on-secondary-container": "#95c0c3",
+            "on-secondary-fixed": "#002022",
+            "on-tertiary-container": "#ed6251",
+            "primary-fixed-dim": "#b5cad0",
+            "primary-fixed": "#d1e6ed",
+            "primary": "#b5cad0",
+            "error-container": "#93000a",
+            "sea-pine-lift": "#1E5054",
+            "on-tertiary": "#690001",
+            "primary-container": "#182b30",
+            "tertiary": "#ffb4a9",
+            "surface-container-low": "#1b1c19",
+            "surface-dim": "#131411",
+            "surface-bright": "#393936",
+            "on-error": "#690005",
+            "surface-variant": "#343532",
+            "on-error-container": "#ffdad6",
+            "muted-stone": "#9EA6A3",
+            "on-primary-fixed-variant": "#374a4f",
+            "on-secondary-fixed-variant": "#224d50",
+            "on-primary": "#203338",
+            "on-tertiary-fixed-variant": "#8a1a12",
+            "surface-container-highest": "#343532",
+            "surface-container-high": "#292a27"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["\"Inter, sans-serif\""],
+            "body-lg": ["\"Inter, sans-serif\""],
+            "headline-lg": ["\"Noto Serif SC, Georgia, serif\""],
+            "headline-md": ["\"Noto Serif SC, Georgia, serif\""],
+            "headline-sm": ["\"Noto Serif SC, Georgia, serif\""],
+            "body-md": ["\"Inter, sans-serif\""],
+            "label-md": ["\"JetBrains Mono, monospace\""],
+            "label-sm": ["\"JetBrains Mono, monospace\""]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "1.4", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-primary-container text-on-surface font-body-md text-body-md antialiased selection:bg-deep-oxblood selection:text-pure-ivory min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-4 py-3 bg-surface-container dark:bg-surface-container">
+<div class="flex items-center gap-2.5 min-w-0">
+<button aria-label="Brand" class="flex items-center justify-center w-8 h-8 rounded-lg bg-secondary-container/60 border border-outline-variant text-pure-ivory shrink-0 active:scale-95 transition-all duration-150" data-icon="auto_awesome" type="button">
+<span class="material-symbols-outlined text-pure-ivory" style="font-size: 18px;">auto_awesome</span>
+</button>
+<div class="flex items-center gap-2 min-w-0">
+<span class="text-headline-sm font-headline-sm text-pure-ivory dark:text-pure-ivory font-bold tracking-tight truncate">AI Image Prompts</span>
+<span class="px-1.5 py-0.5 rounded-lg bg-secondary-container/70 border border-outline-variant text-label-sm font-label-sm text-on-surface shrink-0">ONLINE</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<button class="px-2 py-1 rounded-lg bg-abyssal-shadow border border-outline-variant text-label-sm font-label-sm text-on-surface-variant hover:bg-surface-variant hover:text-pure-ivory active:scale-95 transition-all duration-150" type="button">中</button>
+<button aria-label="Search" class="flex items-center justify-center w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-variant hover:text-pure-ivory active:scale-95 transition-all duration-150" data-icon="search" type="button">
+<span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+</button>
+</div>
+</header>
+<main class="px-4 pt-3 space-y-3">
+<!-- Search & Category Strip -->
+<section class="space-y-3">
+<div class="flex items-center gap-2">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-stone pointer-events-none" data-icon="search" style="font-size: 18px;">search</span>
+<input class="w-full pl-9 pr-3 py-2 rounded-xl bg-abyssal-shadow border border-outline-variant text-body-sm font-body-sm text-pure-ivory placeholder:text-muted-stone focus:outline-none focus:border-on-surface/50 transition-colors" placeholder="搜索提示词、风格或标签…" type="text"/>
+</div>
+<button aria-label="Filter" class="flex items-center justify-center w-9 h-9 rounded-xl bg-abyssal-shadow border border-outline-variant text-on-surface-variant hover:bg-surface-variant hover:text-pure-ivory active:scale-95 transition-all duration-150 shrink-0" data-icon="tune" type="button">
+<span class="material-symbols-outlined" style="font-size: 18px;">tune</span>
+</button>
+</div>
+<!-- Category Pills -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+<button class="category-pill px-3 py-1 rounded-full bg-deep-oxblood text-pure-ivory text-label-sm font-label-sm shrink-0 active:scale-95 transition-all duration-150" type="button">全部</button>
+<button class="category-pill px-3 py-1 rounded-full bg-secondary-container/50 border border-outline-variant text-on-surface-variant text-label-sm font-label-sm shrink-0 hover:bg-surface-variant hover:text-pure-ivory active:scale-95 transition-all duration-150" type="button">摄影</button>
+<button class="category-pill px-3 py-1 rounded-full bg-secondary-container/50 border border-outline-variant text-on-surface-variant text-label-sm font-label-sm shrink-0 hover:bg-surface-variant hover:text-pure-ivory active:scale-95 transition-all duration-150" type="button">插画</button>
+<button class="category-pill px-3 py-1 rounded-full bg-secondary-container/50 border border-outline-variant text-on-surface-variant text-label-sm font-label-sm shrink-0 hover:bg-surface-variant hover:text-pure-ivory active:scale-95 transition-all duration-150" type="button">3D</button>
+<button class="category-pill px-3 py-1 rounded-full bg-secondary-container/50 border border-outline-variant text-on-surface-variant text-label-sm font-label-sm shrink-0 hover:bg-surface-variant hover:text-pure-ivory active:scale-95 transition-all duration-150" type="button">极简建筑</button>
+<button class="category-pill px-3 py-1 rounded-full bg-secondary-container/50 border border-outline-variant text-on-surface-variant text-label-sm font-label-sm shrink-0 hover:bg-surface-variant hover:text-pure-ivory active:scale-95 transition-all duration-150" type="button">胶片人像</button>
+</div>
+<!-- Segmented Mode Switcher -->
+<div class="grid grid-cols-2 p-1 rounded-xl bg-abyssal-shadow border border-outline-variant">
+<button class="mode-tab py-1.5 rounded-lg bg-secondary-container text-pure-ivory text-label-sm font-label-sm text-center transition-all duration-150" type="button">图片提示词</button>
+<button class="mode-tab py-1.5 rounded-lg text-muted-stone text-label-sm font-label-sm text-center hover:text-pure-ivory transition-all duration-150" type="button">功能提示词</button>
+</div>
+</section>
+<!-- 2-Column Responsive Masonry Gallery -->
+<section class="columns-2 gap-3 space-y-3 pt-1">
+<!-- Card 1 -->
+<article class="break-inside-avoid flex flex-col gap-1.5">
+<div class="w-full overflow-hidden rounded-xl bg-abyssal-shadow">
+<img alt="深海孤舟极简俯拍" class="w-full h-auto object-cover block" src="https://lh3.googleusercontent.com/aida/ALJJyrCqyiL7qjAKFCL7q0_mXD2Bi5-cp_kdf8RCvnrDDhSr2e8YmGOUbWSllfKQl-FGXkb8c29QYUb5FtLM3JCdo9o3gCPVUreMGp_JBXYFMokcFyvEqVMr1AhWnAZwIBGIfykFnH5fLee3zygbpTN3GAYHpiEp2hz-8S3f62_CyYqJ3U926mvCJwmPAVm7wwGorPLn1uWoZmt7KCwfIjPrVP6jXFpeIF8LvyG7PmGyuCP5dA"/>
+</div>
+<div class="flex items-center justify-between gap-1.5 px-0.5">
+<h3 class="text-body-sm font-body-sm text-on-surface truncate">深海孤舟极简俯拍</h3>
+<button class="copy-btn px-2 py-0.5 rounded-lg bg-secondary-container/60 border border-outline-variant text-label-sm font-label-sm text-on-surface-variant hover:bg-deep-oxblood hover:text-pure-ivory hover:border-deep-oxblood shrink-0 active:scale-95 transition-all duration-150" type="button">复制</button>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="break-inside-avoid flex flex-col gap-1.5">
+<div class="w-full overflow-hidden rounded-xl bg-abyssal-shadow">
+<img class="w-full aspect-[4/5] object-cover block" data-alt="Moody 35mm film photography of a rainy Tokyo alley at night, warm amber and vermilion lantern reflections shimmering across wet dark asphalt, deep abyssal teal shadows, fine analog grain, quiet editorial darkroom aesthetic, high contrast, pure full-bleed photograph with no text or borders." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSfgSRBmBJUYctHd6eMCkzyrTqZtntO7E7CfIshZtQPyHDuH3aHnsFJ8WWHDLHo-rsvpeQOp2F_6n0NDyjakV5pEht2DymEJrG1il2qlrwM1304IcMr1_dOp1yURhcgUhstafhIdWyIfJsKCIGjW4GxbS1i4BZyPDl2DsjXpriJU5404MjYe5SZXm0N7n3MdY4hkJ-F6qDDOy3_SZVxlAUwT7ZlLPnNuSh2ncaCSiKTIvY4DZECf4vp7OklfJEqGM"/>
+</div>
+<div class="flex items-center justify-between gap-1.5 px-0.5">
+<h3 class="text-body-sm font-body-sm text-on-surface truncate">雨夜东京胶片街角</h3>
+<button class="copy-btn px-2 py-0.5 rounded-lg bg-secondary-container/60 border border-outline-variant text-label-sm font-label-sm text-on-surface-variant hover:bg-deep-oxblood hover:text-pure-ivory hover:border-deep-oxblood shrink-0 active:scale-95 transition-all duration-150" type="button">复制</button>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="break-inside-avoid flex flex-col gap-1.5">
+<div class="w-full overflow-hidden rounded-xl bg-abyssal-shadow">
+<img class="w-full aspect-[1/1] object-cover block" data-alt="Minimalist studio still life photography of celadon Song-dynasty ceramic tea vessels resting on dark abyssal slate, soft directional side lighting, subtle warm stone highlights, calm museum-grade editorial composition, deep sea teal and charcoal tones, pure full-bleed photograph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK7bNu6mG6Z-cW386N-k74LOUfmZiZyHSzsTL5ClNUiTgmGUWkcouTCosHXEWnkfeyekOvYtQUpqgT_A93l3pidfLRXKSRYWWYItI0CEMk0_fkechwxaMmu0UYd6z_955w-TAliUCqggYZjhq5CXcaiA8ADB5tJ2j2XU2vRUIXKNJnnYJ7YDS2t67IfGbpGjMGSvPa1NVA4Olltu7_Wdw97fSHHTkUC0P75KkZf0kwHj9tHSBDmgepOxVjq02vFwg"/>
+</div>
+<div class="flex items-center justify-between gap-1.5 px-0.5">
+<h3 class="text-body-sm font-body-sm text-on-surface truncate">宋代陶瓷茶器静物</h3>
+<button class="copy-btn px-2 py-0.5 rounded-lg bg-secondary-container/60 border border-outline-variant text-label-sm font-label-sm text-on-surface-variant hover:bg-deep-oxblood hover:text-pure-ivory hover:border-deep-oxblood shrink-0 active:scale-95 transition-all duration-150" type="button">复制</button>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="break-inside-avoid flex flex-col gap-1.5">
+<div class="w-full overflow-hidden rounded-xl bg-abyssal-shadow">
+<img class="w-full aspect-[3/4] object-cover block" data-alt="Architectural photography of a minimalist concrete spiral staircase with dramatic chiaroscuro light and shadow, deep abyssal slate and warm limestone tones, crisp geometric curves, quiet curatorial darkroom mood, fine film texture, pure full-bleed photograph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOO-AZKaX0HkV_IqD5ZT-uGaLzUqatlsMDxKx7YjNteWn2DPAOEB1ofM0hjGsjQq-XVQX-YekcPAR71xEOvteLC1y43B5eHcWCV-aHLuXTkZEoqH_2JUOpo3eQfwa9JAEVWjZphTzoSPbdDwK8USj5Hw_6_0q8x6j0pWfLYbbV44HSS7eZ8tNPU0kJX3sP8dYGXsKP-tUj-5Z6XuUtDTbSOhLWYCnRcmVihkla64MODXzlzt1VBt-OQcbpALE_ErY"/>
+</div>
+<div class="flex items-center justify-between gap-1.5 px-0.5">
+<h3 class="text-body-sm font-body-sm text-on-surface truncate">极简螺旋楼梯光影</h3>
+<button class="copy-btn px-2 py-0.5 rounded-lg bg-secondary-container/60 border border-outline-variant text-label-sm font-label-sm text-on-surface-variant hover:bg-deep-oxblood hover:text-pure-ivory hover:border-deep-oxblood shrink-0 active:scale-95 transition-all duration-150" type="button">复制</button>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="break-inside-avoid flex flex-col gap-1.5">
+<div class="w-full overflow-hidden rounded-xl bg-abyssal-shadow">
+<img class="w-full aspect-[4/5] object-cover block" data-alt="Kodak Portra 400 film photograph of a solitary coastal lighthouse emerging from dense morning sea mist, muted sea-pine teal ocean and pale warm stone sky, subtle vermilion beacon accent, fine analog grain, serene editorial composition, pure full-bleed photograph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE14wIzFurDqwtaF6zMCFpXWE_3L8vEu2y6FVh_VqtF_VYsc7SflehXIXKZQYTuIaBbch2hXHQ6bIHxxKsipL5Db3S6HnxoH3Dkf3IvBa1227vnZAKajXOIoFKCq4YnTVFjsw-beIi0luvJoj7eqbDYRFUY1L19dTiSFrpHTBKPrc4Vn2LRZlsxvz1SdaYRWZEImG5nqMJH0DNko0Iqf_Lcf11xRpkb6Geia9CKr9LXrvKc87Cy749cqQitqueKQg"/>
+</div>
+<div class="flex items-center justify-between gap-1.5 px-0.5">
+<h3 class="text-body-sm font-body-sm text-on-surface truncate">晨雾灯塔胶片</h3>
+<button class="copy-btn px-2 py-0.5 rounded-lg bg-secondary-container/60 border border-outline-variant text-label-sm font-label-sm text-on-surface-variant hover:bg-deep-oxblood hover:text-pure-ivory hover:border-deep-oxblood shrink-0 active:scale-95 transition-all duration-150" type="button">复制</button>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="break-inside-avoid flex flex-col gap-1.5">
+<div class="w-full overflow-hidden rounded-xl bg-abyssal-shadow">
+<img class="w-full aspect-[3/4] object-cover block" data-alt="Atmospheric cyberpunk alley enveloped in deep sea-pine teal mist with subtle crimson and warm amber neon reflections on wet stone pavement, cinematic darkroom lighting, restrained color palette, moody editorial photography, pure full-bleed photograph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqMJ4Ur8YJGzYibGFBEijJxCYOPuYM26RTF7pVNoN4jTD4NYdwmGYJvHesNnHQCA_Hy3uwAU5eEyT-gMO7EqBEg2gS0YF67U3y_8GkW2mc3oAK-d2MUlHp_fLzK3cDzTaFHTEmnjjV19ELob5FBUOU1Km3DCBuX1QZUyQrwTqmrciXj42g4XeLhX2Jy__G2_-L9Rqt0gBsqMW-VGFZPLRkduyKk2g1p1HMjGzoDYecNshSSu_sklXoz42pfz41E64"/>
+</div>
+<div class="flex items-center justify-between gap-1.5 px-0.5">
+<h3 class="text-body-sm font-body-sm text-on-surface truncate">霓虹雾气赛博巷道</h3>
+<button class="copy-btn px-2 py-0.5 rounded-lg bg-secondary-container/60 border border-outline-variant text-label-sm font-label-sm text-on-surface-variant hover:bg-deep-oxblood hover:text-pure-ivory hover:border-deep-oxblood shrink-0 active:scale-95 transition-all duration-150" type="button">复制</button>
+</div>
+</article>
+</section>
+</main>
+<!-- Floating Bottom Navigation Dock -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-3 py-2 bg-surface-container-high/90 dark:bg-surface-container-high/90 backdrop-blur-md">
+<a class="flex flex-col items-center justify-center bg-deep-oxblood dark:bg-deep-oxblood text-pure-ivory dark:text-pure-ivory rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-150" data-icon="photo_library" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: 'FILL' 1;">photo_library</span>
+<span class="text-label-sm font-label-sm mt-0.5">图库</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant hover:text-pure-ivory rounded-xl active:scale-95 transition-all duration-150" data-icon="bookmark" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">bookmark</span>
+<span class="text-label-sm font-label-sm mt-0.5">收藏</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-variant hover:text-pure-ivory rounded-xl active:scale-95 transition-all duration-150" data-icon="sell" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">sell</span>
+<span class="text-label-sm font-label-sm mt-0.5">标签</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-deep-oxblood text-pure-ivory rounded-xl px-3.5 py-1.5 hover:bg-tertiary-container active:scale-95 transition-all duration-150" data-icon="auto_fix_high" href="#">
+<span class="material-symbols-outlined" style="font-size: 20px;">auto_fix_high</span>
+<span class="text-label-sm font-label-sm mt-0.5">生图</span>
+</a>
+</nav>
+<script>
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const original = btn.textContent;
+        btn.textContent = '已复制';
+        btn.classList.add('bg-deep-oxblood', 'text-pure-ivory', 'border-deep-oxblood');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('bg-deep-oxblood', 'text-pure-ivory', 'border-deep-oxblood');
+        }, 1200);
+      });
+    });
+
+    document.querySelectorAll('.category-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.category-pill').forEach(p => {
+          p.classList.remove('bg-deep-oxblood', 'text-pure-ivory');
+          p.classList.add('bg-secondary-container/50', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        });
+        pill.classList.remove('bg-secondary-container/50', 'border', 'border-outline-variant', 'text-on-surface-variant');
+        pill.classList.add('bg-deep-oxblood', 'text-pure-ivory');
+      });
+    });
+  </script>
+</body></html>

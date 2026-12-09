@@ -8,20 +8,39 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#fdf4ff',
-          100: '#fae8ff',
-          200: '#f5d0fe',
-          300: '#f0abfc',
-          400: '#e879f9',
-          500: '#d946ef',
-          600: '#c026d3',
-          700: '#a21caf',
-          800: '#86198f',
-          900: '#701a75',
+        abyssal: {
+          shadow: '#112024',
+          slate: '#182B30',
+          teal: '#164346',
+          lift: '#1E5054',
         },
+        stone: {
+          warm: '#D8D7D2',
+          muted: '#9EA6A3',
+          ivory: '#F4F3EF',
+        },
+        vermilion: {
+          DEFAULT: '#9E291E',
+          oxblood: '#7B241E',
+        },
+        primary: {
+          50: '#fdf4f2',
+          100: '#fbe5e2',
+          200: '#f7cec8',
+          300: '#f0aba1',
+          400: '#e47a6c',
+          500: '#c84b3b',
+          600: '#9E291E',
+          700: '#7B241E',
+          800: '#641F1A',
+          900: '#531C18',
+        },
+      },
+      fontFamily: {
+        serif: ['"Noto Serif SC"', '"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
     },
   },
   plugins: [],
-}
+};

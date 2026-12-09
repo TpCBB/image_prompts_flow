@@ -20,31 +20,34 @@ export default function CategoryFilter({
   const t = translations[lang];
 
   return (
-    <div aria-label={t.category} className="flex flex-nowrap sm:flex-wrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden gap-2 py-3 border-b border-white/20 dark:border-white/10">
+    <div
+      aria-label={t.category}
+      className="flex flex-nowrap sm:flex-wrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden gap-2 py-3 border-b border-[#D8D7D2]/10"
+    >
       <button
+        type="button"
         onClick={() => onCategorySelect(null)}
         aria-pressed={selectedCategory === null}
-        className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-[13px] font-medium
-                   backdrop-blur-md border
-                   transition-all duration-200 active:scale-[0.97] ${
+        className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg text-[13px] font-medium
+                   border transition-all duration-200 active:scale-[0.97] ${
           selectedCategory === null
-            ? 'bg-gray-900/90 dark:bg-white/90 text-white dark:text-gray-900 border-gray-900/50 dark:border-white/50 shadow-[0_2px_8px_rgba(0,0,0,0.15)]'
-            : 'bg-white/40 dark:bg-white/5 text-gray-600 dark:text-gray-400 border-white/30 dark:border-white/10 hover:bg-white/60 dark:hover:bg-white/10'
+            ? 'bg-[#9E291E] text-[#F4F3EF] border-[#9E291E]'
+            : 'bg-[#164346]/65 text-[#D8D7D2] border-[#D8D7D2]/15 hover:bg-[#1E5054] hover:text-[#F4F3EF]'
         }`}
       >
         {t.allCategories}
       </button>
       {categories.filter((category) => !isNsfwLabel(category)).map((category) => (
         <button
+          type="button"
           key={category}
           onClick={() => onCategorySelect(category)}
           aria-pressed={selectedCategory === category}
-          className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-[13px] font-medium
-                     backdrop-blur-md border
-                     transition-all duration-200 active:scale-[0.97] ${
+          className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-lg text-[13px] font-medium
+                     border transition-all duration-200 active:scale-[0.97] ${
             selectedCategory === category
-              ? 'bg-gray-900/90 dark:bg-white/90 text-white dark:text-gray-900 border-gray-900/50 dark:border-white/50 shadow-[0_2px_8px_rgba(0,0,0,0.15)]'
-              : 'bg-white/40 dark:bg-white/5 text-gray-600 dark:text-gray-400 border-white/30 dark:border-white/10 hover:bg-white/60 dark:hover:bg-white/10'
+              ? 'bg-[#9E291E] text-[#F4F3EF] border-[#9E291E]'
+              : 'bg-[#164346]/65 text-[#D8D7D2] border-[#D8D7D2]/15 hover:bg-[#1E5054] hover:text-[#F4F3EF]'
           }`}
         >
           {category}

@@ -33,6 +33,13 @@ export const translations = {
     functionalPrompt: '功能性 Prompt',
     loadError: '加载失败，请重试',
     retry: '重试',
+    studioCta: '提示词生图',
+    remixInStudio: '用此提示词生成',
+    bookmarks: '我的收藏',
+    tagFilterLabel: '标签筛选',
+    showLocalIds: '显示本地 ID',
+    exploreSubtitle: '精选 AI 视觉提示词与可复用变量模板',
+    functionalSubtitle: '面向图像编辑、一致性控图、风格迁移与结构化指令的工作台模板',
   },
   en: {
     siteName: 'AI Image Prompts',
@@ -68,6 +75,13 @@ export const translations = {
     functionalPrompt: 'Functional Prompt',
     loadError: 'Failed to load, please retry',
     retry: 'Retry',
+    studioCta: 'Image studio',
+    remixInStudio: 'Generate with this prompt',
+    bookmarks: 'My bookmarks',
+    tagFilterLabel: 'Tag filter',
+    showLocalIds: 'Show local IDs',
+    exploreSubtitle: 'Curated AI visual prompts and reusable template variables',
+    functionalSubtitle: 'Structured prompt engineering templates for editing, consistency, and layout',
   },
 };
 

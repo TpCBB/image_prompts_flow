@@ -4,7 +4,7 @@ export function ReferenceHint({ id, lang }: { id: number; lang: Language }) {
   const portrait = [1104, 153, 1086].includes(id);
   if (!portrait && id !== 1115) return null;
   return (
-    <p className="my-2 text-xs font-medium text-blue-700 dark:text-blue-300">
+    <p className="my-2 text-xs font-medium text-[#F4F3EF]/90 bg-[#7B241E]/35 border border-[#9E291E]/50 rounded-md px-2 py-1 inline-block">
       {lang === 'zh'
         ? portrait
           ? '建议上传人像参考图'
@@ -15,6 +15,32 @@ export function ReferenceHint({ id, lang }: { id: number; lang: Language }) {
     </p>
   );
 }
+
+/**
+ * Render prompt text with {{variable}} or {slot} template placeholders highlighted.
+ */
+export function HighlightedPromptText({ text }: { text: string }) {
+  const parts = text.split(/(\{\{[^}\n]+\}\}|\{[^}\n]{1,40}\})/g);
+  return (
+    <>
+      {parts.map((part, index) => {
+        const isToken =
+          (part.startsWith('{{') && part.endsWith('}}')) ||
+          (part.startsWith('{') && part.endsWith('}'));
+        if (!isToken) return <span key={index}>{part}</span>;
+        return (
+          <mark
+            key={index}
+            className="mx-0.5 rounded bg-[#7B241E]/55 px-1.5 py-0.5 font-mono text-[0.9em] text-[#F4F3EF] border border-[#9E291E]/60"
+          >
+            {part}
+          </mark>
+        );
+      })}
+    </>
+  );
+}
+
 // Edit only known placeholders in the current draft; never regenerate from the gallery's original text.
 export function TemplateFields({
   id,
@@ -43,10 +69,10 @@ export function TemplateFields({
         const m = text.match(match);
         if (!m) return null;
         return (
-          <label key={label} className="mt-2 block text-xs">
-            {label}
+          <label key={label} className="mt-2.5 flex items-center gap-2 text-xs text-[#9EA6A3]">
+            <span className="shrink-0 font-mono">{label}</span>
             <input
-              className="ml-2 rounded border px-2 py-1 dark:bg-gray-800"
+              className="min-w-0 flex-1 rounded-lg border border-[#D8D7D2]/20 bg-[#112024] px-2.5 py-1.5 text-xs text-[#F4F3EF] focus:outline-none focus:border-[#D8D7D2]/50"
               value={m[2]}
               onChange={(e) => change(text.replace(match, (_full, prefix) => prefix + e.target.value))}
             />

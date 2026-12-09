@@ -13,28 +13,28 @@ const iconMap = {
 
 const colorMap = {
   success: {
-    bg: 'bg-green-50 dark:bg-green-900/30',
-    border: 'border-green-200 dark:border-green-800',
-    icon: 'text-green-500 dark:text-green-400',
-    text: 'text-green-800 dark:text-green-200',
+    bg: 'bg-[#164346]/95',
+    border: 'border-[#D8D7D2]/25',
+    icon: 'text-emerald-400',
+    text: 'text-[#F4F3EF]',
   },
   error: {
-    bg: 'bg-red-50 dark:bg-red-900/30',
-    border: 'border-red-200 dark:border-red-800',
-    icon: 'text-red-500 dark:text-red-400',
-    text: 'text-red-800 dark:text-red-200',
+    bg: 'bg-[#7B241E]/95',
+    border: 'border-[#9E291E]',
+    icon: 'text-[#F4F3EF]',
+    text: 'text-[#F4F3EF]',
   },
   warning: {
-    bg: 'bg-yellow-50 dark:bg-yellow-900/30',
-    border: 'border-yellow-200 dark:border-yellow-800',
-    icon: 'text-yellow-500 dark:text-yellow-400',
-    text: 'text-yellow-800 dark:text-yellow-200',
+    bg: 'bg-[#164346]/95',
+    border: 'border-amber-400/50',
+    icon: 'text-amber-300',
+    text: 'text-[#F4F3EF]',
   },
   info: {
-    bg: 'bg-blue-50 dark:bg-blue-900/30',
-    border: 'border-blue-200 dark:border-blue-800',
-    icon: 'text-blue-500 dark:text-blue-400',
-    text: 'text-blue-800 dark:text-blue-200',
+    bg: 'bg-[#112024]/95',
+    border: 'border-[#D8D7D2]/25',
+    icon: 'text-[#D8D7D2]',
+    text: 'text-[#D8D7D2]',
   },
 };
 
@@ -57,7 +57,7 @@ function ToastItem({ toast, onDismiss }: ToastItemProps) {
     <div
       className={`
         flex items-start gap-3 p-4 rounded-xl border backdrop-blur-xl
-        shadow-lg max-w-sm w-full
+        shadow-[0_12px_32px_rgba(0,0,0,0.4)] max-w-sm w-full
         ${colors.bg} ${colors.border}
         ${isExiting ? 'animate-toast-out' : 'animate-toast-in'}
       `}
@@ -81,7 +81,7 @@ function ToastItem({ toast, onDismiss }: ToastItemProps) {
       </div>
       <button
         onClick={handleDismiss}
-        className={`flex-shrink-0 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors ${colors.icon}`}
+        className={`flex-shrink-0 p-1 rounded-lg hover:bg-white/10 transition-colors ${colors.icon}`}
         aria-label="Dismiss"
       >
         <X className="w-4 h-4" />
@@ -97,7 +97,7 @@ export function ToastContainer() {
 
   return (
     <div
-      className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2"
+      className="fixed bottom-20 lg:bottom-4 right-4 z-[110] flex flex-col gap-2"
       aria-label="Notifications"
     >
       {toasts.map((toast) => (

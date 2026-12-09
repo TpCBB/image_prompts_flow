@@ -12,6 +12,7 @@ export function imageExtension(bytes: Uint8Array): string | null {
   if (/^ftypavi[fs]/.test(ascii.slice(4))) return 'avif';
   return null;
 }
+
 export default function SaveOriginal({
   src,
   id,
@@ -27,6 +28,7 @@ export default function SaveOriginal({
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
   const zh = lang === 'zh';
+
   async function save() {
     if (active.current) return;
     const controller = new AbortController();
@@ -61,22 +63,23 @@ export default function SaveOriginal({
       active.current = null;
     }
   }
+
   return (
     <div className="text-right text-xs">
       <button
-        className="rounded-xl bg-blue-600 px-4 py-2 font-semibold text-white disabled:opacity-60"
+        className="rounded-xl bg-[#9E291E] hover:bg-[#7B241E] px-4 py-2 font-semibold text-[#F4F3EF] whitespace-nowrap disabled:opacity-60 transition-colors"
         disabled={state === 'pending'}
         onClick={save}
       >
         {state === 'pending' ? (zh ? '准备中…' : 'Preparing…') : zh ? '保存原图' : 'Save original'}
       </button>
       {state === 'requested' && (
-        <p role="status">
+        <p role="status" className="mt-1 text-[#9EA6A3]">
           {zh ? '已请求下载，请检查浏览器下载记录。' : 'Download requested. Check your downloads.'}
         </p>
       )}
       {state === 'fallback' && (
-        <div role="status">
+        <div role="status" className="mt-1 text-[#9EA6A3]">
           {src.startsWith('data:') ? (
             zh ? (
               '无法下载，请在预览图上长按或右键保存。'
@@ -85,7 +88,7 @@ export default function SaveOriginal({
             )
           ) : (
             <>
-              <a className="underline" href={src} target="_blank" rel="noreferrer">
+              <a className="underline text-[#D8D7D2]" href={src} target="_blank" rel="noreferrer">
                 {zh ? '打开原图' : 'Open original'}
               </a>{' '}
               ·{' '}

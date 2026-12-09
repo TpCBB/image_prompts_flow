@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Image Prompts — 提示词图库</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#5f5e5e",
+            "surface-bright": "#f9f9f8",
+            "secondary-container": "#dce2f3",
+            "on-error-container": "#93000a",
+            "background": "#f9f9f8",
+            "on-tertiary-fixed-variant": "#484645",
+            "secondary-fixed": "#dce2f3",
+            "on-error": "#ffffff",
+            "on-surface": "#1a1c1c",
+            "on-tertiary-container": "#868381",
+            "primary-container": "#1c1b1b",
+            "on-primary-fixed-variant": "#474646",
+            "on-background": "#1a1c1c",
+            "tertiary": "#000000",
+            "surface-variant": "#e2e2e2",
+            "outline-variant": "#c4c7c7",
+            "surface": "#f9f9f8",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#c8c6c5",
+            "surface-container-low": "#f3f4f3",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#1c1b1b",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#858383",
+            "outline": "#747878",
+            "on-surface-variant": "#444748",
+            "primary-fixed": "#e5e2e1",
+            "secondary": "#585f6c",
+            "on-secondary-fixed": "#151c27",
+            "secondary-fixed-dim": "#c0c7d6",
+            "on-tertiary-fixed": "#1d1b1a",
+            "tertiary-fixed": "#e6e1df",
+            "surface-dim": "#dadad9",
+            "on-tertiary": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#5e6572",
+            "surface-container-highest": "#e2e2e2",
+            "surface-container-high": "#e8e8e7",
+            "inverse-primary": "#c8c6c5",
+            "on-secondary-fixed-variant": "#404754",
+            "primary": "#000000",
+            "tertiary-fixed-dim": "#cac6c3",
+            "inverse-on-surface": "#f1f1f0",
+            "inverse-surface": "#2f3130",
+            "error-container": "#ffdad6",
+            "surface-container": "#eeeeed",
+            "tertiary-container": "#1d1b1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "label-md": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.025em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center w-full px-4 sm:px-8 py-4 max-w-7xl mx-auto">
+<a class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface tracking-tight font-semibold" href="#">AI Image Prompts</a>
+<nav class="flex items-center gap-6 sm:gap-8">
+<a class="text-label-lg font-label-lg text-primary dark:text-inverse-primary font-medium border-b-2 border-primary dark:border-inverse-primary pb-1 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">图片提示词</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pb-1 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">功能提示词</a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pb-1 hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">提示词生图</a>
+</nav>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
+<!-- Gallery Header & Filters -->
+<section class="mb-6 sm:mb-8">
+<!-- Top Row: Title + Search -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">提示词图库</h1>
+<div class="relative w-full sm:w-80">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none">search</span>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg pl-9 pr-4 py-2 font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-0 transition-colors" id="searchInput" placeholder="搜索提示词、风格或标签" type="text"/>
+</div>
+</div>
+<!-- Category Strip + Tag Filter Toggle -->
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-wrap items-center gap-2" id="categoryStrip">
+<button class="category-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary text-on-primary transition-colors" data-category="全部">全部</button>
+<button class="category-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-category="摄影">摄影</button>
+<button class="category-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-category="插画">插画</button>
+<button class="category-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-category="创意">创意</button>
+<button class="category-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-category="3D">3D</button>
+<button class="category-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" data-category="生活">生活</button>
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors" id="toggleTagsBtn">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>标签筛选</span>
+</button>
+</div>
+<!-- Expandable Tag Chips Row -->
+<div class="hidden mt-3 pt-3 border-t border-outline-variant flex flex-wrap items-center gap-2" id="tagDrawer">
+<button class="tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface transition-colors" data-tag="胶片">胶片</button>
+<button class="tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface transition-colors" data-tag="自然光">自然光</button>
+<button class="tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface transition-colors" data-tag="极简">极简</button>
+<button class="tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface transition-colors" data-tag="建筑">建筑</button>
+<button class="tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface transition-colors" data-tag="静物">静物</button>
+<button class="tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface transition-colors" data-tag="复古">复古</button>
+<button class="tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface transition-colors" data-tag="植物">植物</button>
+<button class="tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface transition-colors" data-tag="赛博">赛博</button>
+</div>
+</section>
+<!-- Four-Column Masonry Contact Sheet -->
+<section class="columns-2 md:columns-3 lg:columns-4 gap-4 sm:gap-6 space-y-4 sm:space-y-6" id="masonryGrid">
+<!-- Card 1: 雨夜街角 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="摄影" data-prompt-en="Rainy night street corner, neon reflections on wet asphalt, 35mm film photography, cinematic framing, subtle shadow detail, moody editorial color grading." data-prompt-zh="雨夜城市街角，湿润柏油路面上倒映着霓虹灯与车灯微光，35mm胶片摄影，电影感构图，柔和暗部细节，低饱和度冷暖对比。" data-subtitle="摄影 · 胶片" data-tags="胶片,赛博" data-title="雨夜街角">
+<div class="relative overflow-hidden bg-surface-container-low aspect-[3/4]">
+<img class="w-full h-full object-cover" data-alt="A cinematic 35mm film photograph of a quiet rainy night street corner in a modern city. Wet dark asphalt reflects soft neon signage and distant streetlamps in muted amber and cyan tones. Minimalist editorial composition with clean architectural lines, atmospheric mist, and subtle analog film grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY_ZSBE9r9OJ_Z-EFazEXZeugjQu1v0KW4r0ti9qG4HDphZaCuSzVVvAY8v1mAcXIuHmedScn5A6FLfxo4aWHqA9xcxG8wTMyEQvwU3TCQWVqRXYKnJuiT2imlC1rxpjwpWcK3eu_Dyzmc8DZ87rwv1pm-M52Dz--qIoPHmcpFIU_pYPtCXJhQH8BgJtsXlC70hH2PNw114VsR8AmAGDoWzfkP8s18NbbDR_2H-emLq_J-PIbrRVenXZqanpMPHqw"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">雨夜街角</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">摄影 · 胶片</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 2: 海边的末班车 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="摄影" data-prompt-en="Last train by the sea at dusk, quiet coastal railway platform, warm twilight glow, fine analog film grain, Japanese documentary photography style." data-prompt-zh="黄昏时分海边的单轨列车，安静的海岸铁路，温暖的暮色余晖，细腻的胶片颗粒感，日系纪实摄影风格。" data-subtitle="摄影 · 胶片" data-tags="胶片,自然光,复古" data-title="海边的末班车">
+<div class="relative overflow-hidden bg-surface-container-low aspect-[4/3]">
+<img class="w-full h-full object-cover" data-alt="An editorial analog film photograph of a quiet coastal railway station at dusk with a single vintage train passing beside the calm ocean. Soft pastel twilight sky, gentle sea mist, and warm interior train lights. Minimalist framing with natural film grain and restrained muted tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv1SniVNaUN391Go2rHBRyBrfyi6QO_wRUxAhMpOrGLQS56dtuxaKqkSyggGjMroQI8AQkmpClgUBvLU3EmwwhQzFZeFoH-U77ZaB65d9V4y2QJFbpwW7_ZIIMjjKSdrPuee4TzFNBLMp8E4n8nEHW1A8HATqugnVSdxnTh-OYfeIx8tVLuCEOAJBGVx2hLTLMcYhwFGoAAq3QfU6piMPTBI6pmfioeP9dY2ceg799bm_9nFQiHX2DGWukxITaCk8"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">海边的末班车</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">摄影 · 胶片</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 3: 山间植物图谱 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="插画" data-prompt-en="Botanical illustration of alpine flora, delicate ink linework and translucent watercolor washes on archival off-white cotton paper, generous negative space." data-prompt-zh="高山植物博物学插画，精细的钢笔线条与淡彩水彩晕染，米白棉纸肌理，留白构图，古典植物图谱质感。" data-subtitle="插画 · 植物" data-tags="植物,极简,复古" data-title="山间植物图谱">
+<div class="relative overflow-hidden bg-surface-container-low aspect-[2/3]">
+<img class="w-full h-full object-cover" data-alt="A refined botanical illustration of alpine wildflowers, ferns, and mountain moss rendered in delicate black ink linework and soft muted watercolor washes. Presented on textured off-white archival paper with generous minimalist negative space, evoking a classic museum natural history contact sheet." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXMS_4ywiR_-ylvHReNd7afhRuNpDdPfgsro3W89neHgBTueqcWC1o6vei29IiIkX4anN-8Q7ghgAqMcuuaVhASP6IactpFf5tbzpL-l4JH01DTSheA13P652xaCojMKtq8048Gugfp4qOZqREwP8qM3Hu6qGL8fksZEqegRXnYqF6fgMx_8-sMlcBIbOjNjze88z9CFj2uSzIptFHC443BgZIf8oF-kQQ_3gf1wROVQIU4M3OMWbT-oSmknf3GZk"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">山间植物图谱</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">插画 · 植物</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 4: 折纸城市 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="创意" data-prompt-en="Origami paper-craft miniature city, crisp architectural studio lighting, sharp paper creases and geometric shadows, minimalist monochromatic aesthetic." data-prompt-zh="纯白折纸微缩城市模型，建筑摄影棚级侧逆光，清晰的纸张折痕与几何阴影，极简主义单色调视觉。" data-subtitle="创意 · 建筑" data-tags="极简,建筑,静物" data-title="折纸城市">
+<div class="relative overflow-hidden bg-surface-container-low aspect-square">
+<img class="w-full h-full object-cover" data-alt="A minimalist studio photograph of an intricate origami paper-craft miniature city crafted from matte off-white archival paper. Crisp directional studio lighting casts clean geometric shadows across the folded architectural forms, creating a calm monochromatic editorial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU3l9QKrWDRMOiiHdfPwrvLh7yT6Oj5KtoKY-ur2VeL-NGyPw8f9OY9sTBxpUp00kPc5pvdLWhwOwpLnRgDjcW8JYr9AC78XfwrQ4VsKGgHciioCjD3hFVRaUjce2Rd_E0VGAkXNLZn1DhKDs1AZB5h5yr0b6mzio2bKLA-1vg_X547znAK41-8tUjvN1_q84vuEQ3KKKxoUFC54-mIht0ZeMXOPnj9QfekgMtUXCUcI9op3UeXz_uYFHkJGJ6Cm0"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">折纸城市</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">创意 · 建筑</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 5: 金属静物 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="3D" data-prompt-en="Brushed aluminum and chrome still life, sculptural shadows, minimalist studio lighting, clean geometric forms, high-craft 3D editorial render." data-prompt-zh="拉丝铝与镀铬几何静物雕塑，雕塑感柔光照明，细腻的金属反射与长阴影，极简主义摄影棚渲染。" data-subtitle="3D · 静物" data-tags="极简,静物" data-title="金属静物">
+<div class="relative overflow-hidden bg-surface-container-low aspect-[3/4]">
+<img class="w-full h-full object-cover" data-alt="A minimalist studio still-life photograph featuring brushed aluminum and polished chrome geometric sculptures resting on a matte light gray plinth. Soft directional studio light creates crisp sculptural shadows and subtle metallic reflections in a calm, monochromatic editorial composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp9BfkNzTNEL_95e4rJabw6QY08NxszOVAJSfclJ5heSaEbUAge55MkDOOW6m2OTf8fnJ6iW2BV3b0kQY2r1ZcAuPpYSo4NSrmcvniZgTuwJqyVj5dlK65ZiJlRBHOei1gd2cJx6y74g3-mKP6GhfGBbKBSMf4ZFYL8zXnvRZ4WhkbTzp67JYrEs6cQuUBoDXUv4HYdcI_zFbBQpcHv46oG-Fo5YLB4Ii3x77o0kQQBTJ7H2sLBq_YsgJnd8R08K8"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">金属静物</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">3D · 静物</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 6: 胶片人像 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="摄影" data-prompt-en="35mm film portrait in soft window light, natural skin texture and organic grain, restrained minimalist interior, editorial magazine photography." data-prompt-zh="柔和窗光下的35mm胶片人像，自然肤质与真实颗粒感，克制的极简室内背景，杂志社论级人像摄影。" data-subtitle="摄影 · 自然光" data-tags="胶片,自然光" data-title="胶片人像">
+<div class="relative overflow-hidden bg-surface-container-low aspect-[2/3]">
+<img class="w-full h-full object-cover" data-alt="An editorial 35mm film portrait of a young woman standing beside a tall sunlit window in a quiet minimalist studio. Soft natural window light illuminates her face against a neutral plaster wall, captured with organic film grain, calm expression, and restrained neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwZGP_FUb7ArnE2KeWCDeb7PjfX9ZnQh609sq0oY3W6rf3TWTVfVSVTBB2Nji0P5qqMO1er96sEwOlRqfHDWZ-SVI1ZUgc8OylKFqUPWVZ2qKllVzeRSbelcgIRMzuT9l2soJS4bSlBPkZ9V5_QZLffWQdKsCRts7Hvi6REO87uYuFlkmFeuL7JP97UEyoFfEmOlX2PHH3JNaT8NAGgEmxZgD6l5nOVfXxDD0ofx5YftN8gs7Z0jHx_l4-RUGc9do"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">胶片人像</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">摄影 · 自然光</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 7: 雾中灯塔 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="摄影" data-prompt-en="White coastal lighthouse emerging from dense sea fog, calm ocean horizon, high-key minimalist composition, soft diffused daylight, fine art photography." data-prompt-zh="浓雾笼罩的海岸白色灯塔，平静的海面与礁石，高调极简主义构图，柔和漫射天光，银盐黑白质感。" data-subtitle="摄影 · 极简" data-tags="极简,建筑,自然光" data-title="雾中灯塔">
+<div class="relative overflow-hidden bg-surface-container-low aspect-square">
+<img class="w-full h-full object-cover" data-alt="A high-key minimalist fine art photograph of a solitary white concrete lighthouse standing on dark coastal rocks, partially veiled in dense morning sea fog. Soft diffused natural daylight creates a serene pale gray atmosphere with clean negative space." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgh102lkVey4TU0w6yaJxcpuZC_wmu_n8OFwWz6z-rx_lcMP1XxUBN2_q_nNfFE877Hr90CcW1XDLK9zLQsxit3S7hnjmMP4Nrg_Rivt6ifmZCYojP9NCpl1Gd9lUY9MwZHVrQnq3WcMvUwnFosY5tBCeMuXnLfGKRFd4Hu0ieTspW-abC5yoqgDraMWu2p9OscWNQj9m-_7yNBq-t2s_jyTfM9IkrdtyqmtEBaN5zIGiUCJgGBMugx66hZVEDnWE"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">雾中灯塔</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">摄影 · 极简</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 8: 陶瓷茶器 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="生活" data-prompt-en="Handcrafted stoneware teapot and ceramic cups on raw oak table, soft afternoon window light, tactile matte glaze, wabi-sabi still life photography." data-prompt-zh="手作粗陶茶壶与茶杯置于原木桌面，午后斜射自然光，温润釉面肌理，侘寂美学静物摄影。" data-subtitle="生活 · 静物" data-tags="静物,极简,自然光" data-title="陶瓷茶器">
+<div class="relative overflow-hidden bg-surface-container-low aspect-[4/3]">
+<img class="w-full h-full object-cover" data-alt="A serene editorial still-life photograph of handcrafted matte stoneware teapots and ceramic cups arranged on a pale raw oak table. Soft afternoon natural light casts gentle shadows across the textured ceramic glazes, evoking a quiet minimalist lifestyle aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpGcB69rGgeKSQN5Xjk71RISPRpiKskww3Rxuuvia5JqaCgzwj9n77ki0DI5-1PZ2NU2eO5taHlt6UJAW6oyesBMtqs6-rHO2RpLzQLo865fLLvnWT1axhi8rX1LyQAiqD_oHg2ceFuo5vvLrYFUY-BZ6alSyW1vhScNQmS5AbFUQhphXpmaLkls2xUVz1t76jGEXwnmqx-HVUhM6AlTky9zv7dU6JiitgnqC7xcTww1_HoKUyg31eO_lA62AWPWQ"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">陶瓷茶器</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">生活 · 静物</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 9: 玻璃温室 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="生活" data-prompt-en="Interior of a glass botanical conservatory, airy ironwork arches, diffused overhead sunlight illuminating ferns and palms, architectural lifestyle photography." data-prompt-zh="维多利亚风格铁艺玻璃温室内部，通透天窗洒下柔和自然光，蕨类与棕榈植物有序陈列，建筑与植物摄影。" data-subtitle="生活 · 植物" data-tags="植物,建筑,自然光" data-title="玻璃温室">
+<div class="relative overflow-hidden bg-surface-container-low aspect-[3/4]">
+<img class="w-full h-full object-cover" data-alt="An airy architectural photograph inside a minimalist glass botanical conservatory with slender black steel frames. Diffused natural sunlight filters through the glass roof onto lush green ferns and potted palms arranged along a pale stone walkway." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz9CVlwfFg3rh5u9ODEDSHbTBKNQydoKCrNYUk8eIrfcMCxTD8Q4_8v3iD_fd4HK9szfBUpur_SDcQ-5RTBNWcbZp5iwMTHd3YkOoDF8giDAFhHffnopXIV7EPlh6J9UnAqCkOQ9OnWfb0ifyIlS_ab0y0MhLRfK6HsolCZsk1aabapitQYw1tNBCAxvjGSApZ4SofgddZx758ZXqgRkKpy0uQXO0l8Xu5qitu29qjIy3N0y3EKNXaYDvjhWS2oHw"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">玻璃温室</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">生活 · 植物</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 10: 午后书房 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="生活" data-prompt-en="Minimalist study corner, hardcover art books and brass lamp on solid wood desk, linear sunlight through window blinds, calm afternoon atmosphere." data-prompt-zh="北欧极简书房一角，实木书桌上的精装画册与黄铜台灯，百叶窗投下线性光影，安静的午后阅读氛围。" data-subtitle="生活 · 自然光" data-tags="自然光,复古,静物" data-title="午后书房">
+<div class="relative overflow-hidden bg-surface-container-low aspect-square">
+<img class="w-full h-full object-cover" data-alt="A calm editorial interior photograph of a minimalist study desk with stacked linen-bound art books, a matte black desk lamp, and a ceramic mug. Warm afternoon sunlight filters through wooden blinds, casting crisp linear shadows across the pale plaster wall." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8IobZ0r3TooxdiS2gfAh-cvKr6mQPRzJPG5_uwEjOouO-njOuNS_iMrgEnlHITlIrMR5cBSZd34DLvRgWwpA3StQinITo5MtTvrtXNpUseepihjLJOBserF9HRjp8PvwHf48ReXRxn7yZY7ix-gSaJsWHD3TAxDimX0SplAj6QaFMmilwgsDKQNNePB_0UnDXKPxyCmKpFdQSiupgHuqiynnJriQAZ4kScqJjVUsANkn1Ec_w-OZ-ciyhljk5Kbk"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">午后书房</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">生活 · 自然光</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 11: 沙漠公路 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="摄影" data-prompt-en="Straight desert highway stretching to the horizon, crisp midday sun and distant mountain silhouettes, medium format film colors, restrained road movie aesthetic." data-prompt-zh="笔直延伸至地平线的荒漠公路，正午清冽阳光与远山轮廓，中画幅胶片色彩，克制的公路电影感。" data-subtitle="摄影 · 复古" data-tags="胶片,复古,自然光" data-title="沙漠公路">
+<div class="relative overflow-hidden bg-surface-container-low aspect-[4/3]">
+<img class="w-full h-full object-cover" data-alt="A medium-format film photograph of an empty desert highway stretching straight toward distant pale mountains under a clear sky. Warm sand tones, crisp asphalt textures, and subtle vintage film color grading create a quiet, timeless editorial landscape." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7QzBN6AN1nqxPpqGDhrkgh4YYtnmAkXDL1wFRfpdTGHStHh_MFyrzU6KPBeWRfndWjLTFp1UBnX5fwNthB05pjyGEfzacDDQBCyljfTR9Yre__WIQURJkVtYkx1ygsTu1XrziWjxfN-Ff_qPpBUZ27Mq1afqOg8SY-V1hK9wST8bhj-YQMM3Irim4Lvlgo0-tTvmuVRvImrzFKAOisvIwj_q9NyMV2cT9EaFZ9NtmS19kDch5rALBApf60E12oOU"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">沙漠公路</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">摄影 · 复古</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 12: 水墨山峦 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="插画" data-prompt-en="Contemporary minimalist ink wash mountains, layered sumi ink mist on textured rice paper, expansive negative space, serene Eastern aesthetic." data-prompt-zh="当代极简水墨山水，宣纸上的淡墨层次与远山云雾，大面积留白构图，东方美学意境。" data-subtitle="插画 · 极简" data-tags="极简,植物" data-title="水墨山峦">
+<div class="relative overflow-hidden bg-surface-container-low aspect-[2/3]">
+<img class="w-full h-full object-cover" data-alt="A contemporary minimalist ink wash illustration of layered mountain peaks emerging from soft mist on textured off-white rice paper. Subtle gradients of charcoal and pale gray ink with expansive negative space create a tranquil, gallery-grade editorial artwork." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlGeAiEq1zPhuKaRjDKGbTk61VhO3L3w42wgd3Zp1JK29BcMnrsw2nQZFF-aH_9mh8Q_V2-WkDQSrf6mxrJsPE31qru1lUCn4V_XoW9U0xGPBaUr3ywfRPvJ0ReXm-0IpJFkzsp2eqPRTfPvY1l_dr-8yoYPSFjwfRO5mv1lGtmQNXMlppvP8YGRMu_88Qo4APXbnQ7085k3kuPUPIPp65QRveqIgcMLM9Nh8xJzm-kMQcBH4jCa5Y4IUi-dtaXf0"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">水墨山峦</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">插画 · 极简</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 13: 极简楼梯 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="3D" data-prompt-en="Architectural concrete spiral staircase, sharp geometric light and shadow planes, pure monochromatic space, minimalist architectural render." data-prompt-zh="清水混凝土螺旋楼梯，几何建筑光影切分，纯净单色调空间，极简主义建筑摄影。" data-subtitle="3D · 建筑" data-tags="建筑,极简" data-title="极简楼梯">
+<div class="relative overflow-hidden bg-surface-container-low aspect-[3/4]">
+<img class="w-full h-full object-cover" data-alt="A minimalist architectural photograph looking up a smooth concrete spiral staircase. Crisp natural light enters from a skylight above, casting clean geometric shadow planes across the matte off-white walls in a serene monochromatic composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH_dUQBgiIjIThPYiV1Ls7hGNp66lZEnMvH725HKizTLt8x11CFaXnF04aH1_KbdS3g2QhMYFirY5-m3j5bM6HyHTwMhrn54d601n4YRbB7DYQ-wB9uXuyk1dOMVDpqoX6bzPpiY1eq5nG0uh_wo-4pvWFWAQf3LIvwkw0hZZPfzfQtwSK37PXTF2rFnDOmf0QdCNdUBf6IJ1QfRe6mic7BTl-COhWZJf5sIj0dwSFT68gILH_DaO-e48G1GEqllQ"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">极简楼梯</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">3D · 建筑</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+<!-- Card 14: 霓虹自动贩卖机 -->
+<article class="prompt-card break-inside-avoid bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden cursor-pointer group transition-colors hover:border-outline" data-category="创意" data-prompt-en="Solitary glowing vintage vending machine in a quiet midnight alley, cool ambient shadows contrasting with warm lightbox glow, filmic cyberpunk everyday." data-prompt-zh="深夜小巷中独自发光的复古自动贩卖机，冷色调环境光与暖白灯箱对比，胶片质感赛博日常。" data-subtitle="创意 · 赛博" data-tags="赛博,复古" data-title="霓虹自动贩卖机">
+<div class="relative overflow-hidden bg-surface-container-low aspect-square">
+<img class="w-full h-full object-cover" data-alt="An atmospheric night photograph of a solitary vintage vending machine glowing softly in a quiet concrete alleyway. Cool blue-gray ambient shadows contrast with the warm white lightbox illumination, captured with subtle 35mm film grain." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK-K-ypLMAGVD2xx4eDKB9ELPqD5gqVeY31rjuuDgcFUO82RW2l0ImbvFJC277_g59Jtj6455Po5k_-_QGYtvmgJmZhbfOFvS4dPGxHDN4mLU7dP9Q2Suka3BGSuhZPpFYQndEmJflHEW7l0AGu1mRjjsAmIEvdPXg50f1O7DqkiYGCEb4n5QKWI0zK1OKAi2qXxTecEqb3vOlVXS2Byyh_jX6qxtnwKdC52KYunIMO4iF1VmRSkRSt8AzQwKF9Yc"/>
+</div>
+<div class="p-3 sm:p-4 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<h2 class="font-body-md text-body-md font-medium text-on-surface truncate">霓虹自动贩卖机</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate mt-0.5">创意 · 赛博</p>
+</div>
+<button class="copy-btn shrink-0 p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" title="复制提示词" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+</div>
+</article>
+</section>
+<!-- Empty State -->
+<div class="hidden py-16 text-center" id="emptyState">
+<p class="font-body-md text-body-md text-on-surface-variant">未找到匹配的提示词</p>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-inverse-surface docked full-width border-t border-outline-variant dark:border-outline mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-6 max-w-7xl mx-auto gap-4">
+<span class="font-body-sm text-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 AI Image Prompts</span>
+<nav class="flex items-center gap-6">
+<a class="font-label-md text-label-md text-primary dark:text-inverse-primary font-medium hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">图片提示词</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">功能提示词</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-surface-variant hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">提示词生图</a>
+</nav>
+</div>
+</footer>
+<!-- Detail Modal -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-on-surface/40 backdrop-blur-[2px]" id="detailModal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl max-w-4xl w-full overflow-hidden grid grid-cols-1 md:grid-cols-2 max-h-[921px]">
+<!-- Left: Image -->
+<div class="bg-surface-container-low flex items-center justify-center overflow-hidden max-h-[460px] md:max-h-[870px]">
+<img alt="" class="w-full h-full object-cover" id="modalImage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYpVTlFMV5krQ4z6Znzxuk1hHE8epo2fPUmXOSCVYWOxwoBX6YBo9nmDfr6NNJz64Q5mXk7FupoYznX_hIqVHMLEU3C56Ouul4BYXo8RvLsZqtbtpsgIVfyNbJXXtgPk2CeGBcWtZOEnAyBKTcutMziqMHAA7WfvwoEPGq6vZShOYIxfnw1Sd7c3qqpnF7Apdfv1T09RJifM8245phflFRBCXECxwgzV5L96mHNgwDxaF_VMSnKw3XSWYOpbXoUlY"/>
+</div>
+<!-- Right: Metadata & Prompts -->
+<div class="p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface" id="modalTitle"></h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1" id="modalSubtitle"></p>
+</div>
+<button aria-label="关闭" class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors" id="closeModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="space-y-4 mt-6">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">中文提示词</span>
+<p class="font-body-md text-body-md text-on-surface mt-1.5 leading-relaxed bg-surface-container-low p-3 rounded-lg border border-outline-variant" id="modalPromptZh"></p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">English Prompt</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 leading-relaxed bg-surface-container-low p-3 rounded-lg border border-outline-variant" id="modalPromptEn"></p>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3 mt-8 pt-4 border-t border-outline-variant">
+<button class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-label-lg text-label-lg bg-primary text-on-primary hover:opacity-90 transition-opacity" id="modalCopyBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span id="modalCopyText">复制提示词</span>
+</button>
+<a class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-label-lg text-label-lg bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors" href="#">
+<span>在提示词生图中打开</span>
+<span class="material-symbols-outlined text-[18px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Copy Toast -->
+<div class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md" id="copyToast">
+    已复制
+  </div>
+<script>
+    (function () {
+      const searchInput = document.getElementById('searchInput');
+      const categoryBtns = document.querySelectorAll('.category-btn');
+      const toggleTagsBtn = document.getElementById('toggleTagsBtn');
+      const tagDrawer = document.getElementById('tagDrawer');
+      const tagBtns = document.querySelectorAll('.tag-btn');
+      const cards = document.querySelectorAll('.prompt-card');
+      const emptyState = document.getElementById('emptyState');
+
+      const detailModal = document.getElementById('detailModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalImage = document.getElementById('modalImage');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSubtitle = document.getElementById('modalSubtitle');
+      const modalPromptZh = document.getElementById('modalPromptZh');
+      const modalPromptEn = document.getElementById('modalPromptEn');
+      const modalCopyBtn = document.getElementById('modalCopyBtn');
+      const modalCopyText = document.getElementById('modalCopyText');
+      const copyToast = document.getElementById('copyToast');
+
+      let activeCategory = '全部';
+      let activeTag = null;
+      let currentModalPrompt = '';
+      let toastTimer = null;
+
+      function showToast() {
+        copyToast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          copyToast.classList.add('hidden');
+        }, 1600);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        showToast();
+      }
+
+      function filterCards() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cat = card.dataset.category || '';
+          const tags = (card.dataset.tags || '').split(',');
+          const title = (card.dataset.title || '').toLowerCase();
+          const zh = (card.dataset.promptZh || '').toLowerCase();
+          const en = (card.dataset.promptEn || '').toLowerCase();
+
+          const matchCategory = activeCategory === '全部' || cat === activeCategory;
+          const matchTag = !activeTag || tags.includes(activeTag);
+          const matchQuery = !query || title.includes(query) || zh.includes(query) || en.includes(query) || tags.some(t => t.toLowerCase().includes(query));
+
+          if (matchCategory && matchTag && matchQuery) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+        }
+      }
+
+      categoryBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          categoryBtns.forEach((b) => {
+            b.className = 'category-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-on-surface transition-colors';
+          });
+          btn.className = 'category-btn px-3 py-1.5 rounded-lg font-label-md text-label-md bg-primary text-on-primary transition-colors';
+          filterCards();
+        });
+      });
+
+      toggleTagsBtn.addEventListener('click', () => {
+        tagDrawer.classList.toggle('hidden');
+      });
+
+      tagBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tag = btn.dataset.tag;
+          if (activeTag === tag) {
+            activeTag = null;
+            btn.className = 'tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface transition-colors';
+          } else {
+            activeTag = tag;
+            tagBtns.forEach((b) => {
+              b.className = 'tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary hover:text-on-surface transition-colors';
+            });
+            btn.className = 'tag-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-primary text-on-primary border border-primary transition-colors';
+          }
+          filterCards();
+        });
+      });
+
+      searchInput.addEventListener('input', filterCards);
+
+      cards.forEach((card) => {
+        const copyBtn = card.querySelector('.copy-btn');
+        copyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const combined = `${card.dataset.promptZh}\n\n${card.dataset.promptEn}`;
+          copyText(combined);
+        });
+
+        card.addEventListener('click', () => {
+          const img = card.querySelector('img');
+          modalImage.src = img.src;
+          modalImage.alt = card.dataset.title;
+          modalTitle.textContent = card.dataset.title;
+          modalSubtitle.textContent = card.dataset.subtitle;
+          modalPromptZh.textContent = card.dataset.promptZh;
+          modalPromptEn.textContent = card.dataset.promptEn;
+          currentModalPrompt = `${card.dataset.promptZh}\n\n${card.dataset.promptEn}`;
+          modalCopyText.textContent = '复制提示词';
+          detailModal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closeModal() {
+        detailModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      closeModalBtn.addEventListener('click', closeModal);
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      modalCopyBtn.addEventListener('click', () => {
+        copyText(currentModalPrompt);
+        modalCopyText.textContent = '已复制';
+        setTimeout(() => {
+          modalCopyText.textContent = '复制提示词';
+        }, 1600);
+      });
+    })();
+  </script>
+</body></html>

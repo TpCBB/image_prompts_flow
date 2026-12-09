@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>API 与模型配置 · AI Image Prompts Studio</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#8a1a12",
+            "background": "#131411",
+            "on-secondary-fixed": "#002022",
+            "surface-container-low": "#1b1c19",
+            "surface-container-high": "#292a27",
+            "secondary": "#a3ced2",
+            "on-error": "#690005",
+            "on-tertiary": "#690001",
+            "error": "#ffb4ab",
+            "surface-container-lowest": "#0d0f0c",
+            "on-surface-variant": "#c2c7c9",
+            "surface-container-highest": "#343532",
+            "abyssal-shadow": "#112024",
+            "on-primary": "#203338",
+            "tertiary-container": "#590001",
+            "outline": "#8c9293",
+            "on-error-container": "#ffdad6",
+            "on-secondary-container": "#95c0c3",
+            "surface-container": "#1f201d",
+            "muted-stone": "#9EA6A3",
+            "surface": "#131411",
+            "pure-ivory": "#F4F3EF",
+            "on-surface": "#e4e2dd",
+            "secondary-container": "#244f52",
+            "error-container": "#93000a",
+            "on-tertiary-container": "#ed6251",
+            "on-background": "#e4e2dd",
+            "inverse-surface": "#e4e2dd",
+            "secondary-fixed": "#beebee",
+            "outline-variant": "#424849",
+            "surface-tint": "#b5cad0",
+            "sea-pine-lift": "#1E5054",
+            "on-secondary": "#043639",
+            "surface-dim": "#131411",
+            "primary-container": "#182b30",
+            "primary": "#b5cad0",
+            "primary-fixed": "#d1e6ed",
+            "tertiary-fixed": "#ffdad5",
+            "inverse-on-surface": "#30312d",
+            "primary-fixed-dim": "#b5cad0",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "on-primary-fixed": "#0a1e23",
+            "tertiary": "#ffb4a9",
+            "on-primary-container": "#7f9399",
+            "surface-bright": "#393936",
+            "on-secondary-fixed-variant": "#224d50",
+            "on-primary-fixed-variant": "#374a4f",
+            "secondary-fixed-dim": "#a3ced2",
+            "inverse-primary": "#4e6167",
+            "surface-variant": "#343532",
+            "deep-oxblood": "#7B241E",
+            "on-tertiary-fixed": "#410000"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg": [
+              "\"Noto Serif SC, Georgia, serif\""
+            ],
+            "body-lg": [
+              "\"Inter, sans-serif\""
+            ],
+            "headline-sm": [
+              "\"Noto Serif SC, Georgia, serif\""
+            ],
+            "headline-md": [
+              "\"Noto Serif SC, Georgia, serif\""
+            ],
+            "label-md": [
+              "\"JetBrains Mono, monospace\""
+            ],
+            "body-md": [
+              "\"Inter, sans-serif\""
+            ],
+            "body-sm": [
+              "\"Inter, sans-serif\""
+            ],
+            "label-sm": [
+              "\"JetBrains Mono, monospace\""
+            ]
+          },
+          "fontSize": {
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "1.2",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "1.3",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "13px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "1.5",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "1.4",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased overflow-hidden select-none">
+<!-- Background Context: Dimmed, Softly Blurred 3-Pane Image Studio Workspace -->
+<div class="relative w-screen h-screen flex overflow-hidden pointer-events-none">
+<!-- SideNavBar (Shared Component) -->
+<aside class="docked full-height left-0 w-64 flex flex-col justify-between h-screen px-4 py-6 border-r border-outline-variant/20 bg-secondary-container shrink-0">
+<div>
+<div class="mb-8 px-2">
+<div class="flex items-center gap-2.5 mb-1">
+<span class="w-2.5 h-2.5 rounded-full bg-deep-oxblood border border-on-tertiary-container"></span>
+<h1 class="text-headline-sm font-headline-sm text-pure-ivory">AI Image Prompts</h1>
+</div>
+<p class="text-label-sm font-label-sm text-on-secondary-container">NAS · PRIVATE · 群晖内网直连 · Tailscale</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">photo_library</span>
+<span class="text-body-md font-body-md">本地图库 Local Vault</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+<span class="text-body-md font-body-md">功能提示词 Functional</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+<span class="text-body-md font-body-md">本地收藏 Saved (28)</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-pure-ivory font-medium border-l-2 border-deep-oxblood bg-surface-container-high/40" href="#">
+<span class="material-symbols-outlined text-[20px]">brush</span>
+<span class="text-body-md font-body-md">提示词生图 Studio</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+<span class="text-body-md font-body-md">词条管理 / 导入</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span class="text-body-md font-body-md">本地资产目录</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant" href="#">
+<span class="material-symbols-outlined text-[20px]">database</span>
+<span class="text-body-md font-body-md">PostgreSQL 备份状态</span>
+</a>
+</nav>
+</div>
+<div class="space-y-1 pt-4 border-t border-outline-variant/20">
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">translate</span>
+<span class="text-label-sm font-label-sm">中 / EN</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+<span class="text-label-sm font-label-sm">只读保护 · NAS_READ</span>
+</div>
+</div>
+</aside>
+<!-- Main Studio Area (TopNavBar + 3-Pane Workspace + Footer) -->
+<div class="flex-1 flex flex-col h-screen bg-abyssal-shadow">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-10 border-b border-outline-variant/20 bg-secondary-container flex justify-between items-center px-6 py-3 gap-4">
+<div class="flex items-center gap-3">
+<div class="w-80 bg-abyssal-shadow border border-outline-variant/30 rounded-lg px-3 py-1.5 text-muted-stone text-body-sm font-body-sm">
+            搜索本地提示词、模型参数或资产...
+          </div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1.5 rounded-lg bg-primary-container border border-outline-variant/30 text-on-surface text-label-md font-label-md">标签筛选</span>
+<span class="px-3 py-1.5 rounded-lg bg-deep-oxblood text-pure-ivory text-label-md font-label-md">提示词生图</span>
+</div>
+</header>
+<!-- 3-Pane Studio Workspace -->
+<main class="flex-1 grid grid-cols-12 gap-0 overflow-hidden">
+<!-- Pane 1: Prompt Composer -->
+<section class="col-span-3 border-r border-outline-variant/20 bg-primary-container p-5 flex flex-col gap-4">
+<div class="h-6 w-32 bg-surface-container-high rounded"></div>
+<div class="h-40 bg-abyssal-shadow border border-outline-variant/20 rounded-xl p-3"></div>
+<div class="h-24 bg-abyssal-shadow border border-outline-variant/20 rounded-xl p-3"></div>
+<div class="mt-auto h-10 bg-deep-oxblood/80 rounded-lg"></div>
+</section>
+<!-- Pane 2: Darkroom Canvas -->
+<section class="col-span-6 bg-abyssal-shadow p-8 flex items-center justify-center">
+<div class="w-full max-w-lg aspect-[4/5] rounded-xl overflow-hidden border border-outline-variant/20 bg-surface-container-lowest">
+<img class="w-full h-full object-cover opacity-80" data-alt="An editorial darkroom fine-art photograph of a minimalist brutalist concrete pavilion overlooking a misty deep sea twilight horizon. Warm limestone surfaces catch subtle amber dusk light while deep abyssal slate shadows frame the architecture. Shot on medium format film with restrained vermilion lacquer accents, calm curatorial mood, high-contrast warm stone and sea-pine teal palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfFenr2W5LvQ3dDtOJcOPADHqQNeUX23zi5nJ8irbHxLOVO5OXN1MKcCGwHWOUEPTLsAZvNaskWpx3rVnKWf8-vnushQJLhgEAt9XfWvZfb0x08W-Z5ttRQY-6dkol2SdT1iO_gvnoAHnSfUKsTm1LWBJuiJCgHCAglw00iuWoeDefanMGK_hQLLSk3hZ6PcgaiVZZQ7pV0xrh5Rb49dTscH9V0kSDj2GX0AtQAYMoBpC_ZMqcFHVBQCFRh_yjQ5Q"/>
+</div>
+</section>
+<!-- Pane 3: Filmstrip History & Parameters -->
+<section class="col-span-3 border-l border-outline-variant/20 bg-primary-container p-5 flex flex-col gap-4">
+<div class="h-6 w-28 bg-surface-container-high rounded"></div>
+<div class="grid grid-cols-2 gap-3">
+<div class="aspect-square rounded-lg bg-abyssal-shadow border border-outline-variant/20"></div>
+<div class="aspect-square rounded-lg bg-abyssal-shadow border border-outline-variant/20"></div>
+<div class="aspect-square rounded-lg bg-abyssal-shadow border border-outline-variant/20"></div>
+<div class="aspect-square rounded-lg bg-abyssal-shadow border border-outline-variant/20"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="docked full-width bottom-0 border-t border-outline-variant/20 bg-surface-container-low flex justify-between items-center w-full px-6 py-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant">AI Image Prompts · Synology NAS Edition (imageprompts_nas · :18795)</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">PostgreSQL 17 · Local Assets Mounted</span>
+</footer>
+</div>
+</div>
+<!-- Dark Abyssal Backdrop -->
+<div class="fixed inset-0 z-50 bg-abyssal-shadow/75 backdrop-blur-sm flex items-center justify-center p-6">
+<!-- Centered Configuration Modal (640px wide) -->
+<div aria-labelledby="modal-title" aria-modal="true" class="w-[640px] max-w-full bg-primary-container border border-outline-variant/40 rounded-xl overflow-hidden" role="dialog">
+<!-- 1. Modal Header -->
+<div class="px-6 py-5 border-b border-outline-variant/20 bg-secondary-container/40 flex items-start justify-between gap-4">
+<div class="space-y-2">
+<h2 class="text-headline-md font-headline-md text-pure-ivory tracking-tight" id="modal-title">
+            API 与模型配置
+          </h2>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-abyssal-shadow border border-outline-variant/30 text-secondary text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>Key 仅保存在本地浏览器 · 不经过服务端</span>
+</div>
+</div>
+<button aria-label="关闭配置弹窗" class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-pure-ivory hover:bg-surface-container-high transition-colors duration-200" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="px-6 py-5 space-y-5">
+<!-- 2. Provider Preset Selector (3-Column Segmented Cards) -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface-variant">
+            服务商预设 (Provider Preset)
+          </label>
+<div class="grid grid-cols-3 gap-3" id="provider-presets">
+<!-- Card 1: Selected -->
+<button class="provider-card text-left p-3.5 rounded-xl bg-secondary-container/60 border border-on-tertiary-container transition-all duration-200 flex flex-col justify-between gap-2" data-provider="gemini" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="text-body-md font-body-md font-medium text-pure-ivory">Gemini / Google</span>
+<span class="provider-dot w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+</div>
+<span class="text-label-sm font-label-sm text-on-secondary-container">官方直连 · Imagen 3</span>
+</button>
+<!-- Card 2 -->
+<button class="provider-card text-left p-3.5 rounded-xl bg-abyssal-shadow border border-outline-variant/30 hover:border-outline-variant/60 hover:bg-surface-container-high/40 transition-all duration-200 flex flex-col justify-between gap-2" data-provider="openai" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="text-body-md font-body-md font-medium text-on-surface">OpenAI / 兼容接口</span>
+<span class="provider-dot w-2 h-2 rounded-full bg-transparent border border-outline-variant/50"></span>
+</div>
+<span class="text-label-sm font-label-sm text-muted-stone">gpt-image-1 · DALL·E</span>
+</button>
+<!-- Card 3 -->
+<button class="provider-card text-left p-3.5 rounded-xl bg-abyssal-shadow border border-outline-variant/30 hover:border-outline-variant/60 hover:bg-surface-container-high/40 transition-all duration-200 flex flex-col justify-between gap-2" data-provider="custom" type="button">
+<div class="flex items-center justify-between w-full">
+<span class="text-body-md font-body-md font-medium text-on-surface">自定义 / 本地代理</span>
+<span class="provider-dot w-2 h-2 rounded-full bg-transparent border border-outline-variant/50"></span>
+</div>
+<span class="text-label-sm font-label-sm text-muted-stone">OneAPI · NAS 网关</span>
+</button>
+</div>
+</div>
+<!-- 3. Form Fields -->
+<div class="space-y-4">
+<!-- API Base URL -->
+<div class="space-y-1.5">
+<label class="block text-label-md font-label-md text-on-surface" for="api-base-url">
+              API Base URL
+            </label>
+<div class="relative flex items-center">
+<input class="w-full bg-abyssal-shadow border border-outline-variant/40 focus:border-primary focus:ring-1 focus:ring-primary/40 rounded-lg pl-3.5 pr-10 py-2.5 text-label-md font-label-md text-pure-ivory placeholder:text-muted-stone outline-none transition-colors duration-200" id="api-base-url" type="url" value="https://generativelanguage.googleapis.com"/>
+<span class="material-symbols-outlined text-[18px] text-secondary absolute right-3 pointer-events-none">check_circle</span>
+</div>
+<p class="text-body-sm font-body-sm text-secondary flex items-center gap-1.5">
+<span>HTTPS / 本地回环校验通过</span>
+</p>
+</div>
+<!-- Model ID -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface" for="model-id-input">
+              Model ID
+            </label>
+<input class="w-full bg-abyssal-shadow border border-outline-variant/40 focus:border-primary focus:ring-1 focus:ring-primary/40 rounded-lg px-3.5 py-2.5 text-label-md font-label-md text-pure-ivory placeholder:text-muted-stone outline-none transition-colors duration-200" id="model-id-input" type="text" value="imagen-3.0-generate-002"/>
+<!-- Quick Preset Chips -->
+<div class="flex flex-wrap items-center gap-2 pt-0.5">
+<button class="model-chip px-2.5 py-1 rounded-lg bg-secondary-container border border-secondary/50 text-pure-ivory text-label-sm font-label-sm transition-colors duration-150" data-model="imagen-3.0-generate-002" type="button">
+                imagen-3.0-generate-002
+              </button>
+<button class="model-chip px-2.5 py-1 rounded-lg bg-abyssal-shadow border border-outline-variant/30 text-on-surface-variant hover:text-pure-ivory hover:border-outline-variant/60 text-label-sm font-label-sm transition-colors duration-150" data-model="gemini-2.5-flash-image" type="button">
+                gemini-2.5-flash-image
+              </button>
+<button class="model-chip px-2.5 py-1 rounded-lg bg-abyssal-shadow border border-outline-variant/30 text-on-surface-variant hover:text-pure-ivory hover:border-outline-variant/60 text-label-sm font-label-sm transition-colors duration-150" data-model="gpt-image-1" type="button">
+                gpt-image-1
+              </button>
+</div>
+</div>
+<!-- API Key -->
+<div class="space-y-1.5">
+<label class="block text-label-md font-label-md text-on-surface" for="api-key-input">
+              API Key
+            </label>
+<div class="relative flex items-center">
+<input class="w-full bg-abyssal-shadow border border-outline-variant/40 focus:border-primary focus:ring-1 focus:ring-primary/40 rounded-lg pl-3.5 pr-11 py-2.5 text-label-md font-label-md text-pure-ivory placeholder:text-muted-stone outline-none transition-colors duration-200" id="api-key-input" type="password" value="AIzaSyD9xK2mQp7vR4tL8wN3cZ6bF1jH5yG"/>
+<button aria-label="显示或隐藏 API Key" class="absolute right-2.5 w-7 h-7 rounded flex items-center justify-center text-on-surface-variant hover:text-pure-ivory hover:bg-surface-container-high transition-colors duration-150" id="toggle-key-visibility" type="button">
+<span class="material-symbols-outlined text-[18px]" id="eye-icon">visibility</span>
+</button>
+</div>
+<p class="text-body-sm font-body-sm text-muted-stone">
+              支持直连官方接口或 OneAPI / NewAPI 中转
+            </p>
+</div>
+</div>
+<!-- Connection Test Banner -->
+<div class="px-4 py-3 rounded-xl bg-abyssal-shadow border border-outline-variant/30 flex items-center justify-between gap-4">
+<div class="flex items-center gap-2.5">
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0" id="status-dot"></span>
+<span class="text-label-md font-label-md text-on-surface" id="status-text">
+              连通性测试：已就绪 · 延迟 142ms
+            </span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-secondary-container/60 hover:bg-secondary-container border border-outline-variant/40 text-pure-ivory text-label-sm font-label-sm transition-colors duration-200 shrink-0" id="test-connection-btn" type="button">
+            测试连接
+          </button>
+</div>
+</div>
+<!-- 4. Footer Action Row -->
+<div class="px-6 py-4 border-t border-outline-variant/20 bg-surface-container-low/60 flex items-center justify-between gap-4">
+<button class="px-3 py-2 rounded-lg text-on-tertiary-container hover:bg-tertiary-container/40 text-body-md font-body-md transition-colors duration-200" id="reset-preset-btn" type="button">
+          重置为默认预设
+        </button>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg bg-secondary-container/50 hover:bg-secondary-container border border-outline-variant/40 text-on-surface text-body-md font-body-md transition-colors duration-200" type="button">
+            取消
+          </button>
+<button class="px-5 py-2 rounded-lg bg-deep-oxblood hover:bg-tertiary-container text-pure-ivory text-body-md font-body-md font-medium transition-colors duration-200" type="button">
+            保存并应用配置
+          </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      const providerCards = document.querySelectorAll('.provider-card');
+      const baseUrlInput = document.getElementById('api-base-url');
+      const modelInput = document.getElementById('model-id-input');
+      const modelChips = document.querySelectorAll('.model-chip');
+      const apiKeyInput = document.getElementById('api-key-input');
+      const toggleKeyBtn = document.getElementById('toggle-key-visibility');
+      const eyeIcon = document.getElementById('eye-icon');
+      const testBtn = document.getElementById('test-connection-btn');
+      const statusText = document.getElementById('status-text');
+
+      const presets = {
+        gemini: {
+          url: 'https://generativelanguage.googleapis.com',
+          model: 'imagen-3.0-generate-002'
+        },
+        openai: {
+          url: 'https://api.openai.com/v1',
+          model: 'gpt-image-1'
+        },
+        custom: {
+          url: 'http://127.0.0.1:3000/v1',
+          model: 'gemini-2.5-flash-image'
+        }
+      };
+
+      function setActiveChip(modelName) {
+        modelChips.forEach(chip => {
+          const isMatch = chip.dataset.model === modelName;
+          chip.className = isMatch
+            ? 'model-chip px-2.5 py-1 rounded-lg bg-secondary-container border border-secondary/50 text-pure-ivory text-label-sm font-label-sm transition-colors duration-150'
+            : 'model-chip px-2.5 py-1 rounded-lg bg-abyssal-shadow border border-outline-variant/30 text-on-surface-variant hover:text-pure-ivory hover:border-outline-variant/60 text-label-sm font-label-sm transition-colors duration-150';
+        });
+      }
+
+      providerCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const key = card.dataset.provider;
+          providerCards.forEach(c => {
+            const dot = c.querySelector('.provider-dot');
+            const title = c.querySelector('span');
+            if (c === card) {
+              c.className = 'provider-card text-left p-3.5 rounded-xl bg-secondary-container/60 border border-on-tertiary-container transition-all duration-200 flex flex-col justify-between gap-2';
+              dot.className = 'provider-dot w-2 h-2 rounded-full bg-on-tertiary-container';
+              title.className = 'text-body-md font-body-md font-medium text-pure-ivory';
+            } else {
+              c.className = 'provider-card text-left p-3.5 rounded-xl bg-abyssal-shadow border border-outline-variant/30 hover:border-outline-variant/60 hover:bg-surface-container-high/40 transition-all duration-200 flex flex-col justify-between gap-2';
+              dot.className = 'provider-dot w-2 h-2 rounded-full bg-transparent border border-outline-variant/50';
+              title.className = 'text-body-md font-body-md font-medium text-on-surface';
+            }
+          });
+          if (presets[key]) {
+            baseUrlInput.value = presets[key].url;
+            modelInput.value = presets[key].model;
+            setActiveChip(presets[key].model);
+          }
+        });
+      });
+
+      modelChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const selectedModel = chip.dataset.model;
+          modelInput.value = selectedModel;
+          setActiveChip(selectedModel);
+        });
+      });
+
+      toggleKeyBtn.addEventListener('click', () => {
+        const isPassword = apiKeyInput.type === 'password';
+        apiKeyInput.type = isPassword ? 'text' : 'password';
+        eyeIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      testBtn.addEventListener('click', () => {
+        testBtn.textContent = '检测中...';
+        statusText.textContent = '连通性测试：正在握手校验...';
+        setTimeout(() => {
+          testBtn.textContent = '测试连接';
+          statusText.textContent = '连通性测试：已就绪 · 延迟 138ms';
+        }, 600);
+      });
+    })();
+  </script>
+</body></html>

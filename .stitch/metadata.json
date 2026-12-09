@@ -1,0 +1,82 @@
+{
+  "projectId": "13031004894732338144",
+  "title": "AI Image Prompts · 提示词图库",
+  "designSystem": {
+    "assetId": "assets/4b12b089a21e45a58bc9fd7ca4d92f5f",
+    "name": "Abyssal Editorial",
+    "referenceScreenId": "7988835138137469212",
+    "palette": {
+      "abyssalSlate": "#182B30",
+      "abyssalShadow": "#112024",
+      "deepSeaTeal": "#164346",
+      "warmStone": "#D8D7D2",
+      "deepOxblood": "#7B241E",
+      "vermilionCrimson": "#9E291E"
+    }
+  },
+  "screens": [
+    {
+      "id": "74d8d56b001547d2a423e11a4c6bad35",
+      "slug": "gallery-online",
+      "title": "AI Image Prompts — 探索图库 (Public Online Edition)",
+      "edition": "online",
+      "deviceType": "DESKTOP",
+      "html": ".stitch/designs/gallery-online.html",
+      "screenshot": ".stitch/designs/gallery-online.png"
+    },
+    {
+      "id": "c293089714fd4b03ab084d20b2c29036",
+      "slug": "gallery-nas",
+      "title": "AI Image Prompts — 群晖 NAS 私有版 (Local Vault)",
+      "edition": "nas",
+      "deviceType": "DESKTOP",
+      "html": ".stitch/designs/gallery-nas.html",
+      "screenshot": ".stitch/designs/gallery-nas.png"
+    },
+    {
+      "id": "c5e351022c3e4f8bbce553b44bf8b278",
+      "slug": "functional-prompts",
+      "title": "AI Image Prompts — 功能提示词 (Functional Prompts)",
+      "edition": "shared",
+      "deviceType": "DESKTOP",
+      "html": ".stitch/designs/functional-prompts.html",
+      "screenshot": ".stitch/designs/functional-prompts.png"
+    },
+    {
+      "id": "5e8f028a964f4012ac572d555d453698",
+      "slug": "prompt-detail",
+      "title": "AI Image Prompts — 提示词详情与 Remix 检查器",
+      "edition": "shared",
+      "deviceType": "DESKTOP",
+      "html": ".stitch/designs/prompt-detail.html",
+      "screenshot": ".stitch/designs/prompt-detail.png"
+    },
+    {
+      "id": "acc4bf0106d24e60a046f087e07e3a18",
+      "slug": "image-studio",
+      "title": "AI Image Prompts — 提示词生图工作台 (Image Studio)",
+      "edition": "shared",
+      "deviceType": "DESKTOP",
+      "html": ".stitch/designs/image-studio.html",
+      "screenshot": ".stitch/designs/image-studio.png"
+    },
+    {
+      "id": "ac1b43d1c320469ab9830941eb7b463a",
+      "slug": "studio-settings",
+      "title": "AI Image Prompts — API 与模型配置 (Provider & Model Settings)",
+      "edition": "shared",
+      "deviceType": "DESKTOP",
+      "html": ".stitch/designs/studio-settings.html",
+      "screenshot": ".stitch/designs/studio-settings.png"
+    },
+    {
+      "id": "51f86dba360a4bf4ae0b8823b283c2a9",
+      "slug": "gallery-mobile",
+      "title": "AI Image Prompts — 移动端图库 (Mobile Gallery)",
+      "edition": "shared",
+      "deviceType": "MOBILE",
+      "html": ".stitch/designs/gallery-mobile.html",
+      "screenshot": ".stitch/designs/gallery-mobile.png"
+    }
+  ]
+}
